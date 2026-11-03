@@ -7,7 +7,8 @@
     "dev": "tsx server.ts",
     "build": "node scripts/generate_pdf.cjs && vite build",
     "preview": "vite preview",
-    "lint": "tsc --noEmit"
+    "lint": "tsc --noEmit",
+    "cv": "node scripts/build_cv.cjs"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.1.14",

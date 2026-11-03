@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<title>CV — Koffi Lévis Akalete, Développeur Full Stack .NET &amp; Flutter</title>
+<meta name="author" content="Koffi Lévis Akalete" />
+<meta name="description" content="Curriculum Vitae — Développeur Full Stack .NET et Flutter — Niamey, Niger" />
+<meta name="keywords" content="CV, développeur full stack, C#, .NET, ASP.NET Core, Blazor, Flutter, API REST, Niamey, Niger" />
+<style>
+  /* ═══════════════════════════════════════════════════════════
+     Template CV — réplique du CV Canva du portfolio
+     A4 · 2 colonnes · noir & blanc · 1 page
+     ═══════════════════════════════════════════════════════════ */
+  @page { size: A4; margin: 0; }
+
+  * { box-sizing: border-box; }
+
+  :root {
+    --ink: #2f2f2f;
+    --body: #3d3d3d;
+    --muted: #6d6d6d;
+    --rule: #2f2f2f;
+    --pad-x: 13mm;
+    --pad-y: 14mm;
+  }
+
+  html, body { margin: 0; padding: 0; }
+
+  body {
+    font-family: "Liberation Sans", Arial, "Helvetica Neue", sans-serif;
+    color: var(--body);
+    font-size: 9.9pt;
+    line-height: 1.42;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .page {
+    width: 210mm;
+    height: 297mm;
+    padding: var(--pad-y) var(--pad-x) 10mm;
+    display: flex;
+    flex-direction: column;
+    overflow: visible;
+  }
+
+  a { color: inherit; text-decoration: none; }
+
+  /* ── En-tête ─────────────────────────────────────────────── */
+  header {
+    border-top: 0.8pt solid var(--rule);
+    border-bottom: 0.8pt solid var(--rule);
+    padding: 10pt 0 14pt;
+  }
+
+  h1 {
+    margin: 0;
+    font-size: 27pt;
+    line-height: 1;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+
+  .subtitle {
+    margin: 10pt 0 0;
+    font-size: 10.2pt;
+    font-weight: 400;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+
+  /* ── Accroche ────────────────────────────────────────────── */
+  .accroche {
+    margin: 3.6mm 0 0;
+    font-size: 10pt;
+    line-height: 1.5;
+    color: var(--body);
+  }
+
+  /* ── Grille 2 colonnes ───────────────────────────────────── */
+  main {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 62mm 1fr;
+    column-gap: 7mm;
+    padding-top: 5.8mm;
+  }
+
+  .col-left { padding-right: 4mm; }
+  .col-left section + section { margin-top: 11.4mm; }
+  .col-left h2 { font-size: 10.6pt; letter-spacing: 0.07em; }
+
+  /* ── Sections ────────────────────────────────────────────── */
+  section + section { margin-top: 5mm; }
+
+  h2 {
+    margin: 0 0 3.6pt;
+    font-size: 11.2pt;
+    line-height: 1.2;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+
+  p { margin: 0; }
+
+  /* ── Colonne gauche : listes ─────────────────────────────── */
+  ul { margin: 0; padding: 0; list-style: none; }
+
+  .stack li { margin-bottom: 6.6pt; line-height: 1.4; }
+  .stack li:last-child { margin-bottom: 0; }
+
+  .contact li { margin-bottom: 4pt; word-break: break-word; }
+
+  .langues li { margin-bottom: 3.6pt; }
+
+  .certs li {
+    margin-bottom: 7.6pt;
+    font-size: 8.7pt;
+    line-height: 1.4;
+  }
+  .certs li:last-child { margin-bottom: 0; }
+  .certs .cert-title { font-weight: 700; color: var(--ink); }
+  .certs .cert-meta { color: var(--muted); }
+
+  .certs .cert-more {
+    margin-top: 6pt;
+    padding-top: 5pt;
+    border-top: 0.5pt solid #cfcfcf;
+    font-size: 8.2pt;
+    color: var(--muted);
+  }
+
+  .inline-list { line-height: 1.5; }
+
+  .nw { white-space: nowrap; }
+
+  /* ── Accroche ────────────────────────────────────────────── */
+
+  /* ── Colonne droite : formation ──────────────────────────── */
+  .edu { margin-bottom: 9.2pt; }
+  .edu:last-child { margin-bottom: 0; }
+
+  .edu-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8pt;
+  }
+
+  .edu-title { font-weight: 700; color: var(--ink); font-size: 10.4pt; }
+  .edu-date, .proj-date { color: var(--muted); font-size: 8.6pt; white-space: nowrap; }
+  .edu-sub { color: var(--body); }
+
+  /* ── Colonne droite : projets ────────────────────────────── */
+  .proj { margin-bottom: 6.6pt; }
+  .proj:last-child { margin-bottom: 0; }
+
+  .proj-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8pt;
+  }
+
+  .proj-title {
+    margin: 0;
+    font-size: 10.6pt;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.25;
+  }
+
+  .proj-role {
+    margin: 1.2pt 0 0;
+    font-size: 9.2pt;
+    font-style: italic;
+    color: var(--muted);
+  }
+
+  .proj-desc { margin-top: 1.5pt; font-size: 9.1pt; line-height: 1.33; }
+
+  .proj-tech {
+    margin-top: 1.6pt;
+    font-size: 8.6pt;
+    letter-spacing: 0.02em;
+    color: var(--muted);
+  }
+
+  .proj-repo {
+    margin-top: 0.3pt;
+    font-size: 8pt;
+    line-height: 1.25;
+    letter-spacing: 0.01em;
+    color: #565656;
+  }
+
+  /* ── Compétences techniques ──────────────────────────────── */
+  .skills li { margin-bottom: 4pt; line-height: 1.42; font-size: 9pt; }
+  .skills li:last-child { margin-bottom: 0; }
+  .skills .label { font-weight: 700; color: var(--ink); }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- ══ EN-TÊTE ══ -->
+  <header>
+    <h1>Koffi Lévis Akalete</h1>
+    <p class="subtitle">Développeur Full Stack .NET &amp; Flutter</p>
+  </header>
+
+  <!-- ══ ACCROCHE ══ -->
+  <p class="accroche">
+    Je conçois des applications web, mobiles et des outils en ligne de commande, principalement en
+    C#/.NET et Flutter. Ce qui me motive&nbsp;: un problème concret à résoudre, un produit qui sert
+    vraiment, et du code que d’autres peuvent reprendre.
+  </p>
+
+  <main>
+
+    <!-- ══════════ COLONNE GAUCHE ══════════ -->
+    <div class="col-left">
+
+      <section>
+        <h2>Coordonnées</h2>
+        <ul class="contact">
+          <li><a href="tel:+22791535220">+227 91 53 52 20</a></li>
+          <li><a href="mailto:koffilevis21@gmail.com">koffilevis21@gmail.com</a></li>
+          <li>Niamey 2000, Niamey, Niger</li>
+          <li><a href="https://linkedin.com/in/akalete-koffi-levis">linkedin.com/in/akalete-koffi-levis</a></li>
+          <li><a href="https://github.com/akaletekoffilevis">github.com/akaletekoffilevis</a></li>
+          <li><a href="https://akaletekoffilevis.vercel.app">akaletekoffilevis.vercel.app</a></li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Langues</h2>
+        <ul class="langues">
+          <li>Français, Fon, Zarma</li>
+          <li>Anglais (base), Haoussa (base)</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Compétences humaines</h2>
+        <ul class="stack">
+          <li>Autoformation</li>
+          <li>Rigueur et sens du détail</li>
+          <li>Esprit d’équipe</li>
+          <li>Résolution de problèmes</li>
+          <li>Communication &amp; écoute</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Certifications</h2>
+        <ul class="certs">
+          <li>
+            <span class="cert-title">Foundational C# with Microsoft</span>
+            <span class="cert-meta">— freeCodeCamp&nbsp;·&nbsp;2026</span>
+          </li>
+          <li>
+            <span class="cert-title">Flutter Developer</span>
+            <span class="cert-meta">— NextFlutter&nbsp;·&nbsp;2026</span>
+          </li>
+          <li>
+            <span class="cert-title">Passeport Numérique</span>
+            <span class="cert-meta">— 10000&nbsp;CODEURS&nbsp;·&nbsp;2026</span>
+          </li>
+          <li class="cert-more">
+            Également&nbsp;: FlutterFire Summer Camp, Développement Web &amp; Mobile
+            (<span class="nw">E-Learning</span> pour Tous), FlutterHackathon — 2026.
+          </li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Centres d’intérêt</h2>
+        <p class="inline-list"><span class="nw">Lecture · Webtoon · Anime</span><br /><span class="nw">Sport · Cuisine</span></p>
+      </section>
+
+    </div>
+
+    <!-- ══════════ COLONNE DROITE ══════════ -->
+    <div class="col-right">
+
+      <section>
+        <h2>Formation</h2>
+
+        <div class="edu">
+          <div class="edu-head">
+            <span class="edu-title">Licence en Mathématiques-Informatique</span>
+            <span class="edu-date">2025 / En cours</span>
+          </div>
+          <p class="edu-sub">Université Abdou Moumouni de Niamey</p>
+        </div>
+
+        <div class="edu">
+          <div class="edu-head">
+            <span class="edu-title">Baccalauréat D</span>
+            <span class="edu-date">2024 / 2025</span>
+          </div>
+          <p class="edu-sub">CSP Assifa</p>
+        </div>
+      </section>
+
+      <section>
+        <h2>Projets</h2>
+
+        <article class="proj">
+          <div class="proj-head">
+            <h3 class="proj-title">Scaffolder CLI</h3>
+            <span class="proj-date">2025 / En cours</span>
+          </div>
+          <p class="proj-desc">
+            Générateur de projets en ligne de commande&nbsp;: 20+ langages, 40+ commandes,
+            distribué en binaire autonome.
+          </p>
+          <p class="proj-tech">C# · .NET · System.CommandLine · Native AOT</p>
+          <p class="proj-repo">
+            <a href="https://github.com/akaletekoffilevis/Scaffolder-CLI">github.com/akaletekoffilevis/Scaffolder-CLI</a>
+          </p>
+        </article>
+
+        <article class="proj">
+          <div class="proj-head">
+            <h3 class="proj-title">DotnetNiger API</h3>
+            <span class="proj-date">2026</span>
+          </div>
+          <p class="proj-role">Chef de l’équipe backend</p>
+          <p class="proj-desc">
+            API REST de la communauté .NET du Niger&nbsp;: membres, posts et événements.
+          </p>
+          <p class="proj-tech">C# · ASP.NET Core · ASP.NET Identity · EF Core · SQL Server</p>
+          <p class="proj-repo">
+            <a href="https://github.com/DelaliAbel/DotnetNiger">github.com/DelaliAbel/DotnetNiger</a>
+          </p>
+        </article>
+
+        <article class="proj">
+          <div class="proj-head">
+            <h3 class="proj-title">Bible Louis Segond — PWA Blazor</h3>
+            <span class="proj-date">2025 / En cours</span>
+          </div>
+          <p class="proj-desc">
+            PWA Blazor utilisable hors-ligne&nbsp;: 66 livres, recherche et lecture audio.
+          </p>
+          <p class="proj-tech">C# · Blazor WebAssembly · MudBlazor · IndexedDB · PWA</p>
+          <p class="proj-repo">
+            <a href="https://github.com/akaletekoffilevis/Bible">github.com/akaletekoffilevis/Bible</a>
+          </p>
+        </article>
+
+        <article class="proj">
+          <div class="proj-head">
+            <h3 class="proj-title">Todos API — API REST sécurisée</h3>
+            <span class="proj-date">2025</span>
+          </div>
+          <p class="proj-desc">
+            Authentification JWT, données isolées par utilisateur, documentation Swagger.
+          </p>
+          <p class="proj-tech">C# · ASP.NET Core · EF Core · SQLite · JWT · Swagger</p>
+          <p class="proj-repo">
+            <a href="https://github.com/akaletekoffilevis/todosapi">github.com/akaletekoffilevis/todosapi</a>
+          </p>
+        </article>
+
+        <article class="proj">
+          <div class="proj-head">
+            <h3 class="proj-title">Taskly — Gestion de tâches</h3>
+            <span class="proj-date">2026</span>
+          </div>
+          <p class="proj-desc">
+            Application Flutter&nbsp;: Firebase, mode hors-ligne, FR/EN et tests automatisés.
+          </p>
+          <p class="proj-tech">Flutter · Dart · BLoC / Cubit · Firebase · Hive · go_router</p>
+          <p class="proj-repo">
+            <a href="https://github.com/akaletekoffilevis/todo_pro">github.com/akaletekoffilevis/todo_pro</a>
+          </p>
+        </article>
+
+        <article class="proj">
+          <div class="proj-head">
+            <h3 class="proj-title">E-commerce Connected</h3>
+            <span class="proj-date">2026</span>
+          </div>
+          <p class="proj-desc">
+            App e-commerce Flutter en Clean Architecture&nbsp;: JWT et mode hors-ligne.
+          </p>
+          <p class="proj-tech">Flutter · Riverpod · Dio · Hive · JWT · Repository Pattern</p>
+          <p class="proj-repo">
+            <a href="https://github.com/akaletekoffilevis/ecommerce-connected">github.com/akaletekoffilevis/ecommerce-connected</a>
+          </p>
+        </article>
+      </section>
+
+      <section>
+        <h2>Compétences techniques</h2>
+        <ul class="skills">
+          <li>
+            <span class="label">Langages :</span>
+            C#, Dart, SQL, JavaScript / TypeScript, Python, PHP, HTML/CSS
+          </li>
+          <li>
+            <span class="label">Frameworks :</span>
+            .NET, ASP.NET Core, Blazor, Entity Framework Core, Flutter, React, Next.js
+          </li>
+          <li>
+            <span class="label">Bases de données :</span>
+            SQL Server, SQLite, MySQL, Firebase (Firestore)
+          </li>
+          <li>
+            <span class="label">Outils &amp; DevOps :</span>
+            Git/GitHub, GitHub Actions, Docker, CI/CD, VS Code, Figma
+          </li>
+          <li>
+            <span class="label">IA générative :</span>
+            Claude, ChatGPT, Copilot — code relu et testé
+          </li>
+        </ul>
+      </section>
+
+    </div>
+  </main>
+
+</div>
+</body>
+</html>
