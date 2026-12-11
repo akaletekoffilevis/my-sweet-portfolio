@@ -12,7 +12,7 @@ export const BAOBAB_PROJECTS: Record<Lang, Project> = {
     title: "Le Baobab Gabonais",
     period: "2026",
     description:
-      "Site vitrine d'un restaurant de cuisine gabonnaise à Niamey : menu, histoire, galerie, réservation. Design éditorial chaleureux, responsive et accessible.",
+      "Site vitrine d’un restaurant de cuisine gabonnaise à Niamey : menu, histoire, galerie, réservation. Design éditorial chaleureux, responsive et accessible.",
     techStack: ["Next.js 16", "TypeScript", "Tailwind CSS v4", "Vercel"],
     liveUrl: "https://baobab-gabonais.vercel.app"
   },
