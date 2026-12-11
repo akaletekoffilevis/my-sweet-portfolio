@@ -1,6 +1,7 @@
 import React, { createContext, useContext } from "react";
 import * as DATA_FR from "../data";
 import * as DATA_EN from "../data.en";
+import { BAOBAB_PROJECTS } from "../data.baobab";
 import { useLang } from "../i18n";
 import { Skill, Project, Service, Certification, TimelineEntry, MethodStep, SoftSkill } from "../types";
 
@@ -44,7 +45,7 @@ export function PortfolioProvider({ children }: { children: React.ReactNode }) {
   const data = lang === "fr" ? DATA_FR : DATA_EN;
   const profile = data.PROFILE_DATA;
   const skills = data.SKILLS_DATA;
-  const projects = data.PROJECTS_DATA;
+  const projects = [BAOBAB_PROJECTS[lang], ...data.PROJECTS_DATA];
   const services = data.SERVICES_DATA;
   const certifications = data.CERTS_DATA;
   const timeline = data.TIMELINE_DATA;
