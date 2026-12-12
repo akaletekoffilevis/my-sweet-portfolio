@@ -5,7 +5,9 @@ import { useEffect } from "react";
  * Open Graph au chargement d'une page. `title`/`description` sont les
  * chaînes déjà dans la langue courante (via useT()).
  */
-export function usePageSEO(title: string, description: string) {
+const BASE = "https://akaletekoffilevis.vercel.app";
+
+export function usePageSEO(title: string, description: string, path: string = "/") {
   useEffect(() => {
     document.title = title;
     const set = (selector: string, attr: string, value: string) => {
@@ -17,5 +19,9 @@ export function usePageSEO(title: string, description: string) {
     set('meta[property="og:description"]', "content", description);
     set('meta[name="twitter:title"]', "content", title);
     set('meta[name="twitter:description"]', "content", description);
-  }, [title, description]);
+
+    const url = `${BASE}${path}`;
+    const canonical = document.querySelector('link[rel="canonical"]');
+    if (canonical) canonical.setAttribute("href", url);
+  }, [title, description, path]);
 }
