@@ -456,10 +456,28 @@ export const CERTS_DATA: Certification[] = [
   {
     id: "flufithon26",
     issuer: "FlutterHackathon 26",
-    title: "Participant — FlutterHackathon 26",
+    title: "Participant - FlutterHackathon 26",
     date: "Septembre 2026",
     kind: "image",
     file: "/images/certificat-flufithon26.webp"
+  },
+  {
+    id: "claude-academy-bfa0ff9e",
+    issuer: "Claude Academy",
+    title: "Completion Badge - Claude Academy",
+    date: "Decembre 2026",
+    kind: "image",
+    file: "https://academy.claude.com/badges/bfa0ff9e-4ceb-49de-b18d-e7e8a88200e0",
+    url: "https://academy.claude.com/badges/bfa0ff9e-4ceb-49de-b18d-e7e8a88200e0"
+  },
+  {
+    id: "claude-academy-10475831",
+    issuer: "Claude Academy",
+    title: "Completion Badge - Claude Academy",
+    date: "Decembre 2026",
+    kind: "image",
+    file: "https://academy.claude.com/badges/10475831-cde7-41ff-90fa-124a91e328c4",
+    url: "https://academy.claude.com/badges/10475831-cde7-41ff-90fa-124a91e328c4"
   }
 ];
 
