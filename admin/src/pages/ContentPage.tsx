@@ -1,4 +1,4 @@
-import clsx from "clsx";
+﻿import clsx from "clsx";
 import {
   Award,
   Braces,
@@ -20,6 +20,16 @@ import { useSearchParams } from "react-router-dom";
 import { ConfirmDialog } from "../components/ConfirmDialog";
 import { JsonEditor } from "../components/JsonEditor";
 import { ProfileForm } from "../components/ProfileForm";
+import { CollectionEditor } from "../components/CollectionEditor";
+import { SkillForm } from "../components/forms/SkillForm";
+import { ProjectForm } from "../components/forms/ProjectForm";
+import {
+  ServiceForm,
+  CertificationForm,
+  TimelineForm,
+  MethodForm,
+  SoftSkillForm,
+} from "../components/forms/SectionForms";
 import {
   Alert,
   Badge,
@@ -59,12 +69,12 @@ interface TabDefinition {
 
 const TABS: TabDefinition[] = [
   { key: "profile", label: "Profil", icon: UserRound },
-  { key: "skills", label: "Compétences", icon: Wrench },
+  { key: "skills", label: "CompÃ©tences", icon: Wrench },
   { key: "projects", label: "Projets", icon: FolderKanban },
   { key: "services", label: "Services", icon: Briefcase },
   { key: "certifications", label: "Certifications", icon: Award },
   { key: "timeline", label: "Parcours", icon: History },
-  { key: "method", label: "Méthode", icon: Workflow },
+  { key: "method", label: "MÃ©thode", icon: Workflow },
   { key: "softSkills", label: "Soft skills", icon: HeartHandshake },
   { key: "ui", label: "Textes UI", icon: Type },
   { key: "raw", label: "JSON brut", icon: Braces },
@@ -210,10 +220,10 @@ export function ContentPage() {
       const parsed: unknown = JSON.parse(value);
       const section = SECTION_DEFINITIONS.find((item) => item.key === key);
       if (section?.kind === "array" && !Array.isArray(parsed)) {
-        throw new Error("Un tableau JSON est attendu (par exemple [ … ]).");
+        throw new Error("Un tableau JSON est attendu (par exemple [ â€¦ ]).");
       }
       if (section?.kind === "object" && !isRecord(parsed)) {
-        throw new Error("Un objet JSON est attendu (par exemple { … }).");
+        throw new Error("Un objet JSON est attendu (par exemple { â€¦ }).");
       }
 
       const next: SiteContent = { ...content, [key]: parsed };
@@ -240,7 +250,7 @@ export function ContentPage() {
     try {
       const parsed: unknown = JSON.parse(value);
       if (!isRecord(parsed)) {
-        throw new Error("Un objet JSON est attendu (par exemple { … }).");
+        throw new Error("Un objet JSON est attendu (par exemple { â€¦ }).");
       }
       const normalized = normalizeContent(parsed as unknown as ContentDocument);
       setContent(normalized);
@@ -297,7 +307,7 @@ export function ContentPage() {
       } catch (error) {
         setSaveState("error");
         setSaveError(
-          `Le contenu a été enregistré, mais sa relecture a échoué. ${toErrorMessage(error)}`,
+          `Le contenu a Ã©tÃ© enregistrÃ©, mais sa relecture a Ã©chouÃ©. ${toErrorMessage(error)}`,
         );
         return;
       }
@@ -378,16 +388,16 @@ export function ContentPage() {
 
   const panelDescription =
     activeTab === "profile"
-      ? "Informations d'identité et de contact affichées sur le site public."
+      ? "Informations d'identitÃ© et de contact affichÃ©es sur le site public."
       : activeTab === "raw"
-        ? "Objet complet envoyé à l'API. Les champs lang et updatedAt sont gérés automatiquement."
+        ? "Objet complet envoyÃ© Ã  l'API. Les champs lang et updatedAt sont gÃ©rÃ©s automatiquement."
         : (activeSection?.description ?? "");
 
   return (
     <div className="space-y-6">
       <PageHeader
         title="Contenu"
-        description="Gérez l'ensemble des sections du portfolio, en français et en anglais."
+        description="GÃ©rez l'ensemble des sections du portfolio, en franÃ§ais et en anglais."
         actions={
           <div className="flex flex-wrap items-center gap-2">
             <div
@@ -397,7 +407,7 @@ export function ContentPage() {
             >
               {(
                 [
-                  { value: "fr", label: "Français" },
+                  { value: "fr", label: "FranÃ§ais" },
                   { value: "en", label: "English" },
                 ] as const
               ).map((option) => (
@@ -443,25 +453,25 @@ export function ContentPage() {
           <span>
             Langue :{" "}
             <strong className="font-medium text-slate-700">
-              {lang === "fr" ? "Français" : "English"}
+              {lang === "fr" ? "FranÃ§ais" : "English"}
             </strong>
           </span>
           <span className="hidden text-slate-300 sm:inline" aria-hidden="true">
-            ·
+            Â·
           </span>
           <span>
-            Dernière mise à jour :{" "}
+            DerniÃ¨re mise Ã  jour :{" "}
             <strong className="font-medium text-slate-700">
-              {updatedAt ? formatDateTime(updatedAt) : "—"}
+              {updatedAt ? formatDateTime(updatedAt) : "â€”"}
             </strong>
           </span>
         </div>
         <div className="flex items-center gap-2">
-          {hasDraftErrors && <Badge tone="red">JSON à corriger</Badge>}
+          {hasDraftErrors && <Badge tone="red">JSON Ã  corriger</Badge>}
           {isDirty ? (
-            <Badge tone="amber">Modifications non enregistrées</Badge>
+            <Badge tone="amber">Modifications non enregistrÃ©es</Badge>
           ) : (
-            <Badge tone="green">À jour</Badge>
+            <Badge tone="green">Ã€ jour</Badge>
           )}
         </div>
       </div>
@@ -473,8 +483,8 @@ export function ContentPage() {
       )}
 
       {saveState === "success" && (
-        <Alert tone="success" title="Contenu enregistré">
-          Les modifications ont été enregistrées et le contenu a été rechargé
+        <Alert tone="success" title="Contenu enregistrÃ©">
+          Les modifications ont Ã©tÃ© enregistrÃ©es et le contenu a Ã©tÃ© rechargÃ©
           {savedAt ? ` (${formatDateTime(savedAt)})` : ""}.
         </Alert>
       )}
@@ -482,7 +492,7 @@ export function ContentPage() {
       {hasDraftErrors && (
         <Alert tone="warning" title="JSON invalide">
           Corrigez la section en erreur avant d'enregistrer. Les modifications
-          invalides ne sont pas appliquées au contenu.
+          invalides ne sont pas appliquÃ©es au contenu.
         </Alert>
       )}
 
@@ -495,7 +505,7 @@ export function ContentPage() {
             className="mt-3"
             onClick={() => setReloadKey((key) => key + 1)}
           >
-            Réessayer
+            RÃ©essayer
           </Button>
         </Alert>
       )}
@@ -585,35 +595,47 @@ export function ContentPage() {
                     value={drafts.raw}
                     onChange={handleRawChange}
                     error={draftErrors.raw ?? null}
-                    description="Astuce : les sections « Témoignages » et « Articles » sont également modifiables ici."
+                    description="Astuce : les sections Â« TÃ©moignages Â» et Â« Articles Â» sont Ã©galement modifiables ici."
                     onReset={handleResetRaw}
                   />
                   <p className="text-xs text-slate-400">
                     L'objet doit contenir les sections du portfolio. Les champs
-                    manquants seront initialisés avec des valeurs vides.
+                    manquants seront initialisÃ©s avec des valeurs vides.
                   </p>
                 </div>
               )}
 
-              {activeSection && (
-                <div className="space-y-3 p-5">
-                  <JsonEditor
-                    id={`content-editor-${activeSection.key}`}
-                    label={activeDefinition.label}
-                    value={drafts[activeSection.key]}
-                    onChange={(value) =>
-                      handleSectionChange(activeSection.key, value)
-                    }
-                    error={draftErrors[activeSection.key] ?? null}
-                    onReset={() => handleResetSection(activeSection.key)}
-                  />
-                  <p className="text-xs text-slate-400">
-                    La sauvegarde envoie l'intégralité du contenu de la langue
-                    sélectionnée. Le compteur reflète la dernière version
-                    valide.
-                  </p>
-                </div>
-              )}
+               {activeSection && activeSection.key !== "ui" && content && (
+                 <div className="p-5">
+                   {activeSection.key === "skills" && (
+                     <CollectionEditor title="CompÃ©tences" description="Ajoutez, modifiez ou supprimez des compÃ©tences." items={(content.skills as unknown as Record<string, unknown>[]) ?? []} onChange={(items) => handleSectionChange("skills", JSON.stringify(items, null, 2))} createEmpty={() => ({ name: "", category: "languages", level: 50, experienceYears: 1, icon: "", description: "" })} renderItem={(item) => (<div><p className="font-medium text-slate-900">{String(item.name ?? "")}</p><p className="text-xs text-slate-500">{String(item.category ?? "")} Â· niveau {String(item.level ?? "")}</p></div>)} renderForm={(item, setItem) => <SkillForm item={item} onChange={setItem} />} addLabel="Ajouter une compÃ©tence" disabled={saveState === "saving"} />
+                    )}
+                   {activeSection.key === "projects" && (
+                     <CollectionEditor title="Projets" description="Ajoutez, modifiez ou supprimez des projets." items={(content.projects as unknown as Record<string, unknown>[]) ?? []} onChange={(items) => handleSectionChange("projects", JSON.stringify(items, null, 2))} createEmpty={() => ({ id: "", category: "web", title: "", period: "", description: "", techStack: [], githubUrl: "", demoUrl: "", liveUrl: "" })} renderItem={(item) => (<div><p className="font-medium text-slate-900">{String(item.title ?? "")}</p><p className="text-xs text-slate-500">{String(item.category ?? "")} Â· {String(item.period ?? "")}</p></div>)} renderForm={(item, setItem) => <ProjectForm item={item} onChange={setItem} />} addLabel="Ajouter un projet" disabled={saveState === "saving"} />
+                    )}
+                   {activeSection.key === "services" && (
+                     <CollectionEditor title="Services" description="Ajoutez, modifiez ou supprimez des services." items={(content.services as unknown as Record<string, unknown>[]) ?? []} onChange={(items) => handleSectionChange("services", JSON.stringify(items, null, 2))} createEmpty={() => ({ title: "", icon: "", desc: "", tech: "" })} renderItem={(item) => (<div><p className="font-medium text-slate-900">{String(item.title ?? "")}</p><p className="text-xs text-slate-500">{String(item.tech ?? "")}</p></div>)} renderForm={(item, setItem) => <ServiceForm item={item} onChange={setItem} />} addLabel="Ajouter un service" disabled={saveState === "saving"} />
+                    )}
+                   {activeSection.key === "certifications" && (
+                     <CollectionEditor title="Certifications" description="Ajoutez, modifiez ou supprimez des certifications." items={(content.certifications as unknown as Record<string, unknown>[]) ?? []} onChange={(items) => handleSectionChange("certifications", JSON.stringify(items, null, 2))} createEmpty={() => ({ id: "", issuer: "", title: "", date: "", kind: "image", file: "", url: "" })} renderItem={(item) => (<div><p className="font-medium text-slate-900">{String(item.title ?? "")}</p><p className="text-xs text-slate-500">{String(item.issuer ?? "")} Â· {String(item.date ?? "")}</p></div>)} renderForm={(item, setItem) => <CertificationForm item={item} onChange={setItem} />} addLabel="Ajouter une certification" disabled={saveState === "saving"} />
+                    )}
+                   {activeSection.key === "timeline" && (
+                     <CollectionEditor title="Parcours" description="Ajoutez, modifiez ou supprimez des Ã©tapes." items={(content.timeline as unknown as Record<string, unknown>[]) ?? []} onChange={(items) => handleSectionChange("timeline", JSON.stringify(items, null, 2))} createEmpty={() => ({ period: "", title: "", desc: "", tags: [], current: false })} renderItem={(item) => (<div><p className="font-medium text-slate-900">{String(item.title ?? "")}</p><p className="text-xs text-slate-500">{String(item.period ?? "")}</p></div>)} renderForm={(item, setItem) => <TimelineForm item={item} onChange={setItem} />} addLabel="Ajouter une Ã©tape" disabled={saveState === "saving"} />
+                    )}
+                   {activeSection.key === "method" && (
+                     <CollectionEditor title="MÃ©thode" description="Ajoutez, modifiez ou supprimez des Ã©tapes." items={(content.method as unknown as Record<string, unknown>[]) ?? []} onChange={(items) => handleSectionChange("method", JSON.stringify(items, null, 2))} createEmpty={() => ({ step: "", title: "", desc: "" })} renderItem={(item) => (<div><p className="font-medium text-slate-900">{String(item.title ?? "")}</p><p className="text-xs text-slate-500">{String(item.step ?? "")}</p></div>)} renderForm={(item, setItem) => <MethodForm item={item} onChange={setItem} />} addLabel="Ajouter une Ã©tape" disabled={saveState === "saving"} />
+                    )}
+                   {activeSection.key === "softSkills" && (
+                     <CollectionEditor title="Soft skills" description="Ajoutez, modifiez ou supprimez des soft skills." items={(content.softSkills as unknown as Record<string, unknown>[]) ?? []} onChange={(items) => handleSectionChange("softSkills", JSON.stringify(items, null, 2))} createEmpty={() => ({ icon: "", title: "", desc: "" })} renderItem={(item) => (<div><p className="font-medium text-slate-900">{String(item.title ?? "")}</p><p className="text-xs text-slate-500">{String(item.icon ?? "")}</p></div>)} renderForm={(item, setItem) => <SoftSkillForm item={item} onChange={setItem} />} addLabel="Ajouter un soft skill" disabled={saveState === "saving"} />
+                    )}
+                 </div>
+               )} 
+               {activeSection && activeSection.key === "ui" && (
+                 <div className="space-y-3 p-5">
+                   <JsonEditor id={`content-editor-${activeSection.key}`} label={activeDefinition.label} value={drafts[activeSection.key]} onChange={(value) => handleSectionChange(activeSection.key, value)} error={draftErrors[activeSection.key] ?? null} onReset={() => handleResetSection(activeSection.key)} />
+                   <p className="text-xs text-slate-400">Les textes d'interface restent Ã©ditables en JSON (structure imbriquÃ©e). La sauvegarde envoie l'intÃ©gralitÃ© du contenu de la langue sÃ©lectionnÃ©e.</p>
+                 </div>
+               )} 
             </div>
           </Card>
         </div>
@@ -622,7 +644,7 @@ export function ContentPage() {
       <ConfirmDialog
         open={pendingAction !== null}
         title="Abandonner les modifications ?"
-        description="Des modifications non enregistrées seront perdues si vous continuez. Cette action ne peut pas être annulée."
+        description="Des modifications non enregistrÃ©es seront perdues si vous continuez. Cette action ne peut pas Ãªtre annulÃ©e."
         confirmLabel="Abandonner"
         tone="danger"
         onConfirm={confirmPending}
