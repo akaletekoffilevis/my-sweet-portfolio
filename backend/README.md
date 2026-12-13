@@ -1,4 +1,4 @@
-# Portfolio API — Koffi Lévis Akalete
+# Portfolio API — Koffi Lévis AKALETE
 
 API backend du portfolio : contenu bilingue (FR/EN), réglages du site (design / langue / titre),
 formulaire de contact, et administration protégée par JWT.
@@ -27,7 +27,7 @@ Au démarrage, l'API :
 
 1. crée le fichier `portfolio.db` (via `EnsureCreated()`),
 2. amorce le contenu FR/EN depuis `Seed/portfolio.json` si la table est vide,
-3. crée les réglages `activeDesign=editorial`, `defaultLang=fr`, `siteTitle=Portfolio — Koffi Lévis Akalete`,
+3. crée les réglages `activeDesign=editorial`, `defaultLang=fr`, `siteTitle=Portfolio — Koffi Lévis AKALETE`,
 4. crée le compte administrateur de démonstration.
 
 Pour repartir de zéro : arrêter l'API et supprimer `portfolio.db` (il sera recréé et re-seedé).
@@ -86,7 +86,7 @@ curl -s http://localhost:5080/api/admin/messages?status=new\&page=1\&pageSize=20
 curl -s -X PUT http://localhost:5080/api/admin/settings \
   -H "Authorization: Bearer $TOKEN" \
   -H "Content-Type: application/json" \
-  -d "{\"activeDesign\":\"playful\",\"defaultLang\":\"fr\",\"siteTitle\":\"Portfolio — Koffi Lévis Akalete\"}"
+  -d "{\"activeDesign\":\"playful\",\"defaultLang\":\"fr\",\"siteTitle\":\"Portfolio — Koffi Lévis AKALETE\"}"
 ```
 
 ### Exemple — envoi d'un message

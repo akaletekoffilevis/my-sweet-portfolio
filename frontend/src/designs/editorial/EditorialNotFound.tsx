@@ -11,12 +11,12 @@ export function EditorialNotFound() {
       ? {
           title: 'Page introuvable',
           body: 'Cette adresse ne correspond à aucune page du portfolio. Le lien est peut-être ancien ou mal orthographié.',
-          seo: 'Page introuvable — Koffi Lévis Akalete',
+          seo: 'Page introuvable — Koffi Lévis AKALETE',
         }
       : {
           title: 'Page not found',
           body: 'This address does not match any page of the portfolio. The link may be old or mistyped.',
-          seo: 'Page not found — Koffi Lévis Akalete',
+          seo: 'Page not found — Koffi Lévis AKALETE',
         }
 
   return (

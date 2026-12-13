@@ -27,7 +27,7 @@ export const API_BASE = (envApiUrl ?? 'http://localhost:5080').replace(/\/+$/, '
 export const fallbackSettings: Settings = {
   activeDesign: 'editorial',
   defaultLang: 'fr',
-  siteTitle: 'Koffi Lévis Akalete — Développeur Full Stack Junior',
+  siteTitle: 'Koffi Lévis AKALETE — Développeur Full Stack Junior',
 }
 
 export class ApiError extends Error {

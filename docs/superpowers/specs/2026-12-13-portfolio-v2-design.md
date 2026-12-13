@@ -6,7 +6,7 @@
 
 ## Intent & Why
 
-Refondre le portfolio de Koffi Lévis Akalete autour de trois briques :
+Refondre le portfolio de Koffi Lévis AKALETE autour de trois briques :
 
 1. un **front public** React avec **deux directions artistiques switchables** ;
 2. un **back-office admin** React qui pilote le contenu, les messages et le design actif ;

@@ -1,4 +1,4 @@
-# Portfolio — Koffi Lévis Akalete
+# Portfolio — Koffi Lévis AKALETE
 
 Portfolio professionnel — Ambassadeur 10000 CODEURS, Développeur Full Stack Junior.
 

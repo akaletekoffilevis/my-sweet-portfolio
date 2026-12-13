@@ -1,4 +1,4 @@
-# Contenu du portfolio — Koffi Lévis Akalete
+# Contenu du portfolio — Koffi Lévis AKALETE
 
 > **Source de vérité :** [`content/portfolio.json`](../content/portfolio.json).
 > Ce document est une vue lisible générée depuis ce fichier. Toute modification de contenu se fait dans le JSON (ou, à terme, depuis l'admin) puis se propage à l'API et au front.
@@ -13,7 +13,7 @@
 
 | Champ | Valeur |
 |---|---|
-| Nom | Koffi Lévis Akalete |
+| Nom | Koffi Lévis AKALETE |
 | Titre | Ambassadeur 10000 CODEURS \| Développeur Full Stack Junior |
 | Localisation | Niamey, Niger / Télétravail possible |
 | Téléphone | +227 91 53 52 20 |
@@ -40,7 +40,7 @@
 
 | Champ | Valeur |
 |---|---|
-| Nom | Koffi Lévis Akalete |
+| Nom | Koffi Lévis AKALETE |
 | Titre | 10000 CODEURS Ambassador \| Full Stack Junior Developer |
 | Localisation | Niamey, Niger / Remote work available |
 | Téléphone | +227 91 53 52 20 |
@@ -304,7 +304,7 @@ Clés disponibles : `nav`, `home`, `projetsPage`, `about`, `servicesPage`, `cont
 
 ## 10. Règles de marque
 
-- Nom public : **Koffi Lévis Akalete**
+- Nom public : **Koffi Lévis AKALETE**
 - Positionnement : **Ambassadeur 10000 CODEURS · Développeur Full Stack Junior**
 - Basé à **Niamey, Niger** — télétravail possible
 - Langues du site : **français par défaut**, anglais disponible
