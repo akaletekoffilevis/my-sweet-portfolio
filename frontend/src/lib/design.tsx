@@ -15,7 +15,7 @@ const DesignContext = createContext<DesignContextValue | null>(null)
 const DESIGN_STORAGE_KEY = 'portfolio.design-override'
 
 function isDesignName(value: string | null): value is DesignName {
-  return value === 'editorial' || value === 'playful'
+  return value === 'editorial' || value === 'playful' || value === 'minimal' || value === 'brutalist' || value === 'corporate' || value === 'swiss' || value === 'magazine' || value === 'terminal' || value === 'soft' || value === 'glass' || value === 'retro' || value === 'earthy'
 }
 
 function readUrlOverride(search: string): DesignName | null {
@@ -50,13 +50,22 @@ export function DesignProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     let active = true
-    getSettings().then((next) => {
-      if (!active) return
-      setSettings(next)
-      setReady(true)
-    })
+    const load = () => {
+      getSettings()
+        .then((next) => {
+          if (!active) return
+          setSettings(next)
+          setReady(true)
+        })
+        .catch(() => {
+          // Keep the last known settings if the API is temporarily unavailable.
+        })
+    }
+    load()
+    const interval = window.setInterval(load, 6000)
     return () => {
       active = false
+      window.clearInterval(interval)
     }
   }, [])
 

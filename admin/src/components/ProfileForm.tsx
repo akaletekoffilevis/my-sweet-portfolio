@@ -148,6 +148,16 @@ export function ProfileForm({ profile, onChange, disabled = false }: ProfileForm
                 onChange={(event) => onChange(avatarKey, event.target.value)}
                 disabled={disabled}
               />
+              <TextField
+                label="CV (URL)"
+                name="cvUrl"
+                type="url"
+                placeholder="/cv_koffi_levis_akalete.pdf"
+                hint="URL absolue ou chemin relatif vers le CV, par exemple /cv_koffi_levis_akalete.pdf."
+                value={text(profile.cvUrl)}
+                onChange={(event) => onChange("cvUrl", event.target.value)}
+                disabled={disabled}
+              />
             </div>
           </div>
         </div>

@@ -3,7 +3,7 @@
  * Ils décrivent strictement le contrat exposé par l'API ASP.NET Core.
  */
 
-export type DesignId = "editorial" | "playful";
+export type DesignId = "editorial" | "playful" | "minimal" | "brutalist" | "corporate" | "swiss" | "magazine" | "terminal" | "soft" | "glass" | "retro" | "earthy";
 export type Lang = "fr" | "en";
 export type MessageStatus = "new" | "read" | "archived";
 export type MessageFilter = MessageStatus | "all";
@@ -54,6 +54,7 @@ export interface ProfileContent {
   whatsapp?: string;
   avatar?: string;
   avatarUrl?: string;
+  cvUrl?: string;
   [key: string]: unknown;
 }
 

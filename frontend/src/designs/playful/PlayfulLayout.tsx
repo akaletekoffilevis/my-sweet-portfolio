@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, Outlet, useLocation } from 'react-router-dom'
 import { ArrowUp, Clock, Mail, MapPin, Menu, Phone, Sparkles, Star, X } from 'lucide-react'
 import { LanguageSwitcher } from '../../components/LanguageSwitcher'
+import { ThemeSwitcher } from '../../components/ThemeSwitcher'
 import { SocialLinks } from '../../components/SocialLinks'
 import { useSite } from '../../lib/site'
 
@@ -122,6 +123,7 @@ function PlayfulHeader() {
 
           <div className="flex items-center gap-2">
             <LanguageSwitcher variant="playful" />
+            <ThemeSwitcher />
             <Link
               to="/#contact"
               className="hidden items-center gap-1.5 rounded-full border-2 border-ink bg-ink px-4 py-2 font-play text-[13px] font-bold text-cream transition-transform hover:-rotate-2 hover:bg-lemon hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 sm:inline-flex"

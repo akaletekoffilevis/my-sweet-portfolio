@@ -1,7 +1,5 @@
-import clsx from "clsx";
 import { Check, ExternalLink, Palette, RefreshCw } from "lucide-react";
 import { useEffect, useState } from "react";
-import { DesignPreview } from "../components/DesignPreview";
 import {
   Alert,
   Badge,
@@ -13,7 +11,7 @@ import {
 } from "../components/ui";
 import { api, toErrorMessage } from "../lib/api";
 import { PUBLIC_SITE_DESIGN_URL } from "../lib/config";
-import { DESIGNS, designLabel } from "../lib/designs";
+import { DESIGNS, designLabel, getDesign } from "../lib/designs";
 import type { DesignId, SiteSettings } from "../types";
 
 export function AppearancePage() {
@@ -150,84 +148,46 @@ export function AppearancePage() {
           >
             <fieldset>
               <legend className="sr-only">Design du site public</legend>
-              <div className="grid gap-5 lg:grid-cols-2">
-                {DESIGNS.map((design) => {
-                  const isSelected = selected === design.id;
-                  const isActive = settings.activeDesign === design.id;
-
-                  return (
-                    <label
-                      key={design.id}
-                      className={clsx(
-                        "relative flex cursor-pointer flex-col overflow-hidden rounded-xl border bg-white shadow-sm transition-all focus-within:ring-2 focus-within:ring-blue-600 focus-within:ring-offset-2",
-                        isSelected
-                          ? "border-blue-600 ring-2 ring-blue-600/15"
-                          : "border-slate-200 hover:border-slate-300 hover:shadow",
-                      )}
-                    >
-                      <input
-                        type="radio"
-                        name="design"
-                        value={design.id}
-                        checked={isSelected}
-                        onChange={() => {
-                          setSelected(design.id);
-                          setSuccess(false);
-                          setSaveError(null);
-                        }}
-                        className="sr-only"
-                      />
-                      <div className="flex items-start justify-between gap-3 border-b border-slate-200 px-5 py-4">
-                        <div>
-                          <p className="text-[11px] font-semibold uppercase tracking-widest text-slate-400">
-                            Design {design.letter}
-                          </p>
-                          <h2 className="mt-1 text-lg font-semibold text-slate-900">
-                            {design.name}
-                          </h2>
-                          <p className="mt-0.5 text-sm text-slate-500">
-                            {design.tagline}
-                          </p>
-                        </div>
-                        <div className="flex flex-col items-end gap-2">
-                          {isActive && <Badge tone="green">Actif</Badge>}
-                          <span
-                            aria-hidden="true"
-                            className={clsx(
-                              "grid h-5 w-5 place-items-center rounded-full border transition-colors",
-                              isSelected
-                                ? "border-blue-600 bg-blue-600 text-white"
-                                : "border-slate-300 bg-white",
-                            )}
-                          >
-                            {isSelected && <Check className="h-3 w-3" />}
-                          </span>
-                        </div>
-                      </div>
-
-                      <div className="p-5">
-                        <DesignPreview design={design.id} />
-                      </div>
-
-                      <div className="px-5 pb-5">
-                        <p className="text-sm leading-6 text-slate-600">
-                          {design.description}
-                        </p>
-                        <ul className="mt-3 flex flex-wrap gap-1.5">
-                          {design.traits.map((trait) => (
-                            <li
-                              key={trait}
-                              className="rounded-full bg-slate-100 px-2.5 py-1 text-xs text-slate-600"
-                            >
-                              {trait}
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                    </label>
-                  );
-                })}
+              <div className="grid gap-3 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end">
+                <label className="block">
+                  <span className="mb-1.5 block text-xs font-semibold uppercase tracking-widest text-slate-500">
+                    Design actif à appliquer
+                  </span>
+                  <select
+                    value={selected}
+                    onChange={(event) => {
+                      setSelected(event.target.value as DesignId);
+                      setSuccess(false);
+                      setSaveError(null);
+                    }}
+                    className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm font-medium text-slate-900 shadow-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/30"
+                  >
+                    {DESIGNS.map((design) => (
+                      <option key={design.id} value={design.id}>
+                        {design.letter} — {design.name} · {design.tagline}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+                {settings.activeDesign === selected ? (
+                  <Badge tone="green" className="justify-self-start sm:justify-self-end">
+                    Actif
+                  </Badge>
+                ) : null}
               </div>
+              <p className="mt-3 text-xs text-slate-500">
+                {getDesign(selected).description}
+              </p>
+              <ul className="mt-2 flex flex-wrap gap-1.5">
+                {getDesign(selected).traits.map((trait) => (
+                  <li
+                    key={trait}
+                    className="rounded-full bg-slate-100 px-2.5 py-1 text-xs text-slate-600"
+                  >
+                    {trait}
+                  </li>
+                ))}
+              </ul>
             </fieldset>
 
             <Card className="mt-5 flex flex-wrap items-center justify-between gap-4 px-4 py-4">

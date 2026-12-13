@@ -3,6 +3,7 @@ import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom'
 import { getDesign } from './designs/registry'
 import { DesignProvider, useActiveDesign } from './lib/design'
 import { SiteProvider } from './lib/site'
+import { ThemeProvider } from './lib/theme'
 
 function ScrollManager() {
   const location = useLocation()
@@ -52,11 +53,13 @@ function AppShell() {
 export default function App() {
   return (
     <BrowserRouter>
-      <DesignProvider>
-        <SiteProvider>
-          <AppShell />
-        </SiteProvider>
-      </DesignProvider>
+      <ThemeProvider>
+        <DesignProvider>
+          <SiteProvider>
+            <AppShell />
+          </SiteProvider>
+        </DesignProvider>
+      </ThemeProvider>
     </BrowserRouter>
   )
 }

@@ -3,6 +3,7 @@ import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 import { ArrowUp, ArrowUpRight, Clock, Mail, MapPin, Menu, Phone, X } from 'lucide-react'
 import { LanguageSwitcher } from '../../components/LanguageSwitcher'
 import { SocialLinks } from '../../components/SocialLinks'
+import { ThemeSwitcher } from '../../components/ThemeSwitcher'
 import { useSite } from '../../lib/site'
 
 function EditorialHeader() {
@@ -93,6 +94,7 @@ function EditorialHeader() {
 
         <div className="flex items-center gap-2 sm:gap-3">
           <LanguageSwitcher />
+          <ThemeSwitcher />
           <Link
             to="/#contact"
             className="hidden items-center gap-2 bg-ink px-4 py-2.5 text-[12px] font-semibold text-white transition-colors hover:bg-coral-deep focus-visible:outline-2 focus-visible:outline-offset-2 sm:inline-flex"

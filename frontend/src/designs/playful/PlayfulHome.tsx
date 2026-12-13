@@ -187,7 +187,7 @@ function PlayfulHero() {
                 <Star size={14} className="fill-lemon" aria-hidden="true" />
               </Link>
               <a
-                href="/cv_koffi_levis_akalete.pdf"
+                href={profile.cvUrl || "/cv_koffi_levis_akalete.pdf"}
                 download
                 className="inline-flex items-center gap-1.5 px-2 py-3 font-play text-[13px] font-bold underline decoration-2 underline-offset-4 hover:text-coral-deep"
               >
@@ -1039,7 +1039,7 @@ function PlayfulContact() {
                 <SocialLinks variant="playful" />
                 <CopyEmailButton variant="playful" />
                 <a
-                  href="/cv_koffi_levis_akalete.pdf"
+                  href={profile.cvUrl || "/cv_koffi_levis_akalete.pdf"}
                   download
                   className="inline-flex items-center gap-1.5 rounded-full border-2 border-cream px-4 py-2 font-play text-xs font-bold hover:bg-cream hover:text-ink"
                 >

@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
   --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-display: "Space Grotesk", "Inter", ui-sans-serif, sans-serif;
@@ -23,6 +25,22 @@
   :root {
     --focus-color: #141414;
     color-scheme: light;
+  }
+
+  .dark {
+    --focus-color: #fffdf0;
+    color-scheme: dark;
+    --color-paper: #0b0b0d;
+    --color-blush: #1a1418;
+    --color-coral: #ff6b6b;
+    --color-coral-deep: #ff8a8a;
+    --color-ink: #f4f4f5;
+    --color-cream: #17171a;
+    --color-sky: #38bdf8;
+    --color-lemon: #facc15;
+    --color-mint: #4ade80;
+    --color-lilac: #a78bfa;
+    --color-sand: #292524;
   }
 
   html {

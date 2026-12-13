@@ -148,7 +148,7 @@ function EditorialHero() {
                     <ArrowRight size={15} aria-hidden="true" />
                   </Link>
                   <a
-                    href="/cv_koffi_levis_akalete.pdf"
+                    href={profile.cvUrl || "/cv_koffi_levis_akalete.pdf"}
                     download
                     className="inline-flex items-center gap-2 px-2 py-3 text-[12px] font-semibold text-ink/70 underline-offset-4 transition-colors hover:text-ink hover:underline focus-visible:outline-2 focus-visible:outline-offset-2"
                   >
@@ -874,7 +874,7 @@ function EditorialContact() {
             </div>
 
             <a
-              href="/cv_koffi_levis_akalete.pdf"
+              href={profile.cvUrl || "/cv_koffi_levis_akalete.pdf"}
               download
               className="mt-4 flex items-center justify-between gap-4 border border-ink/20 bg-white p-5 transition-colors hover:border-ink"
             >
