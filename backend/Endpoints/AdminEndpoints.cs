@@ -69,6 +69,16 @@ public static class AdminEndpoints
             .ProducesProblem(StatusCodes.Status401Unauthorized)
             .ProducesProblem(StatusCodes.Status404NotFound);
 
+        messages.MapPost("/{id:guid}/reply", ReplyMessage)
+            .WithName("AdminReplyMessage")
+            .WithSummary("Répond à un message par e-mail")
+            .WithDescription("Envoie un e-mail de réponse à l'expéditeur du message. Nécessite la configuration SMTP.")
+            .Accepts<ReplyMessageRequest>("application/json")
+            .Produces(StatusCodes.Status204NoContent)
+            .ProducesValidationProblem()
+            .ProducesProblem(StatusCodes.Status401Unauthorized)
+            .ProducesProblem(StatusCodes.Status404NotFound);
+
         return app;
     }
 
@@ -201,6 +211,32 @@ public static class AdminEndpoints
     {
         var deleted = await messages.DeleteAsync(id, cancellationToken);
         if (!deleted)
+        {
+            return TypedResults.Problem(
+                statusCode: StatusCodes.Status404NotFound,
+                title: "Message introuvable",
+                detail: $"Aucun message ne correspond à l'identifiant {id}.");
+        }
+
+        return TypedResults.NoContent();
+    }
+
+    private static async Task<Results<NoContent, ProblemHttpResult>> ReplyMessage(
+        Guid id,
+        ReplyMessageRequest request,
+        IMessageService messages,
+        CancellationToken cancellationToken)
+    {
+        if (string.IsNullOrWhiteSpace(request.Subject) || string.IsNullOrWhiteSpace(request.Body))
+        {
+            return TypedResults.Problem(
+                statusCode: StatusCodes.Status400BadRequest,
+                title: "Requête invalide",
+                detail: "Le sujet et le corps du message sont requis.");
+        }
+
+        var sent = await messages.ReplyAsync(id, request.Subject.Trim(), request.Body.Trim(), cancellationToken);
+        if (!sent)
         {
             return TypedResults.Problem(
                 statusCode: StatusCodes.Status404NotFound,

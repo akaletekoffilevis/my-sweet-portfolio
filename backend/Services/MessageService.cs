@@ -14,9 +14,11 @@ public interface IMessageService
     Task<MessageItem?> UpdateStatusAsync(Guid id, string status, CancellationToken cancellationToken);
 
     Task<bool> DeleteAsync(Guid id, CancellationToken cancellationToken);
+
+    Task<bool> ReplyAsync(Guid id, string subject, string body, CancellationToken cancellationToken);
 }
 
-public sealed class MessageService(PortfolioDbContext db) : IMessageService
+public sealed class MessageService(PortfolioDbContext db, IEmailService email) : IMessageService
 {
     public const int MaxPageSize = 100;
 
@@ -35,6 +37,22 @@ public sealed class MessageService(PortfolioDbContext db) : IMessageService
 
         db.Messages.Add(message);
         await db.SaveChangesAsync(cancellationToken);
+
+        _ = Task.Run(async () =>
+        {
+            try
+            {
+                await email.SendAsync(
+                    "admin@portfolio.local",
+                    $"Nouveau message : {message.Subject ?? "(sans sujet)"}",
+                    $"De : {message.Name} <{message.Email}>\n\n{message.Body}",
+                    CancellationToken.None);
+            }
+            catch
+            {
+                // best-effort
+            }
+        });
 
         return new CreateMessageResponse(message.Id, message.CreatedAt);
     }
@@ -90,6 +108,14 @@ public sealed class MessageService(PortfolioDbContext db) : IMessageService
 
         await db.SaveChangesAsync(cancellationToken);
         return ToItem(message);
+    }
+
+    public async Task<bool> ReplyAsync(Guid id, string subject, string body, CancellationToken cancellationToken)
+    {
+        var message = await db.Messages.AsNoTracking().FirstOrDefaultAsync(m => m.Id == id, cancellationToken);
+        if (message is null) return false;
+        await email.SendAsync(message.Email, subject, body, cancellationToken);
+        return true;
     }
 
     public async Task<bool> DeleteAsync(Guid id, CancellationToken cancellationToken)

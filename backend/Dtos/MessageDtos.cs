@@ -42,3 +42,11 @@ public sealed record UpdateMessageStatusRequest(
     [property: Required(ErrorMessage = "Le statut est requis.")]
     [property: RegularExpression("^(new|read|archived)$", ErrorMessage = "Le statut doit être « new », « read » ou « archived ».")]
     string? Status);
+
+public sealed record ReplyMessageRequest(
+    [property: Required(ErrorMessage = "Le sujet est requis.")]
+    [property: StringLength(200, MinimumLength = 1)]
+    string? Subject,
+    [property: Required(ErrorMessage = "Le corps est requis.")]
+    [property: StringLength(10000, MinimumLength = 1)]
+    string? Body);
