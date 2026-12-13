@@ -12,8 +12,6 @@ interface DesignContextValue {
 
 const DesignContext = createContext<DesignContextValue | null>(null)
 
-const DESIGN_STORAGE_KEY = 'portfolio.design-override'
-
 function isDesignName(value: string | null): value is DesignName {
   return value === 'editorial' || value === 'playful' || value === 'minimal' || value === 'brutalist' || value === 'corporate' || value === 'swiss' || value === 'magazine' || value === 'terminal' || value === 'soft' || value === 'glass' || value === 'retro' || value === 'earthy'
 }
@@ -23,29 +21,12 @@ function readUrlOverride(search: string): DesignName | null {
   return isDesignName(value) ? value : null
 }
 
-function readStoredOverride(): DesignName | null {
-  try {
-    const value = window.sessionStorage.getItem(DESIGN_STORAGE_KEY)
-    return isDesignName(value) ? value : null
-  } catch {
-    return null
-  }
-}
-
-function storeOverride(value: DesignName): void {
-  try {
-    window.sessionStorage.setItem(DESIGN_STORAGE_KEY, value)
-  } catch {
-    // Storage can be unavailable in private browsing contexts.
-  }
-}
-
 export function DesignProvider({ children }: { children: ReactNode }) {
   const location = useLocation()
   const [settings, setSettings] = useState<Settings>(fallbackSettings)
   const [ready, setReady] = useState(false)
   const [override, setOverride] = useState<DesignName | null>(
-    () => readUrlOverride(window.location.search) ?? readStoredOverride(),
+    () => readUrlOverride(window.location.search),
   )
 
   useEffect(() => {
@@ -73,7 +54,9 @@ export function DesignProvider({ children }: { children: ReactNode }) {
     const fromUrl = readUrlOverride(location.search)
     if (fromUrl) {
       setOverride(fromUrl)
-      storeOverride(fromUrl)
+    } else {
+      // No explicit ?design= in the URL: follow the admin's choice.
+      setOverride(null)
     }
   }, [location.search])
 

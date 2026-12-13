@@ -1036,22 +1036,22 @@
         "file": "/images/certificat-flufithon26.webp"
       },
       {
-        "id": "claude-academy-bfa0ff9e",
+        "id": "claude-academy-f90fa7f4",
         "issuer": "Claude Academy",
         "title": "Completion Badge - Claude Academy",
-        "date": "Decembre 2026",
+        "date": "2026",
         "kind": "image",
-        "file": "https://academy.claude.com/badges/bfa0ff9e-4ceb-49de-b18d-e7e8a88200e0",
-        "url": "https://academy.claude.com/badges/bfa0ff9e-4ceb-49de-b18d-e7e8a88200e0"
+        "file": "https://academy.claude.com/verify/f90fa7f40d3407697464a7a8afa25c30",
+        "url": "https://academy.claude.com/verify/f90fa7f40d3407697464a7a8afa25c30"
       },
       {
-        "id": "claude-academy-10475831",
+        "id": "claude-academy-c1c7ee41",
         "issuer": "Claude Academy",
         "title": "Completion Badge - Claude Academy",
-        "date": "Decembre 2026",
+        "date": "2026",
         "kind": "image",
-        "file": "https://academy.claude.com/badges/10475831-cde7-41ff-90fa-124a91e328c4",
-        "url": "https://academy.claude.com/badges/10475831-cde7-41ff-90fa-124a91e328c4"
+        "file": "https://academy.claude.com/verify/c1c7ee4190379676836ccdc1c6ebf1a1",
+        "url": "https://academy.claude.com/verify/c1c7ee4190379676836ccdc1c6ebf1a1"
       }
     ],
     "en": [
@@ -1175,22 +1175,22 @@
         "file": "/images/certificat-flufithon26.webp"
       },
       {
-        "id": "claude-academy-bfa0ff9e",
+        "id": "claude-academy-f90fa7f4",
         "issuer": "Claude Academy",
         "title": "Completion Badge - Claude Academy",
-        "date": "December 2026",
+        "date": "2026",
         "kind": "image",
-        "file": "https://academy.claude.com/badges/bfa0ff9e-4ceb-49de-b18d-e7e8a88200e0",
-        "url": "https://academy.claude.com/badges/bfa0ff9e-4ceb-49de-b18d-e7e8a88200e0"
+        "file": "https://academy.claude.com/verify/f90fa7f40d3407697464a7a8afa25c30",
+        "url": "https://academy.claude.com/verify/f90fa7f40d3407697464a7a8afa25c30"
       },
       {
-        "id": "claude-academy-10475831",
+        "id": "claude-academy-c1c7ee41",
         "issuer": "Claude Academy",
         "title": "Completion Badge - Claude Academy",
-        "date": "December 2026",
+        "date": "2026",
         "kind": "image",
-        "file": "https://academy.claude.com/badges/10475831-cde7-41ff-90fa-124a91e328c4",
-        "url": "https://academy.claude.com/badges/10475831-cde7-41ff-90fa-124a91e328c4"
+        "file": "https://academy.claude.com/verify/c1c7ee4190379676836ccdc1c6ebf1a1",
+        "url": "https://academy.claude.com/verify/c1c7ee4190379676836ccdc1c6ebf1a1"
       }
     ]
   },
