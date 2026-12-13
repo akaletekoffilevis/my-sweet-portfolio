@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
-import { ArrowUp, ArrowUpRight, Menu, X } from 'lucide-react'
-import { DesignSwitchLink } from '../../components/DesignSwitchLink'
+import { ArrowUp, ArrowUpRight, Clock, Mail, MapPin, Menu, Phone, X } from 'lucide-react'
 import { LanguageSwitcher } from '../../components/LanguageSwitcher'
 import { SocialLinks } from '../../components/SocialLinks'
 import { useSite } from '../../lib/site'
@@ -16,6 +15,20 @@ function EditorialHeader() {
   useEffect(() => {
     setOpen(false)
   }, [location.pathname, location.search, location.hash])
+
+  useEffect(() => {
+    if (!open) return
+    const previous = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setOpen(false)
+    }
+    window.addEventListener('keydown', onKey)
+    return () => {
+      document.body.style.overflow = previous
+      window.removeEventListener('keydown', onKey)
+    }
+  }, [open])
 
   const navItems = [
     { label: ui.nav.home, to: '/#home' },
@@ -100,34 +113,69 @@ function EditorialHeader() {
         </div>
       </div>
 
-      {open ? (
-        <div id="editorial-mobile-nav" className="border-t border-ink bg-blush px-5 pb-6 pt-4 lg:hidden">
-          <nav aria-label={ui.nav.mobileAria} className="flex flex-col">
-            {navItems.map((item, index) => (
-              <NavLink
-                key={item.to}
-                to={item.to}
-                className="flex items-center justify-between border-b border-ink/10 py-3 text-sm font-semibold"
-              >
-                <span>{item.label}</span>
-                <span className="font-display text-[10px] text-ink/40">
-                  {String(index + 1).padStart(2, '0')}
-                </span>
-              </NavLink>
-            ))}
-          </nav>
-          <div className="mt-5 flex items-center justify-between gap-4">
-            <SocialLinks variant="plain" />
-            <Link
-              to="/#contact"
-              className="inline-flex items-center gap-2 bg-ink px-4 py-2.5 text-[12px] font-semibold text-white"
+      <div
+        id="editorial-mobile-nav"
+        className={`fixed inset-0 z-50 lg:hidden transition-opacity duration-200 ${
+          open ? "opacity-100" : "pointer-events-none opacity-0"
+        }`}
+        aria-hidden={!open}
+      >
+        <button
+          type="button"
+          aria-label={ui.nav.close}
+          onClick={() => setOpen(false)}
+          className="absolute inset-0 bg-ink/40 backdrop-blur-[2px]"
+        />
+        <aside
+          role="dialog"
+          aria-modal="true"
+          aria-label={ui.nav.mobileAria}
+          className={`absolute right-0 top-0 flex h-full w-[84vw] max-w-sm flex-col border-l border-ink/20 bg-blush shadow-[-6px_0_24px_rgba(20,20,20,0.18)] transition-transform duration-300 ease-out ${
+            open ? "translate-x-0" : "translate-x-full"
+          }`}
+        >
+          <div className="flex items-center justify-between border-b border-ink/15 px-5 py-4">
+            <span className="font-display text-sm font-semibold tracking-[-0.02em]">{profile.name}</span>
+            <button
+              type="button"
+              onClick={() => setOpen(false)}
+              aria-label={ui.nav.close}
+              className="inline-flex h-9 w-9 items-center justify-center border border-ink/30 bg-white/70 transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2"
             >
-              {ui.bio.contact}
-              <ArrowUpRight size={14} aria-hidden="true" />
-            </Link>
+              <X size={18} aria-hidden="true" />
+            </button>
           </div>
-        </div>
-      ) : null}
+          <nav aria-label={ui.nav.mobileAria} className="flex-1 overflow-y-auto px-5 py-5">
+            <ul className="flex flex-col gap-1">
+              {navItems.map((item, index) => (
+                <li key={item.to}>
+                  <NavLink
+                    to={item.to}
+                    className="flex items-center justify-between border-b border-ink/10 py-3 text-sm font-semibold transition-colors hover:text-coral-deep focus-visible:outline-2 focus-visible:outline-offset-4"
+                  >
+                    <span>{item.label}</span>
+                    <span className="font-display text-[10px] text-ink/40">
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+                  </NavLink>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <div className="border-t border-ink/15 px-5 py-4">
+            <div className="flex items-center justify-between gap-4">
+              <SocialLinks variant="plain" className="text-ink/70" />
+              <Link
+                to="/#contact"
+                className="inline-flex items-center gap-2 bg-ink px-4 py-2.5 text-[12px] font-semibold text-white transition-colors hover:bg-coral-deep focus-visible:outline-2 focus-visible:outline-offset-2"
+              >
+                {ui.bio.contact}
+                <ArrowUpRight size={14} aria-hidden="true" />
+              </Link>
+            </div>
+          </div>
+        </aside>
+      </div>
     </header>
   )
 }
@@ -195,25 +243,36 @@ function EditorialFooter() {
             <h2 className="text-[10px] font-semibold uppercase tracking-[0.22em] text-white/45">
               {ui.contact.details}
             </h2>
-            <ul className="mt-4 space-y-2.5 text-sm text-white/75">
-              {profile.socials.email ? (
-                <li>
-                  <a
-                    href={`mailto:${profile.socials.email}`}
-                    className="transition-colors hover:text-coral"
-                  >
-                    {profile.socials.email}
-                  </a>
-                </li>
-              ) : null}
-              <li>
-                <a href={`tel:${profile.phone.replace(/\s+/g, '')}`} className="hover:text-coral">
-                  {profile.phone}
-                </a>
-              </li>
-              <li>{profile.location}</li>
-              <li>{ui.contact.timezone}</li>
-            </ul>
+               <ul className="mt-4 space-y-3 text-sm text-white/75">
+                 {profile.socials.email ? (
+                   <li>
+                     <a
+                       href={`mailto:${profile.socials.email}`}
+                       className="inline-flex items-center gap-2 transition-colors hover:text-coral"
+                     >
+                       <Mail size={15} className="shrink-0 opacity-70" aria-hidden="true" />
+                       {profile.socials.email}
+                     </a>
+                   </li>
+                 ) : null}
+                 <li>
+                   <a
+                     href={`tel:${profile.phone.replace(/\s+/g, "")}`}
+                     className="inline-flex items-center gap-2 transition-colors hover:text-coral"
+                   >
+                     <Phone size={15} className="shrink-0 opacity-70" aria-hidden="true" />
+                     {profile.phone}
+                   </a>
+                 </li>
+                 <li className="inline-flex items-center gap-2 text-white/60">
+                   <MapPin size={15} className="shrink-0 opacity-70" aria-hidden="true" />
+                   {profile.location}
+                 </li>
+                 <li className="inline-flex items-center gap-2 text-white/60">
+                   <Clock size={15} className="shrink-0 opacity-70" aria-hidden="true" />
+                   {ui.contact.timezone}
+                 </li>
+               </ul>
           </div>
         </div>
 
@@ -223,7 +282,6 @@ function EditorialFooter() {
           </p>
           <div className="flex flex-wrap items-center gap-4">
             <LanguageSwitcher />
-            <DesignSwitchLink className="text-white/60 hover:text-white" />
           </div>
         </div>
       </div>

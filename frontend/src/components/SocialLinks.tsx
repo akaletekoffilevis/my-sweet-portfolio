@@ -52,7 +52,7 @@ export function SocialLinks({ variant = 'editorial', className = '', iconSize = 
 
   const styles =
     variant === 'playful'
-      ? 'rounded-full border-2 border-ink bg-white hover:-translate-y-0.5 hover:bg-lemon'
+      ? 'rounded-full border-2 border-ink bg-white shadow-[2px_2px_0_0_#141414] hover:-translate-y-0.5 hover:bg-lemon hover:shadow-[3px_3px_0_0_#141414]'
       : variant === 'plain'
         ? 'text-current hover:text-coral-deep'
         : 'border border-ink/20 bg-white/70 hover:bg-ink hover:text-white'

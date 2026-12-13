@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, Outlet, useLocation } from 'react-router-dom'
-import { ArrowUp, Menu, Sparkles, Star, X } from 'lucide-react'
-import { DesignSwitchLink } from '../../components/DesignSwitchLink'
+import { ArrowUp, Clock, Mail, MapPin, Menu, Phone, Sparkles, Star, X } from 'lucide-react'
 import { LanguageSwitcher } from '../../components/LanguageSwitcher'
 import { SocialLinks } from '../../components/SocialLinks'
 import { useSite } from '../../lib/site'
@@ -16,6 +15,20 @@ function PlayfulHeader() {
   useEffect(() => {
     setOpen(false)
   }, [location.pathname, location.search, location.hash])
+
+  useEffect(() => {
+    if (!open) return
+    const previous = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setOpen(false)
+    }
+    window.addEventListener('keydown', onKey)
+    return () => {
+      document.body.style.overflow = previous
+      window.removeEventListener('keydown', onKey)
+    }
+  }, [open])
 
   const primary = [
     { label: ui.nav.about, to: '/#about' },
@@ -129,32 +142,70 @@ function PlayfulHeader() {
           </div>
         </div>
 
-        {open ? (
-          <div id="playful-mobile-nav" className="border-t-2 border-ink bg-cream px-4 pb-6 pt-4 md:hidden">
-            <nav aria-label={ui.nav.mobileAria} className="grid gap-2">
-              {allLinks.map((item, index) => (
-                <Link
-                  key={item.to}
-                  to={item.to}
-                  className="flex items-center justify-between rounded-xl border-2 border-ink bg-white px-4 py-2.5 font-play text-sm font-bold"
-                  style={{ transform: `rotate(${index % 2 === 0 ? '-0.5deg' : '0.5deg'})` }}
-                >
-                  {item.label}
-                  <span className="font-hand text-base text-ink/40">{String(index + 1).padStart(2, '0')}</span>
-                </Link>
-              ))}
-            </nav>
-            <div className="mt-4 flex items-center justify-between gap-3">
-              <SocialLinks variant="playful" />
-              <Link
-                to="/#contact"
-                className="inline-flex items-center gap-2 rounded-full border-2 border-ink bg-lemon px-4 py-2 font-play text-sm font-bold"
+        <div
+          id="playful-mobile-nav"
+          className={`fixed inset-0 z-50 md:hidden transition-opacity duration-200 ${
+            open ? 'opacity-100' : 'pointer-events-none opacity-0'
+          }`}
+          aria-hidden={!open}
+        >
+          <button
+            type="button"
+            aria-label={ui.nav.close}
+            onClick={() => setOpen(false)}
+            className="absolute inset-0 bg-ink/45 backdrop-blur-[2px]"
+          />
+          <aside
+            role="dialog"
+            aria-modal="true"
+            aria-label={ui.nav.mobileAria}
+            className={`absolute right-0 top-0 flex h-full w-[86vw] max-w-sm flex-col border-l-2 border-ink bg-cream shadow-[-8px_0_0_0_#141414] transition-transform duration-300 ease-out ${
+              open ? 'translate-x-0' : 'translate-x-full'
+            }`}
+          >
+            <div className="flex items-center justify-between border-b-2 border-ink px-5 py-4">
+              <span className="font-play text-sm font-extrabold tracking-[-0.02em]">
+                {profile.name}
+              </span>
+              <button
+                type="button"
+                onClick={() => setOpen(false)}
+                aria-label={ui.nav.close}
+                className="inline-flex h-9 w-9 items-center justify-center rounded-full border-2 border-ink bg-white transition-colors hover:bg-lemon focus-visible:outline-2 focus-visible:outline-offset-2"
               >
-                {ui.bio.contact}
-              </Link>
+                <X size={18} aria-hidden="true" />
+              </button>
             </div>
-          </div>
-        ) : null}
+            <nav aria-label={ui.nav.mobileAria} className="flex-1 overflow-y-auto px-5 py-5">
+              <ul className="grid gap-2">
+                {allLinks.map((item, index) => (
+                  <li key={item.to}>
+                    <Link
+                      to={item.to}
+                      className="flex items-center justify-between rounded-xl border-2 border-ink bg-white px-4 py-3 font-play text-sm font-bold transition-transform hover:-translate-y-0.5 hover:bg-lemon focus-visible:outline-2 focus-visible:outline-offset-2"
+                    >
+                      {item.label}
+                      <span className="font-hand text-base text-ink/40">
+                        {String(index + 1).padStart(2, '0')}
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+            <div className="border-t-2 border-ink px-5 py-4">
+              <div className="flex items-center justify-between gap-3">
+                <SocialLinks variant="playful" iconSize={18} />
+                <Link
+                  to="/#contact"
+                  className="inline-flex items-center gap-2 rounded-full border-2 border-ink bg-lemon px-4 py-2 font-play text-sm font-bold"
+                >
+                  {ui.bio.contact}
+                </Link>
+              </div>
+            </div>
+          </aside>
+        </div>
       </header>
     </>
   )
@@ -188,31 +239,34 @@ function PlayfulFooter() {
             <h2 className="text-[10px] font-bold uppercase tracking-[0.18em] text-ink/45">
               {ui.nav.navigation}
             </h2>
-            <ul className="mt-4 space-y-2">
+            <ul className="mt-4 space-y-3">
+              {profile.socials.email ? (
+                <li>
+                  <a
+                    href={`mailto:${profile.socials.email}`}
+                    className="inline-flex items-center gap-2 break-all font-semibold transition-colors hover:text-ink hover:underline"
+                  >
+                    <Mail size={16} className="shrink-0" aria-hidden="true" />
+                    {profile.socials.email}
+                  </a>
+                </li>
+              ) : null}
               <li>
-                <Link to="/#about" className="hover:underline">
-                  {ui.nav.about}
-                </Link>
+                <a
+                  href={`tel:${profile.phone.replace(/\s+/g, "")}`}
+                  className="inline-flex items-center gap-2 font-semibold transition-colors hover:text-ink hover:underline"
+                >
+                  <Phone size={16} className="shrink-0" aria-hidden="true" />
+                  {profile.phone}
+                </a>
               </li>
-              <li>
-                <Link to="/projets" className="hover:underline">
-                  {ui.nav.projects}
-                </Link>
+              <li className="inline-flex items-center gap-2 text-ink/70">
+                <MapPin size={16} className="shrink-0" aria-hidden="true" />
+                {profile.location}
               </li>
-              <li>
-                <Link to="/#services" className="hover:underline">
-                  {ui.nav.services}
-                </Link>
-              </li>
-              <li>
-                <Link to="/#skills" className="hover:underline">
-                  {ui.nav.skills}
-                </Link>
-              </li>
-              <li>
-                <Link to="/#certifications" className="hover:underline">
-                  {ui.nav.certifications}
-                </Link>
+              <li className="inline-flex items-center gap-2 text-ink/70">
+                <Clock size={16} className="shrink-0" aria-hidden="true" />
+                {ui.contact.timezone}
               </li>
             </ul>
           </nav>
@@ -246,7 +300,6 @@ function PlayfulFooter() {
           </p>
           <div className="flex flex-wrap items-center gap-4">
             <LanguageSwitcher variant="playful" />
-            <DesignSwitchLink className="font-play text-ink/65 hover:text-ink" />
           </div>
         </div>
       </div>
