@@ -7,6 +7,7 @@ import {
   useState,
   type ReactNode,
 } from 'react'
+import { useLocation, useNavigate } from 'react-router-dom'
 import { getContent, localContent } from './api'
 import { useActiveDesign } from './design'
 import type { Content, Lang } from '../types'
@@ -21,6 +22,11 @@ interface SiteContextValue {
 const SiteContext = createContext<SiteContextValue | null>(null)
 
 const LANG_STORAGE_KEY = 'portfolio.lang'
+
+function readUrlLang(search: string): Lang | null {
+  const value = new URLSearchParams(search).get('lang')
+  return value === 'fr' || value === 'en' ? value : null
+}
 
 function readStoredLang(): Lang | null {
   try {
@@ -41,7 +47,11 @@ function storeLang(lang: Lang): void {
 
 export function SiteProvider({ children }: { children: ReactNode }) {
   const { settings, ready: designReady } = useActiveDesign()
-  const [lang, setLangState] = useState<Lang>(() => readStoredLang() ?? 'fr')
+  const location = useLocation()
+  const navigate = useNavigate()
+  const [lang, setLangState] = useState<Lang>(
+    () => readUrlLang(window.location.search) ?? readStoredLang() ?? 'fr',
+  )
   const [content, setContent] = useState<Content>(localContent)
   const [hasLoaded, setHasLoaded] = useState(false)
 
@@ -50,6 +60,13 @@ export function SiteProvider({ children }: { children: ReactNode }) {
     if (readStoredLang()) return
     setLangState((current) => (current === 'fr' ? settings.defaultLang : current))
   }, [designReady, settings.defaultLang])
+
+  useEffect(() => {
+    const fromUrl = readUrlLang(location.search)
+    if (!fromUrl) return
+    storeLang(fromUrl)
+    setLangState(fromUrl)
+  }, [location.search])
 
   useEffect(() => {
     if (!designReady) return
@@ -68,10 +85,19 @@ export function SiteProvider({ children }: { children: ReactNode }) {
     document.documentElement.lang = lang
   }, [lang])
 
-  const setLang = useCallback((next: Lang) => {
-    storeLang(next)
-    setLangState(next)
-  }, [])
+  const setLang = useCallback(
+    (next: Lang) => {
+      storeLang(next)
+      setLangState(next)
+      const params = new URLSearchParams(window.location.search)
+      params.set('lang', next)
+      navigate(
+        { pathname: location.pathname, search: params.toString(), hash: location.hash },
+        { replace: true },
+      )
+    },
+    [location.hash, location.pathname, navigate],
+  )
 
   const value = useMemo<SiteContextValue>(
     () => ({ content, lang, setLang, ready: designReady && hasLoaded }),

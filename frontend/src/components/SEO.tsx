@@ -33,7 +33,12 @@ export function SEO({ title, description, image = '/og-image.png', person = fals
 
   useEffect(() => {
     const origin = window.location.origin
-    const canonical = `${origin}${window.location.pathname}`
+    const params = new URLSearchParams(window.location.search)
+    params.delete('design')
+    if (lang === 'fr') params.delete('lang')
+    else params.set('lang', lang)
+    const query = params.toString()
+    const canonical = `${origin}${window.location.pathname}${query ? `?${query}` : ''}`
     const imageUrl = absoluteUrl(image)
 
     document.title = title

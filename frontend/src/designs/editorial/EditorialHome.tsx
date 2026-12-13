@@ -108,10 +108,21 @@ function EditorialHero() {
               {ui.home.kicker}
             </p>
 
-            <h1 className="mt-6 font-display text-[clamp(3.6rem,9.4vw,8.8rem)] font-semibold leading-[0.82] tracking-[-0.065em]">
-              <span className="block">Koffi</span>
-              <span className="block">Lévis</span>
-              <span className="block text-ink/90">Akalete</span>
+            <h1
+              aria-label={profile.name}
+              className="mt-6 font-display text-[clamp(3.6rem,9.4vw,8.8rem)] font-semibold leading-[0.82] tracking-[-0.065em]"
+            >
+              {profile.name
+                .trim()
+                .split(/\s+/)
+                .map((part, index, parts) => (
+                  <span
+                    key={`${part}-${index}`}
+                    className={index === parts.length - 1 ? 'block text-ink/90' : 'block'}
+                  >
+                    {part}
+                  </span>
+                ))}
             </h1>
 
             <div className="mt-8 grid gap-8 sm:grid-cols-[1fr_auto] sm:items-end">

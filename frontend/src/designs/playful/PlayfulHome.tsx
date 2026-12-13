@@ -147,7 +147,10 @@ function PlayfulHero() {
               <Sparkles size={16} aria-hidden="true" />
             </span>
 
-            <h1 className="mt-6 font-play text-[clamp(3rem,8.4vw,7rem)] font-black leading-[0.86] tracking-[-0.065em]">
+            <h1
+              aria-label={[copy.line1, copy.line2, copy.line3, copy.note].join(' ')}
+              className="mt-6 font-play text-[clamp(3rem,8.4vw,7rem)] font-black leading-[0.86] tracking-[-0.065em]"
+            >
               <span className="block">{copy.line1}</span>
               <span className="relative block w-fit">
                 <span className="relative z-10">{copy.line2}</span>
