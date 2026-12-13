@@ -1,0 +1,112 @@
+import { useEffect } from 'react'
+import { useActiveDesign } from '../lib/design'
+import { useSite } from '../lib/site'
+
+interface SEOProps {
+  title: string
+  description: string
+  image?: string
+  person?: boolean
+}
+
+function upsertMeta(attribute: 'name' | 'property', key: string, content: string): void {
+  let element = document.head.querySelector<HTMLMetaElement>(`meta[${attribute}="${key}"]`)
+  if (!element) {
+    element = document.createElement('meta')
+    element.setAttribute(attribute, key)
+    document.head.appendChild(element)
+  }
+  element.setAttribute('content', content)
+}
+
+function absoluteUrl(value: string): string {
+  try {
+    return new URL(value, window.location.origin).toString()
+  } catch {
+    return value
+  }
+}
+
+export function SEO({ title, description, image = '/og-image.png', person = false }: SEOProps) {
+  const { content, lang } = useSite()
+  const { settings } = useActiveDesign()
+
+  useEffect(() => {
+    const origin = window.location.origin
+    const canonical = `${origin}${window.location.pathname}`
+    const imageUrl = absoluteUrl(image)
+
+    document.title = title
+    upsertMeta('name', 'description', description)
+    upsertMeta('property', 'og:title', title)
+    upsertMeta('property', 'og:description', description)
+    upsertMeta('property', 'og:type', 'website')
+    upsertMeta('property', 'og:url', canonical)
+    upsertMeta('property', 'og:image', imageUrl)
+    upsertMeta('property', 'og:site_name', settings.siteTitle)
+    upsertMeta('property', 'og:locale', lang === 'fr' ? 'fr_FR' : 'en_US')
+    upsertMeta('name', 'twitter:card', 'summary_large_image')
+    upsertMeta('name', 'twitter:title', title)
+    upsertMeta('name', 'twitter:description', description)
+    upsertMeta('name', 'twitter:image', imageUrl)
+
+    let link = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]')
+    if (!link) {
+      link = document.createElement('link')
+      link.rel = 'canonical'
+      document.head.appendChild(link)
+    }
+    link.href = canonical
+  }, [title, description, image, lang, settings.siteTitle])
+
+  useEffect(() => {
+    if (!person) return
+    const profile = content.profile[lang]
+    const skills = content.skills[lang]
+    const certifications = content.certifications[lang]
+    const socials = profile.socials
+
+    const schema = {
+      '@context': 'https://schema.org',
+      '@type': 'Person',
+      name: profile.name,
+      jobTitle: profile.title,
+      description: profile.bio,
+      url: window.location.origin,
+      image: absoluteUrl(profile.avatarUrl),
+      email: socials.email ? `mailto:${socials.email}` : undefined,
+      telephone: profile.phone,
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: profile.location.split(',')[0]?.trim() || 'Niamey',
+        addressCountry: 'NE',
+      },
+      sameAs: [socials.github, socials.linkedin].filter(
+        (value): value is string => typeof value === 'string' && value.length > 0,
+      ),
+      knowsAbout: skills.map((skill) => skill.name),
+      hasCredential: certifications.map((certification) => ({
+        '@type': 'EducationalOccupationalCredential',
+        name: certification.title,
+        credentialCategory: 'certificate',
+        recognizedBy: {
+          '@type': 'Organization',
+          name: certification.issuer,
+        },
+        url: certification.url,
+      })),
+    }
+
+    const script = document.createElement('script')
+    script.type = 'application/ld+json'
+    script.id = 'person-jsonld'
+    script.textContent = JSON.stringify(schema)
+    document.head.appendChild(script)
+
+    return () => {
+      script.remove()
+    }
+  }, [person, content, lang])
+
+  return null
+}

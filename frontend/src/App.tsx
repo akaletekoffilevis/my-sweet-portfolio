@@ -1,0 +1,62 @@
+import { useEffect } from 'react'
+import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom'
+import { getDesign } from './designs/registry'
+import { DesignProvider, useActiveDesign } from './lib/design'
+import { SiteProvider } from './lib/site'
+
+function ScrollManager() {
+  const location = useLocation()
+  const { activeDesign } = useActiveDesign()
+
+  useEffect(() => {
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const behavior: ScrollBehavior = reduce ? 'auto' : 'smooth'
+
+    if (!location.hash) {
+      window.scrollTo({ top: 0, behavior: 'auto' })
+      return
+    }
+
+    const id = decodeURIComponent(location.hash.slice(1))
+    let frame = window.requestAnimationFrame(() => {
+      const target = document.getElementById(id)
+      if (target) {
+        target.scrollIntoView({ behavior, block: 'start' })
+      }
+    })
+
+    return () => window.cancelAnimationFrame(frame)
+  }, [location.pathname, location.hash, location.search, activeDesign])
+
+  return null
+}
+
+function AppShell() {
+  const { activeDesign } = useActiveDesign()
+  const { Layout, Home, Projects, NotFound } = getDesign(activeDesign)
+
+  return (
+    <>
+      <ScrollManager />
+      <Routes key={activeDesign}>
+        <Route element={<Layout />}>
+          <Route path="/" element={<Home />} />
+          <Route path="/projets" element={<Projects />} />
+          <Route path="*" element={<NotFound />} />
+        </Route>
+      </Routes>
+    </>
+  )
+}
+
+export default function App() {
+  return (
+    <BrowserRouter>
+      <DesignProvider>
+        <SiteProvider>
+          <AppShell />
+        </SiteProvider>
+      </DesignProvider>
+    </BrowserRouter>
+  )
+}

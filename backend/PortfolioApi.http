@@ -1,0 +1,34 @@
+@PortfolioApi_HostAddress = http://localhost:5080
+
+### Santé de l'API
+GET {{PortfolioApi_HostAddress}}/api/health
+Accept: application/json
+
+### Contenu FR
+GET {{PortfolioApi_HostAddress}}/api/content/fr
+Accept: application/json
+
+### Réglages publics
+GET {{PortfolioApi_HostAddress}}/api/settings
+Accept: application/json
+
+### Connexion admin
+POST {{PortfolioApi_HostAddress}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "admin@portfolio.local",
+  "password": "ChangeMe123!"
+}
+
+### Envoi d'un message
+POST {{PortfolioApi_HostAddress}}/api/messages
+Content-Type: application/json
+
+{
+  "name": "Test Client",
+  "email": "test@example.com",
+  "subject": "Collaboration / Projet",
+  "whatsapp": "+227 90 00 00 00",
+  "message": "Bonjour, je souhaite discuter d'un projet web."
+}
