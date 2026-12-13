@@ -1,4 +1,5 @@
 import { SelectField, TextField, TextAreaField } from "../ui";
+import { ICON_OPTIONS } from "../../lib/icons";
 
 interface SkillFormProps {
   item: Record<string, unknown>;
@@ -27,7 +28,13 @@ export function SkillForm({ item, onChange }: SkillFormProps) {
       />
       <TextField label="Niveau (0-100)" name="level" type="number" value={String(num(item.level))} onChange={(e) => set("level", Number(e.target.value))} />
       <TextField label="Années d'expérience" name="experienceYears" type="number" value={String(num(item.experienceYears))} onChange={(e) => set("experienceYears", Number(e.target.value))} />
-      <TextField label="Icône (nom lucide)" name="icon" value={text(item.icon)} onChange={(e) => set("icon", e.target.value)} />
+      <SelectField
+        label="Icône"
+        name="icon"
+        value={text(item.icon) || "Code2"}
+        onChange={(e) => set("icon", e.target.value)}
+        options={ICON_OPTIONS.map((name) => ({ value: name, label: name }))}
+      />
       <div className="sm:col-span-2">
         <TextAreaField label="Description" name="description" rows={3} value={text(item.description)} onChange={(e) => set("description", e.target.value)} />
       </div>

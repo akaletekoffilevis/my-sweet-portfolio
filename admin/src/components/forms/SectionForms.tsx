@@ -1,4 +1,6 @@
-import { TextField, TextAreaField } from "../ui";
+import { TextField, TextAreaField, SelectField } from "../ui";
+import { FileUploadField } from "../FileUploadField";
+import { ICON_OPTIONS } from "../../lib/icons";
 
 interface Props { item: Record<string, unknown>; onChange: (next: Record<string, unknown>) => void; }
 const text = (v: unknown) => (typeof v === "string" ? v : "");
@@ -8,7 +10,7 @@ export function ServiceForm({ item, onChange }: Props) {
   return (
     <div className="grid gap-4">
       <TextField label="Titre" name="title" value={text(item.title)} onChange={(e) => set("title", e.target.value)} />
-      <TextField label="Icône (nom lucide)" name="icon" value={text(item.icon)} onChange={(e) => set("icon", e.target.value)} />
+      <SelectField label="Icône" name="icon" value={text(item.icon) || "Briefcase"} onChange={(e) => set("icon", e.target.value)} options={ICON_OPTIONS.map((name) => ({ value: name, label: name }))} />
       <TextAreaField label="Description" name="desc" rows={3} value={text(item.desc)} onChange={(e) => set("desc", e.target.value)} />
       <TextField label="Technologies" name="tech" value={text(item.tech)} onChange={(e) => set("tech", e.target.value)} />
     </div>
@@ -34,7 +36,14 @@ export function CertificationForm({ item, onChange }: Props) {
         <option value="pdf">PDF</option>
       </select>
       <div className="sm:col-span-2">
-        <TextField label="Fichier (URL)" name="file" value={text(item.file)} onChange={(e) => set("file", e.target.value)} />
+        <FileUploadField
+          label="Fichier"
+          value={text(item.file)}
+          onChange={(url) => set("file", url)}
+          accept="image/*,application/pdf"
+          hint="Image ou PDF du certificat."
+          preview="image"
+        />
       </div>
       <div className="sm:col-span-2">
         <TextField label="URL de vérification" name="url" type="url" value={text(item.url)} onChange={(e) => set("url", e.target.value)} />
@@ -75,7 +84,7 @@ export function SoftSkillForm({ item, onChange }: Props) {
   const set = (key: string, value: unknown) => onChange({ ...item, [key]: value });
   return (
     <div className="grid gap-4">
-      <TextField label="Icône (nom lucide)" name="icon" value={text(item.icon)} onChange={(e) => set("icon", e.target.value)} />
+      <SelectField label="Icône" name="icon" value={text(item.icon) || "Briefcase"} onChange={(e) => set("icon", e.target.value)} options={ICON_OPTIONS.map((name) => ({ value: name, label: name }))} />
       <TextField label="Titre" name="title" value={text(item.title)} onChange={(e) => set("title", e.target.value)} />
       <TextAreaField label="Description" name="desc" rows={3} value={text(item.desc)} onChange={(e) => set("desc", e.target.value)} />
     </div>

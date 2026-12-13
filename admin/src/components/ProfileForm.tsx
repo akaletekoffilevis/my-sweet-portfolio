@@ -3,6 +3,7 @@ import type { ProfileContent } from "../types";
 import { isRecord } from "../lib/content";
 import { initials } from "../lib/format";
 import { TextAreaField, TextField } from "./ui";
+import { FileUploadField } from "./FileUploadField";
 
 interface ProfileFormProps {
   profile: ProfileContent;
@@ -138,25 +139,21 @@ export function ProfileForm({ profile, onChange, disabled = false }: ProfileForm
               )}
             </div>
             <div className="min-w-0 flex-1">
-              <TextField
-                label="Avatar (URL)"
-                name="avatarUrl"
-                type="url"
-                placeholder="https://…/avatar.jpg"
-                hint="URL absolue ou chemin relatif vers l'image, par exemple /images/avatar.jpg."
+              <FileUploadField
+                label="Avatar"
                 value={avatarUrl}
-                onChange={(event) => onChange(avatarKey, event.target.value)}
-                disabled={disabled}
+                onChange={(url) => onChange(avatarKey, url)}
+                accept="image/*"
+                hint="Image de profil (JPG, PNG, WebP)."
+                preview="image"
               />
-              <TextField
-                label="CV (URL)"
-                name="cvUrl"
-                type="url"
-                placeholder="/cv_koffi_levis_akalete.pdf"
-                hint="URL absolue ou chemin relatif vers le CV, par exemple /cv_koffi_levis_akalete.pdf."
+              <FileUploadField
+                label="CV"
                 value={text(profile.cvUrl)}
-                onChange={(event) => onChange("cvUrl", event.target.value)}
-                disabled={disabled}
+                onChange={(url) => onChange("cvUrl", url)}
+                accept=".pdf,application/pdf"
+                hint="Fichier PDF du CV."
+                preview="none"
               />
             </div>
           </div>

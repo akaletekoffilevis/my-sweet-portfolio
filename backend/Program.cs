@@ -95,6 +95,7 @@ if (app.Environment.IsDevelopment())
 app.MapPublicEndpoints();
 app.MapAuthEndpoints();
 app.MapAdminEndpoints();
+app.MapUploadEndpoints();
 
 await DbInitializer.InitializeAsync(app.Services, app.Configuration, app.Environment, app.Logger);
 

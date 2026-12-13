@@ -142,6 +142,29 @@ export interface MessagesQuery {
   pageSize?: number;
 }
 
+export async function uploadFile(file: File): Promise<{ id: string; url: string; fileName: string; contentType: string; size: number }> {
+  const token = getToken();
+  const form = new FormData();
+  form.append("file", file);
+  const response = await fetch(`${API_URL}/api/admin/uploads`, {
+    method: "POST",
+    headers: token ? { Authorization: `Bearer ${token}` } : {},
+    body: form,
+  });
+  if (!response.ok) {
+    let message = `Erreur ${response.status}`;
+    try {
+      const data = await response.json();
+      if (typeof data?.message === "string") message = data.message;
+      else if (typeof data?.title === "string") message = data.title;
+    } catch {
+      // ignore
+    }
+    throw new ApiError(response.status, message);
+  }
+  return response.json();
+}
+
 export const api = {
   login(email: string, password: string): Promise<LoginResponse> {
     return request<LoginResponse>("/api/auth/login", {

@@ -14,7 +14,24 @@ export function ProjectForm({ item, onChange }: Props) {
         { value: "outils", label: "Outils" }, { value: "desktop", label: "Desktop" },
       ]} />
       <div className="sm:col-span-2">
-        <TextField label="Titre" name="title" value={text(item.title)} onChange={(e) => set("title", e.target.value)} />
+        <TextField
+          label="Titre"
+          name="title"
+          value={text(item.title)}
+          onChange={(e) => {
+            const title = e.target.value;
+            const next: Record<string, unknown> = { ...item, title };
+            if (!text(item.id)) {
+              next.id = title
+                .toLowerCase()
+                .normalize("NFD")
+                .replace(/[\\u0300-\\u036f]/g, "")
+                .replace(/[^a-z0-9]+/g, "-")
+                .replace(/^-+|-+$/g, "");
+            }
+            onChange(next);
+          }}
+        />
       </div>
       <TextField label="Période" name="period" value={text(item.period)} onChange={(e) => set("period", e.target.value)} />
       <TextField label="Technologies (séparées par des virgules)" name="techStack" value={arr(item.techStack).join(", ")} onChange={(e) => set("techStack", e.target.value.split(",").map((s) => s.trim()).filter(Boolean))} />
