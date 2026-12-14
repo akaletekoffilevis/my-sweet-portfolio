@@ -105,24 +105,14 @@ function PlayfulHero() {
   const profile = content.profile[lang]
   const ui = content.ui[lang]
   const reduce = useReducedMotion() ?? false
-  const copy =
-    lang === 'fr'
-      ? {
-          hello: 'Salut, moi c’est Koffi',
-          line1: 'Je conçois des',
-          line2: 'sites qui',
-          line3: 'travaillent.',
-          note: 'et qui donnent le sourire',
-          ctaCv: ui.home.ctaCv,
-        }
-      : {
-          hello: 'Hi, I’m Koffi',
-          line1: 'I design',
-          line2: 'websites that',
-          line3: 'get to work.',
-          note: 'and make people smile',
-          ctaCv: ui.home.ctaCv,
-        }
+  const copy = {
+    hello: lang === 'fr' ? 'Salut, moi c’est Koffi' : 'Hi, I’m Koffi',
+    line1: ui.home.heroLine1,
+    line2: ui.home.heroLine2,
+    line3: ui.home.heroLine3,
+    note: ui.home.heroNote,
+    ctaCv: ui.home.ctaCv,
+  }
 
   const stats = [
     { value: content.projects[lang].length, label: lang === 'fr' ? 'projets' : 'projects' },

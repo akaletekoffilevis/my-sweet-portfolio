@@ -121,6 +121,10 @@ export interface NavStrings {
 }
 
 export interface HomeStrings {
+  heroLine1: string
+  heroLine2: string
+  heroLine3: string
+  heroNote: string
   kicker: string
   leadBefore: string
   leadAfter: string
