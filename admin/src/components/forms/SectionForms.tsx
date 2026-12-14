@@ -2,91 +2,123 @@ import { TextField, TextAreaField, SelectField } from "../ui";
 import { FileUploadField } from "../FileUploadField";
 import { ICON_OPTIONS } from "../../lib/icons";
 
-interface Props { item: Record<string, unknown>; onChange: (next: Record<string, unknown>) => void; }
+interface Props {
+  fr: Record<string, unknown>;
+  en: Record<string, unknown>;
+  onChange: (fr: Record<string, unknown>, en: Record<string, unknown>) => void;
+}
 const text = (v: unknown) => (typeof v === "string" ? v : "");
 
-export function ServiceForm({ item, onChange }: Props) {
-  const set = (key: string, value: unknown) => onChange({ ...item, [key]: value });
+export function ServiceForm({ fr, en, onChange }: Props) {
+  const setFr = (key: string, value: unknown) => onChange({ ...fr, [key]: value }, en);
+  const setEn = (key: string, value: unknown) => onChange(fr, { ...en, [key]: value });
+  const setBoth = (key: string, value: unknown) => onChange({ ...fr, [key]: value }, { ...en, [key]: value });
   return (
-    <div className="grid gap-4">
-      <TextField label="Titre" name="title" value={text(item.title)} onChange={(e) => set("title", e.target.value)} />
-      <SelectField label="Icône" name="icon" value={text(item.icon) || "Briefcase"} onChange={(e) => set("icon", e.target.value)} options={ICON_OPTIONS.map((name) => ({ value: name, label: name }))} />
-      <TextAreaField label="Description" name="desc" rows={3} value={text(item.desc)} onChange={(e) => set("desc", e.target.value)} />
-      <TextField label="Technologies" name="tech" value={text(item.tech)} onChange={(e) => set("tech", e.target.value)} />
+    <div className="space-y-4">
+      <div className="grid gap-4 sm:grid-cols-2">
+        <TextField label="Titre (FR)" name="titleFr" value={text(fr.title)} onChange={(e) => setFr("title", e.target.value)} />
+        <TextField label="Titre (EN)" name="titleEn" value={text(en.title)} onChange={(e) => setEn("title", e.target.value)} />
+      </div>
+      <SelectField label="Icône (partagée)" name="icon" value={text(fr.icon) || "Briefcase"} onChange={(e) => setBoth("icon", e.target.value)} options={ICON_OPTIONS.map((n) => ({ value: n, label: n }))} />
+      <div className="grid gap-4 sm:grid-cols-2">
+        <TextAreaField label="Description (FR)" name="descFr" rows={3} value={text(fr.desc)} onChange={(e) => setFr("desc", e.target.value)} />
+        <TextAreaField label="Description (EN)" name="descEn" rows={3} value={text(en.desc)} onChange={(e) => setEn("desc", e.target.value)} />
+      </div>
+      <TextField label="Technologies (partagées)" name="tech" value={text(fr.tech)} onChange={(e) => setBoth("tech", e.target.value)} />
     </div>
   );
 }
 
-export function CertificationForm({ item, onChange }: Props) {
-  const set = (key: string, value: unknown) => onChange({ ...item, [key]: value });
+export function CertificationForm({ fr, en, onChange }: Props) {
+  const setFr = (key: string, value: unknown) => onChange({ ...fr, [key]: value }, en);
+  const setEn = (key: string, value: unknown) => onChange(fr, { ...en, [key]: value });
+  const setBoth = (key: string, value: unknown) => onChange({ ...fr, [key]: value }, { ...en, [key]: value });
   return (
-    <div className="grid gap-4 sm:grid-cols-2">
-      <TextField label="ID" name="id" value={text(item.id)} onChange={(e) => set("id", e.target.value)} />
-      <TextField label="Organisme" name="issuer" value={text(item.issuer)} onChange={(e) => set("issuer", e.target.value)} />
-      <div className="sm:col-span-2">
-        <TextField label="Titre" name="title" value={text(item.title)} onChange={(e) => set("title", e.target.value)} />
+    <div className="space-y-4">
+      <div className="grid gap-4 sm:grid-cols-2">
+        <TextField label="ID" name="id" value={text(fr.id)} onChange={(e) => setBoth("id", e.target.value)} />
+        <TextField label="Organisme" name="issuer" value={text(fr.issuer)} onChange={(e) => setBoth("issuer", e.target.value)} />
       </div>
-      <TextField label="Date" name="date" value={text(item.date)} onChange={(e) => set("date", e.target.value)} />
-      <select
-        value={text(item.kind) || "image"}
-        onChange={(e) => set("kind", e.target.value)}
-        className="rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm"
-      >
-        <option value="image">Image</option>
-        <option value="pdf">PDF</option>
-      </select>
-      <div className="sm:col-span-2">
-        <FileUploadField
-          label="Fichier"
-          value={text(item.file)}
-          onChange={(url) => set("file", url)}
-          accept="image/*,application/pdf"
-          hint="Image ou PDF du certificat."
-          preview="image"
-        />
+      <div className="grid gap-4 sm:grid-cols-2">
+        <TextField label="Titre (FR)" name="titleFr" value={text(fr.title)} onChange={(e) => setFr("title", e.target.value)} />
+        <TextField label="Titre (EN)" name="titleEn" value={text(en.title)} onChange={(e) => setEn("title", e.target.value)} />
       </div>
-      <div className="sm:col-span-2">
-        <TextField label="URL de vérification" name="url" type="url" value={text(item.url)} onChange={(e) => set("url", e.target.value)} />
+      <div className="grid gap-4 sm:grid-cols-2">
+        <TextField label="Date" name="date" value={text(fr.date)} onChange={(e) => setBoth("date", e.target.value)} />
+        <select value={text(fr.kind) || "image"} onChange={(e) => setBoth("kind", e.target.value)} className="rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm">
+          <option value="image">Image</option>
+          <option value="pdf">PDF</option>
+        </select>
       </div>
+      <FileUploadField label="Fichier" value={text(fr.file)} onChange={(url) => setBoth("file", url)} accept="image/*,application/pdf" hint="Image ou PDF du certificat." preview="image" />
+      <TextField label="URL de vérification (partagée)" name="url" type="url" value={text(fr.url)} onChange={(e) => setBoth("url", e.target.value)} />
     </div>
   );
 }
 
-export function TimelineForm({ item, onChange }: Props) {
-  const set = (key: string, value: unknown) => onChange({ ...item, [key]: value });
-  const tags = Array.isArray(item.tags) ? (item.tags as unknown[]).filter((x): x is string => typeof x === "string").join(", ") : "";
+export function TimelineForm({ fr, en, onChange }: Props) {
+  const setFr = (key: string, value: unknown) => onChange({ ...fr, [key]: value }, en);
+  const setEn = (key: string, value: unknown) => onChange(fr, { ...en, [key]: value });
+  const setBoth = (key: string, value: unknown) => onChange({ ...fr, [key]: value }, { ...en, [key]: value });
+  const tagsFr = Array.isArray(fr.tags) ? (fr.tags as unknown[]).filter((x): x is string => typeof x === "string").join(", ") : "";
+  const tagsEn = Array.isArray(en.tags) ? (en.tags as unknown[]).filter((x): x is string => typeof x === "string").join(", ") : "";
   return (
-    <div className="grid gap-4">
-      <TextField label="Période" name="period" value={text(item.period)} onChange={(e) => set("period", e.target.value)} />
-      <TextField label="Titre" name="title" value={text(item.title)} onChange={(e) => set("title", e.target.value)} />
-      <TextAreaField label="Description" name="desc" rows={3} value={text(item.desc)} onChange={(e) => set("desc", e.target.value)} />
-      <TextField label="Tags (séparés par des virgules)" name="tags" value={tags} onChange={(e) => set("tags", e.target.value.split(",").map((s) => s.trim()).filter(Boolean))} />
+    <div className="space-y-4">
+      <TextField label="Période (partagée)" name="period" value={text(fr.period)} onChange={(e) => setBoth("period", e.target.value)} />
+      <div className="grid gap-4 sm:grid-cols-2">
+        <TextField label="Titre (FR)" name="titleFr" value={text(fr.title)} onChange={(e) => setFr("title", e.target.value)} />
+        <TextField label="Titre (EN)" name="titleEn" value={text(en.title)} onChange={(e) => setEn("title", e.target.value)} />
+      </div>
+      <div className="grid gap-4 sm:grid-cols-2">
+        <TextAreaField label="Description (FR)" name="descFr" rows={3} value={text(fr.desc)} onChange={(e) => setFr("desc", e.target.value)} />
+        <TextAreaField label="Description (EN)" name="descEn" rows={3} value={text(en.desc)} onChange={(e) => setEn("desc", e.target.value)} />
+      </div>
+      <div className="grid gap-4 sm:grid-cols-2">
+        <TextField label="Tags FR (virgules)" name="tagsFr" value={tagsFr} onChange={(e) => setFr("tags", e.target.value.split(",").map((s) => s.trim()).filter(Boolean))} />
+        <TextField label="Tags EN (virgules)" name="tagsEn" value={tagsEn} onChange={(e) => setEn("tags", e.target.value.split(",").map((s) => s.trim()).filter(Boolean))} />
+      </div>
       <label className="inline-flex items-center gap-2 text-sm">
-        <input type="checkbox" checked={Boolean(item.current)} onChange={(e) => set("current", e.target.checked)} />
+        <input type="checkbox" checked={Boolean(fr.current)} onChange={(e) => setBoth("current", e.target.checked)} />
         En cours
       </label>
     </div>
   );
 }
 
-export function MethodForm({ item, onChange }: Props) {
-  const set = (key: string, value: unknown) => onChange({ ...item, [key]: value });
+export function MethodForm({ fr, en, onChange }: Props) {
+  const setFr = (key: string, value: unknown) => onChange({ ...fr, [key]: value }, en);
+  const setEn = (key: string, value: unknown) => onChange(fr, { ...en, [key]: value });
+  const setBoth = (key: string, value: unknown) => onChange({ ...fr, [key]: value }, { ...en, [key]: value });
   return (
-    <div className="grid gap-4">
-      <TextField label="Étape" name="step" value={text(item.step)} onChange={(e) => set("step", e.target.value)} />
-      <TextField label="Titre" name="title" value={text(item.title)} onChange={(e) => set("title", e.target.value)} />
-      <TextAreaField label="Description" name="desc" rows={3} value={text(item.desc)} onChange={(e) => set("desc", e.target.value)} />
+    <div className="space-y-4">
+      <TextField label="Étape (partagée)" name="step" value={text(fr.step)} onChange={(e) => setBoth("step", e.target.value)} />
+      <div className="grid gap-4 sm:grid-cols-2">
+        <TextField label="Titre (FR)" name="titleFr" value={text(fr.title)} onChange={(e) => setFr("title", e.target.value)} />
+        <TextField label="Titre (EN)" name="titleEn" value={text(en.title)} onChange={(e) => setEn("title", e.target.value)} />
+      </div>
+      <div className="grid gap-4 sm:grid-cols-2">
+        <TextAreaField label="Description (FR)" name="descFr" rows={3} value={text(fr.desc)} onChange={(e) => setFr("desc", e.target.value)} />
+        <TextAreaField label="Description (EN)" name="descEn" rows={3} value={text(en.desc)} onChange={(e) => setEn("desc", e.target.value)} />
+      </div>
     </div>
   );
 }
 
-export function SoftSkillForm({ item, onChange }: Props) {
-  const set = (key: string, value: unknown) => onChange({ ...item, [key]: value });
+export function SoftSkillForm({ fr, en, onChange }: Props) {
+  const setFr = (key: string, value: unknown) => onChange({ ...fr, [key]: value }, en);
+  const setEn = (key: string, value: unknown) => onChange(fr, { ...en, [key]: value });
+  const setBoth = (key: string, value: unknown) => onChange({ ...fr, [key]: value }, { ...en, [key]: value });
   return (
-    <div className="grid gap-4">
-      <SelectField label="Icône" name="icon" value={text(item.icon) || "Briefcase"} onChange={(e) => set("icon", e.target.value)} options={ICON_OPTIONS.map((name) => ({ value: name, label: name }))} />
-      <TextField label="Titre" name="title" value={text(item.title)} onChange={(e) => set("title", e.target.value)} />
-      <TextAreaField label="Description" name="desc" rows={3} value={text(item.desc)} onChange={(e) => set("desc", e.target.value)} />
+    <div className="space-y-4">
+      <SelectField label="Icône (partagée)" name="icon" value={text(fr.icon) || "Star"} onChange={(e) => setBoth("icon", e.target.value)} options={ICON_OPTIONS.map((n) => ({ value: n, label: n }))} />
+      <div className="grid gap-4 sm:grid-cols-2">
+        <TextField label="Titre (FR)" name="titleFr" value={text(fr.title)} onChange={(e) => setFr("title", e.target.value)} />
+        <TextField label="Titre (EN)" name="titleEn" value={text(en.title)} onChange={(e) => setEn("title", e.target.value)} />
+      </div>
+      <div className="grid gap-4 sm:grid-cols-2">
+        <TextAreaField label="Description (FR)" name="descFr" rows={3} value={text(fr.desc)} onChange={(e) => setFr("desc", e.target.value)} />
+        <TextAreaField label="Description (EN)" name="descEn" rows={3} value={text(en.desc)} onChange={(e) => setEn("desc", e.target.value)} />
+      </div>
     </div>
   );
 }

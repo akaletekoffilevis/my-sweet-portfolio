@@ -323,40 +323,46 @@ export function ContentPage({ section }: { section?: TabKey } = {}) {
         ? "Objet complet envoyé à l'API. Les champs lang et updatedAt sont gérés automatiquement."
         : (activeSection?.description ?? "");
 
-  const renderCollection = (lang: Lang, key: ContentSectionKey) => {
-    if (!content[lang]) return null;
-    const c = content[lang]!;
+  const renderCollection = (key: ContentSectionKey) => {
+    if (!content.fr || !content.en) return null;
+    const cfr = content.fr;
+    const cen = content.en;
     const disabled = saveState === "saving";
-    const setArr = (items: Record<string, unknown>[]) =>
-      handleSectionChange(lang, key, JSON.stringify(items, null, 2));
+    const setArr = (fr: Record<string, unknown>[], en: Record<string, unknown>[]) => {
+      handleSectionChange("fr", key, JSON.stringify(fr, null, 2));
+      handleSectionChange("en", key, JSON.stringify(en, null, 2));
+    };
+
+    const frArr = (cfr[key] as unknown as Record<string, unknown>[]) ?? [];
+    const enArr = (cen[key] as unknown as Record<string, unknown>[]) ?? [];
 
     if (key === "skills")
       return (
-        <CollectionEditor title="Compétences" items={(c.skills as unknown as Record<string, unknown>[]) ?? []} onChange={setArr} createEmpty={() => ({ name: "", category: "languages", level: 50, experienceYears: 1, icon: "", description: "" })} renderItem={(item) => (<div><p className="font-medium text-slate-900">{String(item.name ?? "")}</p><p className="text-xs text-slate-500">{String(item.category ?? "")} · niveau {String(item.level ?? "")}</p></div>)} renderForm={(item, setItem) => <SkillForm item={item} onChange={setItem} />} addLabel="Ajouter" disabled={disabled} />
+        <CollectionEditor title="Compétences" itemsFr={frArr} itemsEn={enArr} onChange={setArr} createEmpty={() => ({ name: "", category: "languages", level: 50, experienceYears: 1, icon: "", description: "" })} renderItem={(a, b) => (<div><p className="font-medium text-slate-900">{String(a.name ?? b.name ?? "")}</p><p className="text-xs text-slate-500">{String(a.category ?? "")} · niveau {String(a.level ?? "")}</p></div>)} renderForm={(a, b, set) => <SkillForm fr={a} en={b} onChange={set} />} addLabel="Ajouter" disabled={disabled} />
       );
     if (key === "projects")
       return (
-        <CollectionEditor title="Projets" items={(c.projects as unknown as Record<string, unknown>[]) ?? []} onChange={setArr} createEmpty={() => ({ id: "", category: "web", title: "", period: "", description: "", techStack: [], githubUrl: "", demoUrl: "", liveUrl: "" })} renderItem={(item) => (<div><p className="font-medium text-slate-900">{String(item.title ?? "")}</p><p className="text-xs text-slate-500">{String(item.category ?? "")} · {String(item.period ?? "")}</p></div>)} renderForm={(item, setItem) => <ProjectForm item={item} onChange={setItem} />} addLabel="Ajouter" disabled={disabled} />
+        <CollectionEditor title="Projets" itemsFr={frArr} itemsEn={enArr} onChange={setArr} createEmpty={() => ({ id: "", category: "web", title: "", period: "", description: "", techStack: [], githubUrl: "", demoUrl: "", liveUrl: "" })} renderItem={(a, b) => (<div><p className="font-medium text-slate-900">{String(a.title ?? b.title ?? "")}</p><p className="text-xs text-slate-500">{String(a.category ?? "")} · {String(a.period ?? "")}</p></div>)} renderForm={(a, b, set) => <ProjectForm fr={a} en={b} onChange={set} />} addLabel="Ajouter" disabled={disabled} />
       );
     if (key === "services")
       return (
-        <CollectionEditor title="Services" items={(c.services as unknown as Record<string, unknown>[]) ?? []} onChange={setArr} createEmpty={() => ({ title: "", icon: "", desc: "", tech: "" })} renderItem={(item) => (<div><p className="font-medium text-slate-900">{String(item.title ?? "")}</p><p className="text-xs text-slate-500">{String(item.tech ?? "")}</p></div>)} renderForm={(item, setItem) => <ServiceForm item={item} onChange={setItem} />} addLabel="Ajouter" disabled={disabled} />
+        <CollectionEditor title="Services" itemsFr={frArr} itemsEn={enArr} onChange={setArr} createEmpty={() => ({ title: "", icon: "", desc: "", tech: "" })} renderItem={(a, b) => (<div><p className="font-medium text-slate-900">{String(a.title ?? b.title ?? "")}</p><p className="text-xs text-slate-500">{String(a.tech ?? "")}</p></div>)} renderForm={(a, b, set) => <ServiceForm fr={a} en={b} onChange={set} />} addLabel="Ajouter" disabled={disabled} />
       );
     if (key === "certifications")
       return (
-        <CollectionEditor title="Certifications" items={(c.certifications as unknown as Record<string, unknown>[]) ?? []} onChange={setArr} createEmpty={() => ({ id: "", issuer: "", title: "", date: "", kind: "image", file: "", url: "" })} renderItem={(item) => (<div><p className="font-medium text-slate-900">{String(item.title ?? "")}</p><p className="text-xs text-slate-500">{String(item.issuer ?? "")} · {String(item.date ?? "")}</p></div>)} renderForm={(item, setItem) => <CertificationForm item={item} onChange={setItem} />} addLabel="Ajouter" disabled={disabled} />
+        <CollectionEditor title="Certifications" itemsFr={frArr} itemsEn={enArr} onChange={setArr} createEmpty={() => ({ id: "", issuer: "", title: "", date: "", kind: "image", file: "", url: "" })} renderItem={(a, b) => (<div><p className="font-medium text-slate-900">{String(a.title ?? b.title ?? "")}</p><p className="text-xs text-slate-500">{String(a.issuer ?? "")} · {String(a.date ?? "")}</p></div>)} renderForm={(a, b, set) => <CertificationForm fr={a} en={b} onChange={set} />} addLabel="Ajouter" disabled={disabled} />
       );
     if (key === "timeline")
       return (
-        <CollectionEditor title="Parcours" items={(c.timeline as unknown as Record<string, unknown>[]) ?? []} onChange={setArr} createEmpty={() => ({ period: "", title: "", desc: "", tags: [], current: false })} renderItem={(item) => (<div><p className="font-medium text-slate-900">{String(item.title ?? "")}</p><p className="text-xs text-slate-500">{String(item.period ?? "")}</p></div>)} renderForm={(item, setItem) => <TimelineForm item={item} onChange={setItem} />} addLabel="Ajouter" disabled={disabled} />
+        <CollectionEditor title="Parcours" itemsFr={frArr} itemsEn={enArr} onChange={setArr} createEmpty={() => ({ period: "", title: "", desc: "", tags: [], current: false })} renderItem={(a, b) => (<div><p className="font-medium text-slate-900">{String(a.title ?? b.title ?? "")}</p><p className="text-xs text-slate-500">{String(a.period ?? "")}</p></div>)} renderForm={(a, b, set) => <TimelineForm fr={a} en={b} onChange={set} />} addLabel="Ajouter" disabled={disabled} />
       );
     if (key === "method")
       return (
-        <CollectionEditor title="Méthode" items={(c.method as unknown as Record<string, unknown>[]) ?? []} onChange={setArr} createEmpty={() => ({ step: "", title: "", desc: "" })} renderItem={(item) => (<div><p className="font-medium text-slate-900">{String(item.title ?? "")}</p><p className="text-xs text-slate-500">{String(item.step ?? "")}</p></div>)} renderForm={(item, setItem) => <MethodForm item={item} onChange={setItem} />} addLabel="Ajouter" disabled={disabled} />
+        <CollectionEditor title="Méthode" itemsFr={frArr} itemsEn={enArr} onChange={setArr} createEmpty={() => ({ step: "", title: "", desc: "" })} renderItem={(a, b) => (<div><p className="font-medium text-slate-900">{String(a.title ?? b.title ?? "")}</p><p className="text-xs text-slate-500">{String(a.step ?? "")}</p></div>)} renderForm={(a, b, set) => <MethodForm fr={a} en={b} onChange={set} />} addLabel="Ajouter" disabled={disabled} />
       );
     if (key === "softSkills")
       return (
-        <CollectionEditor title="Soft skills" items={(c.softSkills as unknown as Record<string, unknown>[]) ?? []} onChange={setArr} createEmpty={() => ({ icon: "", title: "", desc: "" })} renderItem={(item) => (<div><p className="font-medium text-slate-900">{String(item.title ?? "")}</p><p className="text-xs text-slate-500">{String(item.icon ?? "")}</p></div>)} renderForm={(item, setItem) => <SoftSkillForm item={item} onChange={setItem} />} addLabel="Ajouter" disabled={disabled} />
+        <CollectionEditor title="Soft skills" itemsFr={frArr} itemsEn={enArr} onChange={setArr} createEmpty={() => ({ icon: "", title: "", desc: "" })} renderItem={(a, b) => (<div><p className="font-medium text-slate-900">{String(a.title ?? b.title ?? "")}</p><p className="text-xs text-slate-500">{String(a.icon ?? "")}</p></div>)} renderForm={(a, b, set) => <SoftSkillForm fr={a} en={b} onChange={set} />} addLabel="Ajouter" disabled={disabled} />
       );
     return null;
   };
@@ -458,15 +464,8 @@ export function ContentPage({ section }: { section?: TabKey } = {}) {
               )}
 
               {isDualSection && (
-                <div className="grid gap-6 p-5 lg:grid-cols-2">
-                  <div>
-                    <h3 className="mb-3 text-sm font-semibold text-slate-900">🇫🇷 Français</h3>
-                    {renderCollection("fr", activeTab as ContentSectionKey)}
-                  </div>
-                  <div>
-                    <h3 className="mb-3 text-sm font-semibold text-slate-900">🇬🇧 English</h3>
-                    {renderCollection("en", activeTab as ContentSectionKey)}
-                  </div>
+                <div className="p-5">
+                  {renderCollection(activeTab as ContentSectionKey)}
                 </div>
               )}
 
