@@ -1,23 +1,32 @@
-# Portfolio — Koffi Lévis AKALETE
+# React + TypeScript + Vite
 
-Portfolio professionnel de Koffi Lévis AKALETE, développeur Full Stack Junior.
+This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
 
-## Structure
+Currently, two official plugins are available:
 
-- `frontend/` — Site public (React + Vite + Tailwind)
-- `content/` — Contenu centralisé (FR/EN)
-- `docs/` — Documentation
+- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
+- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
 
-## Déploiement
+## React Compiler
 
-Le front est déployé sur Vercel depuis le dossier `frontend/`.
+The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
 
-Build command : `npm run build`
-Output directory : `dist`
-Root directory : `frontend`
+## Expanding the Oxlint configuration
 
-## Liens
+If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
 
-- Front : https://akaletekoffilevis.vercel.app
-- Admin : (déployé séparément)
-- API : (déployée séparément)
+```json
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["react", "typescript", "oxc"],
+  "options": {
+    "typeAware": true
+  },
+  "rules": {
+    "react/rules-of-hooks": "error",
+    "react/only-export-components": ["warn", { "allowConstantExport": true }]
+  }
+}
+```
+
+See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
