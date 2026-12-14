@@ -185,23 +185,7 @@ export function ContentPage({ section }: { section?: TabKey } = {}) {
     );
   }, [draftErrors]);
 
-  const handleProfileChange = (lang: Lang, field: string, value: string) => {
-    setContent((prev) => {
-      const cur = prev[lang];
-      if (!cur) return prev;
-      const socialFields = new Set(["email", "github", "linkedin", "whatsapp"]);
-      const socials = isRecord(cur.profile.socials) ? cur.profile.socials : null;
-      const nextProfile =
-        socials && socialFields.has(field)
-          ? { ...cur.profile, socials: { ...socials, [field]: value } }
-          : { ...cur.profile, [field]: value };
-      const next: SiteContent = { ...cur, profile: nextProfile };
-      setDrafts((d) => ({ ...d, [lang]: { ...d[lang], raw: buildRawDraft(next) } }));
-      setSaveState("idle");
-      setSaveError(null);
-      return { ...prev, [lang]: next };
-    });
-  };
+  // Profile is now edited via the bilingual ProfileForm directly.
 
   const handleSectionChange = (lang: Lang, key: ContentSectionKey, value: string) => {
     if (!content[lang]) return;
@@ -451,15 +435,12 @@ export function ContentPage({ section }: { section?: TabKey } = {}) {
               <CardHeader title={activeDefinition.label} description={panelDescription} />
 
               {activeTab === "profile" && (
-                <div className="grid gap-6 p-5 lg:grid-cols-2">
-                  <div>
-                    <h3 className="mb-3 text-sm font-semibold text-slate-900">🇫🇷 Français</h3>
-                    <ProfileForm profile={content.fr.profile} onChange={(f, v) => handleProfileChange("fr", f, v)} disabled={saveState === "saving"} />
-                  </div>
-                  <div>
-                    <h3 className="mb-3 text-sm font-semibold text-slate-900">🇬🇧 English</h3>
-                    <ProfileForm profile={content.en.profile} onChange={(f, v) => handleProfileChange("en", f, v)} disabled={saveState === "saving"} />
-                  </div>
+                <div className="p-5">
+                  <ProfileForm fr={content.fr.profile} en={content.en.profile} onChange={(fr, en) => {
+                    setContent((prev) => ({ ...prev, fr: prev.fr ? { ...prev.fr, profile: fr } : prev.fr, en: prev.en ? { ...prev.en, profile: en } : prev.en }));
+                    setSaveState("idle");
+                    setSaveError(null);
+                  }} disabled={saveState === "saving"} />
                 </div>
               )}
 
