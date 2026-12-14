@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, Outlet, useLocation } from 'react-router-dom'
 import { ArrowUp, Clock, Mail, MapPin, Menu, Phone, Sparkles, Star, X } from 'lucide-react'
+import { AccessibilityMenu } from '../../components/AccessibilityMenu'
 import { LanguageSwitcher } from '../../components/LanguageSwitcher'
 import { ThemeSwitcher } from '../../components/ThemeSwitcher'
 import { SocialLinks } from '../../components/SocialLinks'
@@ -350,6 +351,7 @@ export function PlayfulLayout() {
       </main>
       <PlayfulFooter />
       <PlayfulBackToTop />
+      <AccessibilityMenu />
     </div>
   )
 }

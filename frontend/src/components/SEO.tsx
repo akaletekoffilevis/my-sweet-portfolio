@@ -43,6 +43,9 @@ export function SEO({ title, description, image = '/og-image.png', person = fals
 
     document.title = title
     upsertMeta('name', 'description', description)
+    upsertMeta('name', 'author', content.profile[lang].name)
+    upsertMeta('name', 'robots', 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1')
+    upsertMeta('name', 'theme-color', '#fffdf0')
     upsertMeta('property', 'og:title', title)
     upsertMeta('property', 'og:description', description)
     upsertMeta('property', 'og:type', 'website')
@@ -63,6 +66,32 @@ export function SEO({ title, description, image = '/og-image.png', person = fals
     }
     link.href = canonical
   }, [title, description, image, lang, settings.siteTitle])
+
+  useEffect(() => {
+    const profile = content.profile[lang]
+    const websiteSchema = {
+      '@context': 'https://schema.org',
+      '@type': 'WebSite',
+      name: title,
+      url: window.location.origin,
+      description: description,
+      inLanguage: lang === 'fr' ? 'fr-FR' : 'en-US',
+      author: {
+        '@type': 'Person',
+        name: profile.name,
+      },
+    }
+    const script = document.createElement('script')
+    script.type = 'application/ld+json'
+    script.id = 'website-jsonld'
+    script.textContent = JSON.stringify(websiteSchema)
+    // Remove previous
+    document.getElementById('website-jsonld')?.remove()
+    document.head.appendChild(script)
+    return () => {
+      script.remove()
+    }
+  }, [title, description, content, lang])
 
   useEffect(() => {
     if (!person) return
