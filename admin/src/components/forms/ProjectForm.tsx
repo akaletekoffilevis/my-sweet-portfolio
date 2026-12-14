@@ -17,8 +17,8 @@ export function ProjectForm({ fr, en, onChange }: Props) {
     title.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
 
   return (
-    <div className="space-y-4">
-      <div className="grid gap-4 sm:grid-cols-2">
+    <div className="space-y-6">
+      <div className="grid gap-6 sm:grid-cols-2">
         <TextField label="Titre (FR)" name="titleFr" value={text(fr.title)} onChange={(e) => {
           const title = e.target.value;
           const next: Record<string, unknown> = { ...fr, title };
@@ -27,7 +27,7 @@ export function ProjectForm({ fr, en, onChange }: Props) {
         }} />
         <TextField label="Titre (EN)" name="titleEn" value={text(en.title)} onChange={(e) => setEn("title", e.target.value)} />
       </div>
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid gap-6 sm:grid-cols-2">
         <TextField label="ID (slug)" name="id" value={text(fr["id"])} onChange={(e) => setBoth("id", e.target.value)} />
         <SelectField label="Catégorie (partagée)" name="category" value={text(fr.category) || "web"} onChange={(e) => setBoth("category", e.target.value)} options={[
           { value: "web", label: "Web" }, { value: "mobile", label: "Mobile" }, { value: "api", label: "API" },
@@ -36,11 +36,11 @@ export function ProjectForm({ fr, en, onChange }: Props) {
       </div>
       <TextField label="Période (partagée)" name="period" value={text(fr.period)} onChange={(e) => setBoth("period", e.target.value)} />
       <TextField label="Technologies (séparées par des virgules, partagées)" name="techStack" value={arr(fr.techStack).join(", ")} onChange={(e) => setBoth("techStack", e.target.value.split(",").map((s) => s.trim()).filter(Boolean))} />
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid gap-6 sm:grid-cols-2">
         <TextAreaField label="Description (FR)" name="descFr" rows={4} value={text(fr.description)} onChange={(e) => setFr("description", e.target.value)} />
         <TextAreaField label="Description (EN)" name="descEn" rows={4} value={text(en.description)} onChange={(e) => setEn("description", e.target.value)} />
       </div>
-      <div className="grid gap-4 sm:grid-cols-3">
+      <div className="grid gap-6 sm:grid-cols-3">
         <TextField label="GitHub URL" name="githubUrl" type="url" value={text(fr.githubUrl)} onChange={(e) => setBoth("githubUrl", e.target.value)} />
         <TextField label="Demo URL" name="demoUrl" type="url" value={text(fr.demoUrl)} onChange={(e) => setBoth("demoUrl", e.target.value)} />
         <TextField label="Live URL" name="liveUrl" type="url" value={text(fr.liveUrl)} onChange={(e) => setBoth("liveUrl", e.target.value)} />

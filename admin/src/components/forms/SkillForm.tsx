@@ -15,8 +15,8 @@ export function SkillForm({ fr, en, onChange }: Props) {
   const setEn = (key: string, value: unknown) => onChange(fr, { ...en, [key]: value });
   const setBoth = (key: string, value: unknown) => onChange({ ...fr, [key]: value }, { ...en, [key]: value });
   return (
-    <div className="space-y-4">
-      <div className="grid gap-4 sm:grid-cols-2">
+    <div className="space-y-6">
+      <div className="grid gap-6 sm:grid-cols-2">
         <TextField label="Nom (FR)" name="nameFr" value={text(fr.name)} onChange={(e) => setFr("name", e.target.value)} />
         <TextField label="Nom (EN)" name="nameEn" value={text(en.name)} onChange={(e) => setEn("name", e.target.value)} />
       </div>
@@ -32,7 +32,7 @@ export function SkillForm({ fr, en, onChange }: Props) {
           { value: "devops", label: "DevOps" },
         ]}
       />
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid gap-6 sm:grid-cols-2">
         <TextField label="Niveau (0-100)" name="level" type="number" value={String(num(fr.level))} onChange={(e) => setBoth("level", Number(e.target.value))} />
         <TextField label="Années d'expérience" name="experienceYears" type="number" value={String(num(fr.experienceYears))} onChange={(e) => setBoth("experienceYears", Number(e.target.value))} />
       </div>
@@ -43,7 +43,7 @@ export function SkillForm({ fr, en, onChange }: Props) {
         onChange={(e) => setBoth("icon", e.target.value)}
         options={ICON_OPTIONS.map((name) => ({ value: name, label: name }))}
       />
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid gap-6 sm:grid-cols-2">
         <TextAreaField label="Description (FR)" name="descFr" rows={3} value={text(fr.description)} onChange={(e) => setFr("description", e.target.value)} />
         <TextAreaField label="Description (EN)" name="descEn" rows={3} value={text(en.description)} onChange={(e) => setEn("description", e.target.value)} />
       </div>

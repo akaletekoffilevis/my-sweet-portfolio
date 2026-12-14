@@ -108,7 +108,7 @@ export function CollectionEditor<T>({
             if (!fr && !en) return null;
             return (
               <li key={index}>
-                <Card className="flex items-start justify-between gap-4 px-5 py-4 transition-colors hover:border-slate-300">
+                <Card className="flex items-start justify-between gap-6 px-6 py-5 transition-colors hover:border-slate-300">
                   <div className="min-w-0 flex-1">{renderItem(fr ?? createEmpty(), en ?? createEmpty(), index)}</div>
                   <div className="flex shrink-0 items-center gap-1">
                     <Button type="button" variant="ghost" size="sm" icon={<Pencil className="h-4 w-4" aria-hidden="true" />} onClick={() => openEdit(index)} disabled={disabled} aria-label="Modifier">
