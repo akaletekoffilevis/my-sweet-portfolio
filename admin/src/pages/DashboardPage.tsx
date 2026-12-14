@@ -1,4 +1,4 @@
-import {
+﻿import {
   ArrowRight,
   Award,
   Briefcase,
@@ -15,10 +15,8 @@ import {
 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { DesignPreview } from "../components/DesignPreview";
 import {
   Alert,
-  Badge,
   Button,
   Card,
   CardHeader,
@@ -29,10 +27,9 @@ import {
   buttonClass,
 } from "../components/ui";
 import { useAuth } from "../context/AuthContext";
+import { PUBLIC_SITE_URL } from "../lib/config";
 import { api, toErrorMessage } from "../lib/api";
-import { PUBLIC_SITE_DESIGN_URL } from "../lib/config";
 import { normalizeContent } from "../lib/content";
-import { designLabel, getDesign } from "../lib/designs";
 import { formatRelativeDate } from "../lib/format";
 import {
   messageDate,
@@ -137,14 +134,14 @@ export function DashboardPage() {
         {
           label: "Projets",
           value: countItems(data.content.projects),
-          hint: "Présents dans le portfolio",
+          hint: "PrÃ©sents dans le portfolio",
           to: "/contenu?tab=projects",
           icon: FolderKanban,
         },
         {
-          label: "Compétences",
+          label: "CompÃ©tences",
           value: countItems(data.content.skills),
-          hint: "Répertoriées",
+          hint: "RÃ©pertoriÃ©es",
           to: "/contenu?tab=skills",
           icon: Wrench,
         },
@@ -158,14 +155,14 @@ export function DashboardPage() {
         {
           label: "Services",
           value: countItems(data.content.services),
-          hint: "Proposés aux visiteurs",
+          hint: "ProposÃ©s aux visiteurs",
           to: "/contenu?tab=services",
           icon: Briefcase,
         },
         {
           label: "Messages non lus",
           value: data.unread,
-          hint: data.unread > 0 ? "En attente de lecture" : "Tout est à jour",
+          hint: data.unread > 0 ? "En attente de lecture" : "Tout est Ã  jour",
           to: "/messages?status=new",
           icon: Mail,
           accent: data.unread > 0,
@@ -177,7 +174,7 @@ export function DashboardPage() {
     {
       to: "/contenu",
       title: "Modifier le contenu",
-      description: "Profil, projets, compétences et textes",
+      description: "Profil, projets, compÃ©tences et textes",
       icon: FileText,
     },
     {
@@ -186,18 +183,18 @@ export function DashboardPage() {
       description:
         data && data.unread > 0
           ? `${data.unread} message${data.unread > 1 ? "s" : ""} non lu${data.unread > 1 ? "s" : ""}`
-          : "Boîte de réception",
+          : "BoÃ®te de rÃ©ception",
       icon: Inbox,
     },
     {
       to: "/apparence",
       title: "Changer l'apparence",
-      description: "Design éditorial ou playful",
+      description: "Design Ã©ditorial ou playful",
       icon: Palette,
     },
     {
       to: "/parametres",
-      title: "Paramètres du site",
+      title: "ParamÃ¨tres du site",
       description: "Langue, titre et session",
       icon: Settings,
     },
@@ -207,7 +204,7 @@ export function DashboardPage() {
     <div className="space-y-6">
       <PageHeader
         title="Tableau de bord"
-        description={`Bonjour ${firstName}, voici l'état de votre portfolio.`}
+        description={`Bonjour ${firstName}, voici l'Ã©tat de votre portfolio.`}
         actions={
           <Button
             variant="secondary"
@@ -229,7 +226,7 @@ export function DashboardPage() {
             className="mt-3"
             onClick={() => setReloadKey((key) => key + 1)}
           >
-            Réessayer
+            RÃ©essayer
           </Button>
         </Alert>
       )}
@@ -267,31 +264,20 @@ export function DashboardPage() {
 
           <div className="grid gap-6 lg:grid-cols-3">
             <Card className="flex flex-col">
-              <CardHeader
-                title="Apparence"
-                action={<Badge tone="blue">Design actif</Badge>}
-              />
+              <CardHeader title="Site public" />
               <div className="flex flex-1 flex-col gap-4 p-5">
-                <DesignPreview design={data.settings.activeDesign} />
-                <div>
-                  <p className="text-sm font-semibold text-slate-900">
-                    {designLabel(data.settings.activeDesign)}
-                  </p>
-                  <p className="mt-1 text-sm leading-6 text-slate-500">
-                    {getDesign(data.settings.activeDesign).description}
-                  </p>
-                </div>
+                <p className="text-sm leading-6 text-slate-500">
+                  Un seul design est actif. GÃ©rez le contenu et les paramÃ¨tres
+                  depuis les autres sections.
+                </p>
                 <div className="mt-auto flex flex-wrap gap-2">
-                  <Link to="/apparence" className={buttonClass("primary", "sm")}>
-                    Configurer
-                  </Link>
                   <a
-                    href={PUBLIC_SITE_DESIGN_URL(data.settings.activeDesign)}
+                    href={PUBLIC_SITE_URL}
                     target="_blank"
                     rel="noreferrer"
-                    className={buttonClass("secondary", "sm")}
+                    className={buttonClass("primary", "sm")}
                   >
-                    Prévisualiser
+                    Voir le site
                     <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
                   </a>
                 </div>
@@ -300,7 +286,7 @@ export function DashboardPage() {
 
             <Card className="lg:col-span-2">
               <CardHeader
-                title="Accès rapides"
+                title="AccÃ¨s rapides"
                 description="Les actions les plus courantes de l'administration."
               />
               <div className="grid gap-2 p-3 sm:grid-cols-2">
@@ -338,8 +324,8 @@ export function DashboardPage() {
 
           <Card className="overflow-hidden">
             <CardHeader
-              title="Messages récents"
-              description="Les cinq derniers messages reçus via le formulaire de contact."
+              title="Messages rÃ©cents"
+              description="Les cinq derniers messages reÃ§us via le formulaire de contact."
               action={
                 <Link
                   to="/messages"
@@ -353,7 +339,7 @@ export function DashboardPage() {
               <EmptyState
                 icon={<Inbox className="h-5 w-5" aria-hidden="true" />}
                 title="Aucun message pour le moment"
-                description="Les messages envoyés depuis le site public apparaîtront ici."
+                description="Les messages envoyÃ©s depuis le site public apparaÃ®tront ici."
               />
             ) : (
               <ul className="divide-y divide-slate-100">

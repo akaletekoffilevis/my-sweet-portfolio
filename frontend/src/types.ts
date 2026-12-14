@@ -1,6 +1,6 @@
 export type Lang = 'fr' | 'en'
 
-export type DesignName = 'playful' | 'minimal' | 'brutalist' | 'corporate' | 'swiss' | 'magazine' | 'terminal' | 'soft' | 'glass' | 'retro' | 'earthy'
+export type DesignName = 'playful'
 
 export type ProjectCategory = 'web' | 'mobile' | 'api' | 'outils' | 'desktop'
 

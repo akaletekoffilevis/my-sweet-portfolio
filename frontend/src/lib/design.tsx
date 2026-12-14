@@ -1,36 +1,17 @@
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react'
-import { useLocation } from 'react-router-dom'
 import { fallbackSettings, getSettings } from './api'
-import type { DesignName, Settings } from '../types'
+import type { Settings } from '../types'
 
 interface DesignContextValue {
-  activeDesign: DesignName
   settings: Settings
   ready: boolean
-  isUrlOverride: boolean
 }
 
 const DesignContext = createContext<DesignContextValue | null>(null)
 
-function isDesignName(value: string | null): value is DesignName {
-  return value === 'playful' || value === 'minimal' || value === 'brutalist' || value === 'corporate' || value === 'swiss' || value === 'magazine' || value === 'terminal' || value === 'soft' || value === 'glass' || value === 'retro' || value === 'earthy'
-}
-
-function readUrlOverride(search: string): DesignName | null {
-  const value = new URLSearchParams(search).get('design')
-  return isDesignName(value) ? value : null
-}
-
-// Nettoyage des anciens overrides stockés (désormais le choix vient de l'API).
-try { window.sessionStorage.removeItem('portfolio.design-override') } catch { /* ignore */ }
-
 export function DesignProvider({ children }: { children: ReactNode }) {
-  const location = useLocation()
   const [settings, setSettings] = useState<Settings>(fallbackSettings)
   const [ready, setReady] = useState(false)
-  const [override, setOverride] = useState<DesignName | null>(
-    () => readUrlOverride(window.location.search),
-  )
 
   useEffect(() => {
     let active = true
@@ -41,9 +22,7 @@ export function DesignProvider({ children }: { children: ReactNode }) {
           setSettings(next)
           setReady(true)
         })
-        .catch(() => {
-          // Keep the last known settings if the API is temporarily unavailable.
-        })
+        .catch(() => {})
     }
     load()
     const interval = window.setInterval(load, 6000)
@@ -53,33 +32,12 @@ export function DesignProvider({ children }: { children: ReactNode }) {
     }
   }, [])
 
-  useEffect(() => {
-    const fromUrl = readUrlOverride(location.search)
-    if (fromUrl) {
-      setOverride(fromUrl)
-    } else {
-      // No explicit ?design= in the URL: follow the admin's choice.
-      setOverride(null)
-    }
-  }, [location.search])
-
-  const activeDesign = override ?? settings.activeDesign
-  const isUrlOverride = readUrlOverride(location.search) !== null
-
-  useEffect(() => {
-    document.documentElement.dataset.design = activeDesign
-  }, [activeDesign])
-
-  const value = useMemo<DesignContextValue>(
-    () => ({ activeDesign, settings, ready, isUrlOverride }),
-    [activeDesign, settings, ready, isUrlOverride],
-  )
-
+  const value = useMemo<DesignContextValue>(() => ({ settings, ready }), [settings, ready])
   return <DesignContext.Provider value={value}>{children}</DesignContext.Provider>
 }
 
-export function useActiveDesign(): DesignContextValue {
+export function useActiveDesign(): DesignContextValue & { activeDesign: 'playful' } {
   const value = useContext(DesignContext)
   if (!value) throw new Error('useActiveDesign must be used inside <DesignProvider>.')
-  return value
+  return { ...value, activeDesign: 'playful' }
 }

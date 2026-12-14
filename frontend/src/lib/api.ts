@@ -47,7 +47,7 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 }
 
 function isDesignName(value: unknown): value is DesignName {
-  return value === 'editorial' || value === 'playful'
+  return value === 'playful'
 }
 
 function isLang(value: unknown): value is Lang {

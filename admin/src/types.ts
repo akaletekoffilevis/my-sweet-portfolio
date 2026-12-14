@@ -3,7 +3,7 @@
  * Ils décrivent strictement le contrat exposé par l'API ASP.NET Core.
  */
 
-export type DesignId = "playful" | "minimal" | "brutalist" | "corporate" | "swiss" | "magazine" | "terminal" | "soft" | "glass" | "retro" | "earthy";
+export type DesignId = "playful";
 export type Lang = "fr" | "en";
 export type MessageStatus = "new" | "read" | "archived";
 export type MessageFilter = MessageStatus | "all";

@@ -11,7 +11,6 @@ import {
   LogOut,
   Mail,
   Menu,
-  Palette,
   Settings,
   Type,
   UserRound,
@@ -38,7 +37,6 @@ interface NavItem {
 const NAV_ITEMS: NavItem[] = [
   { to: "/", label: "Tableau de bord", icon: LayoutDashboard },
   { to: "/messages", label: "Messages", icon: Mail },
-  { to: "/apparence", label: "Apparence", icon: Palette },
   { to: "/parametres", label: "Paramètres", icon: Settings },
 ];
 
@@ -59,7 +57,6 @@ const PAGE_TITLES: Record<string, string> = {
   "/": "Tableau de bord",
   "/contenu": "Contenu",
   "/messages": "Messages",
-  "/apparence": "Apparence",
   "/parametres": "Paramètres",
 };
 
