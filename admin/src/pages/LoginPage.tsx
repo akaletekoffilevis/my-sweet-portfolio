@@ -93,7 +93,7 @@ export function LoginPage() {
           </h1>
           <p className="mt-5 text-sm leading-6 text-slate-400">
             Un espace unique pour mettre à jour votre contenu, suivre les
-            messages reçus et ajuster l'apparence du site public.
+            messages reçus et les paramètres du site.
           </p>
           <ul className="mt-8 space-y-3 text-sm text-slate-300">
             <li className="flex items-center gap-3">
@@ -106,7 +106,7 @@ export function LoginPage() {
             </li>
             <li className="flex items-center gap-3">
               <span className="h-1.5 w-1.5 rounded-full bg-blue-400" aria-hidden="true" />
-              Choix du design du site public
+              Thème clair / sombre sur le site public
             </li>
           </ul>
         </div>

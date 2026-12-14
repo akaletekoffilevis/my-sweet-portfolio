@@ -7,7 +7,6 @@
   FolderKanban,
   Inbox,
   Mail,
-  Palette,
   RefreshCw,
   Settings,
   Wrench,
@@ -185,12 +184,6 @@ export function DashboardPage() {
           ? `${data.unread} message${data.unread > 1 ? "s" : ""} non lu${data.unread > 1 ? "s" : ""}`
           : "BoÃ®te de rÃ©ception",
       icon: Inbox,
-    },
-    {
-      to: "/apparence",
-      title: "Changer l'apparence",
-      description: "Design Ã©ditorial ou playful",
-      icon: Palette,
     },
     {
       to: "/parametres",
