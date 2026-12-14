@@ -226,8 +226,18 @@ function EditorialFooter() {
                 </Link>
               </li>
               <li>
+                <Link to="/#skills" className="text-white/75 transition-colors hover:text-coral">
+                  {ui.nav.skills}
+                </Link>
+              </li>
+              <li>
                 <Link to="/#services" className="text-white/75 transition-colors hover:text-coral">
                   {ui.nav.services}
+                </Link>
+              </li>
+              <li>
+                <Link to="/#contact" className="text-white/75 transition-colors hover:text-coral">
+                  {ui.nav.contact}
                 </Link>
               </li>
               <li>
@@ -252,7 +262,7 @@ function EditorialFooter() {
                        href={`mailto:${profile.socials.email}`}
                        className="inline-flex items-center gap-2 transition-colors hover:text-coral"
                      >
-                       <Mail size={15} className="shrink-0 opacity-70" aria-hidden="true" />
+                       <Mail size={15} className="shrink-0 text-white/80" aria-hidden="true" />
                        {profile.socials.email}
                      </a>
                    </li>
@@ -262,16 +272,16 @@ function EditorialFooter() {
                      href={`tel:${profile.phone.replace(/\s+/g, "")}`}
                      className="inline-flex items-center gap-2 transition-colors hover:text-coral"
                    >
-                     <Phone size={15} className="shrink-0 opacity-70" aria-hidden="true" />
+                     <Phone size={15} className="shrink-0 text-white/80" aria-hidden="true" />
                      {profile.phone}
                    </a>
                  </li>
                  <li className="inline-flex items-center gap-2 text-white/60">
-                   <MapPin size={15} className="shrink-0 opacity-70" aria-hidden="true" />
+                   <MapPin size={15} className="shrink-0 text-white/80" aria-hidden="true" />
                    {profile.location}
                  </li>
                  <li className="inline-flex items-center gap-2 text-white/60">
-                   <Clock size={15} className="shrink-0 opacity-70" aria-hidden="true" />
+                   <Clock size={15} className="shrink-0 text-white/80" aria-hidden="true" />
                    {ui.contact.timezone}
                  </li>
                </ul>
