@@ -8,4 +8,6 @@ coverage/
 !.env.example
 portfolio_db.json
 *.txt
+!robots.txt
+!**/robots.txt
 .vercel
