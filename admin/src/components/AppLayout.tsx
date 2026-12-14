@@ -43,16 +43,16 @@ const NAV_ITEMS: NavItem[] = [
 ];
 
 const CONTENT_ITEMS: NavItem[] = [
-  { to: "/contenu?tab=profile", label: "Profil", icon: UserRound },
-  { to: "/contenu?tab=skills", label: "Compétences", icon: Wrench },
-  { to: "/contenu?tab=projects", label: "Projets", icon: FolderKanban },
-  { to: "/contenu?tab=services", label: "Services", icon: Briefcase },
-  { to: "/contenu?tab=certifications", label: "Certifications", icon: Award },
-  { to: "/contenu?tab=timeline", label: "Parcours", icon: History },
-  { to: "/contenu?tab=method", label: "Méthode", icon: Workflow },
-  { to: "/contenu?tab=softSkills", label: "Soft skills", icon: HeartHandshake },
-  { to: "/contenu?tab=ui", label: "Textes UI", icon: Type },
-  { to: "/contenu?tab=raw", label: "JSON brut", icon: Braces },
+  { to: "/contenu/profile", label: "Profil", icon: UserRound },
+  { to: "/contenu/skills", label: "Compétences", icon: Wrench },
+  { to: "/contenu/projects", label: "Projets", icon: FolderKanban },
+  { to: "/contenu/services", label: "Services", icon: Briefcase },
+  { to: "/contenu/certifications", label: "Certifications", icon: Award },
+  { to: "/contenu/timeline", label: "Parcours", icon: History },
+  { to: "/contenu/method", label: "Méthode", icon: Workflow },
+  { to: "/contenu/softSkills", label: "Soft skills", icon: HeartHandshake },
+  { to: "/contenu/ui", label: "Textes UI", icon: Type },
+  { to: "/contenu/raw", label: "JSON brut", icon: Braces },
 ];
 
 const PAGE_TITLES: Record<string, string> = {
@@ -78,7 +78,7 @@ function SidebarContent({
   onClose,
   closeButtonRef,
 }: SidebarContentProps) {
-  const { pathname, search } = useLocation();
+  const { pathname } = useLocation();
   return (
     <div className="flex h-full flex-col bg-slate-900">
       <div className="flex h-16 shrink-0 items-center justify-between gap-3 border-b border-white/10 px-5">
@@ -158,7 +158,7 @@ function SidebarContent({
         </p>
         {CONTENT_ITEMS.map((item) => {
           const Icon = item.icon;
-          const isActive = pathname === "/contenu" && new URLSearchParams(search).get("tab") === item.to.split("tab=")[1];
+          const isActive = pathname === item.to;
           return (
             <NavLink
               key={item.to}
@@ -214,23 +214,19 @@ export function AppLayout() {
   const drawerRef = useRef<HTMLDivElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
 
-  const tab = new URLSearchParams(useLocation().search).get("tab");
   const CONTENT_TITLES: Record<string, string> = {
-    profile: "Profil",
-    skills: "Compétences",
-    projects: "Projets",
-    services: "Services",
-    certifications: "Certifications",
-    timeline: "Parcours",
-    method: "Méthode",
-    softSkills: "Soft skills",
-    ui: "Textes UI",
-    raw: "JSON brut",
+    "/contenu/profile": "Profil",
+    "/contenu/skills": "Compétences",
+    "/contenu/projects": "Projets",
+    "/contenu/services": "Services",
+    "/contenu/certifications": "Certifications",
+    "/contenu/timeline": "Parcours",
+    "/contenu/method": "Méthode",
+    "/contenu/softSkills": "Soft skills",
+    "/contenu/ui": "Textes UI",
+    "/contenu/raw": "JSON brut",
   };
-  const title =
-    pathname === "/contenu" && tab && CONTENT_TITLES[tab]
-      ? CONTENT_TITLES[tab]
-      : (PAGE_TITLES[pathname] ?? "Administration");
+  const title = CONTENT_TITLES[pathname] ?? PAGE_TITLES[pathname] ?? "Administration";
 
   useEffect(() => {
     setMobileOpen(false);

@@ -89,7 +89,7 @@ export const normalizeContent = (doc: ContentDocument): SiteContent => {
     certifications: Array.isArray(source.certifications) ? source.certifications : [],
     services: Array.isArray(source.services) ? source.services : [],
     timeline: Array.isArray(source.timeline) ? source.timeline : [],
-    method: isRecord(source.method) ? source.method : {},
+    method: Array.isArray(source.method) ? source.method : [],
     softSkills: Array.isArray(source.softSkills) ? source.softSkills : [],
     ui: isRecord(source.ui) ? source.ui : {},
     testimonials: Array.isArray(source.testimonials) ? source.testimonials : [],

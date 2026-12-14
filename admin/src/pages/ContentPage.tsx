@@ -55,7 +55,7 @@ import type {
   SiteContent,
 } from "../types";
 
-type TabKey = "profile" | ContentSectionKey | "raw";
+export type TabKey = "profile" | ContentSectionKey | "raw";
 
 interface TabDefinition {
   key: TabKey;
@@ -105,8 +105,11 @@ function ContentSkeleton() {
   );
 }
 
-export function ContentPage() {
-  const [activeTab, setActiveTab] = useState<TabKey>(() => "profile");
+export function ContentPage({ section }: { section?: TabKey } = {}) {
+  const [activeTab, setActiveTab] = useState<TabKey>(() => section ?? "profile");
+  useEffect(() => {
+    if (section) setActiveTab(section);
+  }, [section]);
 
   const [content, setContent] = useState<DualContent>({ fr: null, en: null });
   const [saved, setSaved] = useState<DualContent>({ fr: null, en: null });
@@ -408,6 +411,7 @@ export function ContentPage() {
         <ContentSkeleton />
       ) : content.fr && content.en ? (
         <div className="grid gap-6 lg:grid-cols-[230px_minmax(0,1fr)]">
+          {!section && (
           <nav role="tablist" aria-label="Sections du contenu" className="flex gap-1 overflow-x-auto rounded-xl border border-slate-200 bg-white p-2 shadow-sm lg:sticky lg:top-24 lg:flex-col lg:self-start lg:overflow-visible">
             {TABS.map((tab, index) => {
               const Icon = tab.icon;
@@ -434,6 +438,7 @@ export function ContentPage() {
               );
             })}
           </nav>
+          )}
 
           <Card className="min-w-0 overflow-hidden">
             <div role="tabpanel" id={`content-panel-${activeTab}`} tabIndex={0} className="outline-none">
