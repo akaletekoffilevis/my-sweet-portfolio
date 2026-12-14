@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, Outlet, useLocation } from 'react-router-dom'
-import { ArrowUp, Clock, Mail, MapPin, Menu, Phone, Sparkles, Star, X } from 'lucide-react'
+import { ArrowUp, Menu, Sparkles, Star, X } from 'lucide-react'
 import { LanguageSwitcher } from '../../components/LanguageSwitcher'
 import { ThemeSwitcher } from '../../components/ThemeSwitcher'
 import { SocialLinks } from '../../components/SocialLinks'
@@ -238,40 +238,18 @@ function EarthyFooter() {
           </div>
 
           <nav aria-label={ui.nav.navigation} className="font-sans text-sm">
-            <h2 className="text-[10px] font-bold uppercase tracking-[0.18em] text-stone-800/45">
-              {ui.nav.navigation}
-            </h2>
-            <ul className="mt-4 space-y-3">
-              {profile.socials.email ? (
-                <li>
-                  <a
-                    href={`mailto:${profile.socials.email}`}
-                    className="inline-flex items-center gap-2 break-all font-semibold transition-colors hover:text-stone-800 hover:underline"
-                  >
-                    <Mail size={16} className="shrink-0" aria-hidden="true" />
-                    {profile.socials.email}
-                  </a>
-                </li>
-              ) : null}
-              <li>
-                <a
-                  href={`tel:${profile.phone.replace(/\s+/g, "")}`}
-                  className="inline-flex items-center gap-2 font-semibold transition-colors hover:text-stone-800 hover:underline"
-                >
-                  <Phone size={16} className="shrink-0" aria-hidden="true" />
-                  {profile.phone}
-                </a>
-              </li>
-              <li className="inline-flex items-center gap-2 text-stone-800/70">
-                <MapPin size={16} className="shrink-0" aria-hidden="true" />
-                {profile.location}
-              </li>
-              <li className="inline-flex items-center gap-2 text-stone-800/70">
-                <Clock size={16} className="shrink-0" aria-hidden="true" />
-                {ui.contact.timezone}
-              </li>
-            </ul>
-          </nav>
+             <h2 className="text-[10px] font-bold uppercase tracking-[0.18em] text-ink/45">
+               {ui.nav.navigation}
+             </h2>
+             <ul className="mt-4 space-y-2">
+               <li><Link to="/#about" className="hover:underline">{ui.nav.about}</Link></li>
+               <li><Link to="/projets" className="hover:underline">{ui.nav.projects}</Link></li>
+               <li><Link to="/#services" className="hover:underline">{ui.nav.services}</Link></li>
+               <li><Link to="/#skills" className="hover:underline">{ui.nav.skills}</Link></li>
+               <li><Link to="/#certifications" className="hover:underline">{ui.nav.certifications}</Link></li>
+               <li><Link to="/#contact" className="hover:underline">{ui.nav.contact}</Link></li>
+             </ul>
+           </nav>
 
           <div className="font-sans text-sm">
             <h2 className="text-[10px] font-bold uppercase tracking-[0.18em] text-stone-800/45">
@@ -350,7 +328,7 @@ export function EarthyLayout() {
 
   useEffect(() => {
     const theme = document.querySelector('meta[name="theme-color"]')
-    theme?.setAttribute('content', '#FFFDF0')
+    theme?.setAttribute('content', '#0a0a0a')
   }, [])
 
   return (
