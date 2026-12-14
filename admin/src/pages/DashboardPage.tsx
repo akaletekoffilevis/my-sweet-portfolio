@@ -133,14 +133,14 @@ export function DashboardPage() {
         {
           label: "Projets",
           value: countItems(data.content.projects),
-          hint: "PrÃ©sents dans le portfolio",
+          hint: "Présents dans le portfolio",
           to: "/contenu?tab=projects",
           icon: FolderKanban,
         },
         {
-          label: "CompÃ©tences",
+          label: "Compétences",
           value: countItems(data.content.skills),
-          hint: "RÃ©pertoriÃ©es",
+          hint: "Répertoriées",
           to: "/contenu?tab=skills",
           icon: Wrench,
         },
@@ -154,14 +154,14 @@ export function DashboardPage() {
         {
           label: "Services",
           value: countItems(data.content.services),
-          hint: "ProposÃ©s aux visiteurs",
+          hint: "Proposés aux visiteurs",
           to: "/contenu?tab=services",
           icon: Briefcase,
         },
         {
           label: "Messages non lus",
           value: data.unread,
-          hint: data.unread > 0 ? "En attente de lecture" : "Tout est Ã  jour",
+          hint: data.unread > 0 ? "En attente de lecture" : "Tout est à jour",
           to: "/messages?status=new",
           icon: Mail,
           accent: data.unread > 0,
@@ -173,7 +173,7 @@ export function DashboardPage() {
     {
       to: "/contenu",
       title: "Modifier le contenu",
-      description: "Profil, projets, compÃ©tences et textes",
+      description: "Profil, projets, compétences et textes",
       icon: FileText,
     },
     {
@@ -182,12 +182,12 @@ export function DashboardPage() {
       description:
         data && data.unread > 0
           ? `${data.unread} message${data.unread > 1 ? "s" : ""} non lu${data.unread > 1 ? "s" : ""}`
-          : "BoÃ®te de rÃ©ception",
+          : "Boîte de réception",
       icon: Inbox,
     },
     {
       to: "/parametres",
-      title: "ParamÃ¨tres du site",
+      title: "Paramètres du site",
       description: "Langue, titre et session",
       icon: Settings,
     },
@@ -197,7 +197,7 @@ export function DashboardPage() {
     <div className="space-y-6">
       <PageHeader
         title="Tableau de bord"
-        description={`Bonjour ${firstName}, voici l'Ã©tat de votre portfolio.`}
+        description={`Bonjour ${firstName}, voici l'état de votre portfolio.`}
         actions={
           <Button
             variant="secondary"
@@ -219,7 +219,7 @@ export function DashboardPage() {
             className="mt-3"
             onClick={() => setReloadKey((key) => key + 1)}
           >
-            RÃ©essayer
+            Réessayer
           </Button>
         </Alert>
       )}
@@ -260,7 +260,7 @@ export function DashboardPage() {
               <CardHeader title="Site public" />
               <div className="flex flex-1 flex-col gap-4 p-5">
                 <p className="text-sm leading-6 text-slate-500">
-                  Un seul design est actif. GÃ©rez le contenu et les paramÃ¨tres
+                  Un seul design est actif. Gérez le contenu et les paramètres
                   depuis les autres sections.
                 </p>
                 <div className="mt-auto flex flex-wrap gap-2">
@@ -279,7 +279,7 @@ export function DashboardPage() {
 
             <Card className="lg:col-span-2">
               <CardHeader
-                title="AccÃ¨s rapides"
+                title="Accès rapides"
                 description="Les actions les plus courantes de l'administration."
               />
               <div className="grid gap-2 p-3 sm:grid-cols-2">
@@ -317,8 +317,8 @@ export function DashboardPage() {
 
           <Card className="overflow-hidden">
             <CardHeader
-              title="Messages rÃ©cents"
-              description="Les cinq derniers messages reÃ§us via le formulaire de contact."
+              title="Messages récents"
+              description="Les cinq derniers messages reçus via le formulaire de contact."
               action={
                 <Link
                   to="/messages"
@@ -332,7 +332,7 @@ export function DashboardPage() {
               <EmptyState
                 icon={<Inbox className="h-5 w-5" aria-hidden="true" />}
                 title="Aucun message pour le moment"
-                description="Les messages envoyÃ©s depuis le site public apparaÃ®tront ici."
+                description="Les messages envoyés depuis le site public apparaîtront ici."
               />
             ) : (
               <ul className="divide-y divide-slate-100">

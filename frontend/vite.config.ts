@@ -9,7 +9,7 @@ export default defineConfig({
     {
       name: "charset-html",
       configureServer(server) {
-        server.middlewares.use((req, res, next) => {
+        server.middlewares.use((_req, res, next) => {
           const origSetHeader = res.setHeader.bind(res);
           res.setHeader = (name, value) => {
             if (name.toLowerCase() === "content-type" && typeof value === "string" && value.includes("text/html") && !value.includes("charset")) {
