@@ -102,10 +102,10 @@ export function CollectionEditor<T>({
           </p>
         </Card>
       ) : (
-        <ul className="space-y-2">
+        <ul className="space-y-3">
           {items.map((item, index) => (
             <li key={index}>
-              <Card className="flex items-start justify-between gap-3 px-4 py-3">
+              <Card className="flex items-start justify-between gap-4 px-5 py-4 transition-colors hover:border-slate-300">
                 <div className="min-w-0 flex-1">{renderItem(item, index)}</div>
                 <div className="flex shrink-0 items-center gap-1">
                   <Button
@@ -117,7 +117,7 @@ export function CollectionEditor<T>({
                     disabled={disabled}
                     aria-label="Modifier"
                   >
-                    Modifier
+                    <span className="hidden sm:inline">Modifier</span>
                   </Button>
                   <Button
                     type="button"
@@ -128,7 +128,7 @@ export function CollectionEditor<T>({
                     disabled={disabled}
                     aria-label="Supprimer"
                   >
-                    Supprimer
+                    <span className="hidden sm:inline">Supprimer</span>
                   </Button>
                 </div>
               </Card>
