@@ -21,6 +21,9 @@ function readUrlOverride(search: string): DesignName | null {
   return isDesignName(value) ? value : null
 }
 
+// Nettoyage des anciens overrides stockés (désormais le choix vient de l'API).
+try { window.sessionStorage.removeItem('portfolio.design-override') } catch { /* ignore */ }
+
 export function DesignProvider({ children }: { children: ReactNode }) {
   const location = useLocation()
   const [settings, setSettings] = useState<Settings>(fallbackSettings)
