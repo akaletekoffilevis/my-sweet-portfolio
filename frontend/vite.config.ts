@@ -1,16 +1,33 @@
-import tailwindcss from '@tailwindcss/vite'
-import react from '@vitejs/plugin-react'
-import { defineConfig } from 'vite'
+import tailwindcss from "@tailwindcss/vite";
+import react from "@vitejs/plugin-react";
+import { defineConfig } from "vite";
 
-// https://vite.dev/config/
 export default defineConfig({
-  plugins: [react(), tailwindcss()],
+  plugins: [
+    react(),
+    tailwindcss(),
+    {
+      name: "charset-html",
+      configureServer(server) {
+        server.middlewares.use((req, res, next) => {
+          const origSetHeader = res.setHeader.bind(res);
+          res.setHeader = (name, value) => {
+            if (name.toLowerCase() === "content-type" && typeof value === "string" && value.includes("text/html") && !value.includes("charset")) {
+              return origSetHeader(name, value + "; charset=utf-8");
+            }
+            return origSetHeader(name, value);
+          };
+          next();
+        });
+      },
+    },
+  ],
   server: {
     port: 5173,
     strictPort: true,
+    host: "127.0.0.1",
   },
   preview: {
     port: 5173,
-    strictPort: true,
   },
-})
+});
