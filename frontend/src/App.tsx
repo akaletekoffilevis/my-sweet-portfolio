@@ -4,6 +4,7 @@ import { getDesign } from './designs/registry'
 import { DesignProvider, useActiveDesign } from './lib/design'
 import { SiteProvider } from './lib/site'
 import { ThemeProvider } from './lib/theme'
+import { LoadingScreen } from './components/LoadingScreen'
 
 function ScrollManager() {
   const location = useLocation()
@@ -33,8 +34,12 @@ function ScrollManager() {
 }
 
 function AppShell() {
-  const { activeDesign } = useActiveDesign()
+  const { activeDesign, ready } = useActiveDesign()
   const { Layout, Home, Projects, NotFound } = getDesign(activeDesign)
+
+  if (!ready) {
+    return <LoadingScreen />
+  }
 
   return (
     <>
