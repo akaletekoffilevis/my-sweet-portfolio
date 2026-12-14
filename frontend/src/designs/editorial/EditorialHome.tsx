@@ -213,7 +213,8 @@ function EditorialHero() {
 function EditorialAbout() {
   const { content, lang } = useSite()
   const profile = content.profile[lang]
-  const about = content.ui[lang].about
+  const ui = content.ui[lang]
+const about = ui.about
   const softSkills = content.softSkills[lang]
   const timeline = content.timeline[lang]
 
@@ -230,6 +231,15 @@ function EditorialAbout() {
 
         <div className="mt-14 grid gap-14 lg:grid-cols-12">
           <div className="lg:col-span-5">
+            <div className="mb-8 overflow-hidden border border-white/15">
+              <img
+                src={profile.avatarUrl}
+                alt={ui.bio.portraitAlt.replace('{name}', profile.name)}
+                className="aspect-[4/5] w-full object-cover"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
             <h3 className="text-[10px] font-semibold uppercase tracking-[0.22em] text-white/45">
               {about.softTitle}
             </h3>

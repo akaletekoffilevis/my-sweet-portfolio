@@ -20,18 +20,28 @@
       "metrics": [
         {
           "label": "Projets",
-          "value": "20+",
+          "value": "18",
           "desc": "APIs, Web, Mobile, CLI, Desktop"
         },
         {
-          "label": "Formation",
-          "value": "Licence (En cours)",
-          "desc": "Math-Info — Université Abdou Moumouni"
+          "label": "Services",
+          "value": "16+",
+          "desc": "DÃ©veloppement, APIs, mobile, web"
+        },
+        {
+          "label": "CompÃ©tences",
+          "value": "12+",
+          "desc": "Langages, frameworks, bases de donnÃ©es"
         },
         {
           "label": "Certifications",
           "value": "10+",
           "desc": "Microsoft, Flutter, .NET, web"
+        },
+        {
+          "label": "Formation",
+          "value": "Licence (En cours)",
+          "desc": "Math-Info â€” UniversitÃ© Abdou Moumouni"
         }
       ]
     },
@@ -52,18 +62,28 @@
       "metrics": [
         {
           "label": "Projects",
-          "value": "20+",
+          "value": "18",
           "desc": "APIs, Web, Mobile, CLI, Desktop"
         },
         {
-          "label": "Education",
-          "value": "Bachelor's (In progress)",
-          "desc": "Math & CS — Abdou Moumouni University"
+          "label": "Services",
+          "value": "16+",
+          "desc": "Development, APIs, mobile, web"
+        },
+        {
+          "label": "Skills",
+          "value": "12+",
+          "desc": "Languages, frameworks, databases"
         },
         {
           "label": "Certifications",
           "value": "10+",
           "desc": "Microsoft, Flutter, .NET, web"
+        },
+        {
+          "label": "Education",
+          "value": "Bachelor's (In progress)",
+          "desc": "Math & CS â€” Abdou Moumouni University"
         }
       ]
     }
