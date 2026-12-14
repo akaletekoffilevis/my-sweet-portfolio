@@ -101,6 +101,25 @@
       scroll-behavior: auto;
     }
   }
+
+  /* Accessibility overrides */
+  .a11y-high-contrast {
+    --color-ink: #000000;
+    --color-paper: #ffffff;
+    --color-cream: #ffffff;
+    filter: contrast(1.2);
+  }
+
+  .a11y-dyslexic {
+    font-family: "Comic Sans MS", "OpenDyslexic", sans-serif !important;
+  }
+
+  .a11y-reduced-motion *,
+  .a11y-reduced-motion *::before,
+  .a11y-reduced-motion *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 @layer components {
