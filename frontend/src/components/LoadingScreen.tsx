@@ -1,6 +1,6 @@
 export function LoadingScreen() {
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center gap-6 bg-white text-slate-500">
+    <div className="flex min-h-screen flex-col items-center justify-center gap-6 bg-white dark:bg-zinc-900 text-slate-500">
       <svg
         width="120"
         height="120"

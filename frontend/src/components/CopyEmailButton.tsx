@@ -35,7 +35,7 @@ export function CopyEmailButton({ variant = 'editorial', className = '' }: CopyE
 
   const styles =
     variant === 'playful'
-      ? 'rounded-full border-2 border-ink bg-white px-4 py-2 font-play text-sm font-bold hover:bg-lemon'
+      ? 'rounded-full border-2 border-ink bg-white dark:bg-zinc-900 px-4 py-2 font-play text-sm font-bold hover:bg-lemon'
       : 'border border-ink/25 bg-transparent px-3 py-2 text-xs font-semibold hover:bg-ink hover:text-white'
 
   return (

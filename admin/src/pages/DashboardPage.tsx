@@ -1,4 +1,4 @@
-﻿import {
+import {
   ArrowRight,
   Award,
   Briefcase,

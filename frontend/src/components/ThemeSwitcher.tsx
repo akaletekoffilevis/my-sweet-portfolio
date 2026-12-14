@@ -20,7 +20,7 @@ export function ThemeSwitcher({ className = '' }: { className?: string }) {
       onClick={() => setTheme(next)}
       aria-label={`Thème : ${LABELS[theme].fr} (cliquer pour ${LABELS[next].fr})`}
       title={`${LABELS[theme].fr} → ${LABELS[next].fr}`}
-      className={`inline-flex h-9 w-9 items-center justify-center rounded-full border border-ink/30 bg-white/60 transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 dark:border-white/20 dark:bg-white/10 dark:hover:bg-white/20 ${className}`}
+      className={`inline-flex h-9 w-9 items-center justify-center rounded-full border border-ink/30 bg-white dark:bg-zinc-900/60 transition-colors hover:bg-white dark:bg-zinc-900 focus-visible:outline-2 focus-visible:outline-offset-2 dark:border-white/20 dark:bg-white/10 dark:hover:bg-white dark:bg-zinc-900/20 ${className}`}
     >
       <Icon size={16} aria-hidden="true" />
     </button>

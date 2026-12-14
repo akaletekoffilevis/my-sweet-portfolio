@@ -11,7 +11,7 @@ import type { ProjectCategory } from '../../types'
 
 type FilterValue = 'all' | ProjectCategory
 
-const CARD_COLORS = ['bg-white', 'bg-sky/70', 'bg-lemon/60', 'bg-lilac/70', 'bg-mint/60']
+const CARD_COLORS = ['bg-white dark:bg-zinc-900', 'bg-sky/70', 'bg-lemon/60', 'bg-lilac/70', 'bg-mint/60']
 
 export function PlayfulProjects() {
   const { content, lang } = useSite()
@@ -39,7 +39,7 @@ export function PlayfulProjects() {
         <div className="relative mx-auto max-w-[1280px] px-4 pb-12 pt-8 sm:px-6 md:pb-16">
           <Link
             to="/"
-            className="inline-flex items-center gap-2 rounded-full border-2 border-ink bg-white px-3 py-1.5 font-play text-[11px] font-bold transition-transform hover:-rotate-2"
+            className="inline-flex items-center gap-2 rounded-full border-2 border-ink bg-white dark:bg-zinc-900 px-3 py-1.5 font-play text-[11px] font-bold transition-transform hover:-rotate-2"
           >
             <ArrowLeft size={13} aria-hidden="true" />
             {ui.nav.home}
@@ -92,7 +92,7 @@ export function PlayfulProjects() {
                   className={`inline-flex items-center gap-1.5 rounded-full border-2 border-ink px-3.5 py-1.5 font-play text-[12px] font-bold transition-all ${
                     active
                       ? 'bg-ink text-cream shadow-[2px_2px_0_0_#FFE66D]'
-                      : 'bg-white hover:-rotate-2 hover:bg-lemon'
+                      : 'bg-white dark:bg-zinc-900 hover:-rotate-2 hover:bg-lemon'
                   }`}
                   style={{ transform: active ? undefined : `rotate(${index % 2 === 0 ? '-0.8deg' : '0.8deg'})` }}
                 >
@@ -140,7 +140,7 @@ export function PlayfulProjects() {
                         {project.techStack.map((tech) => (
                           <li
                             key={tech}
-                            className="rounded-full border border-ink/20 bg-white/65 px-2 py-0.5 text-[9px] font-semibold"
+                            className="rounded-full border border-ink/20 bg-white dark:bg-zinc-900/65 px-2 py-0.5 text-[9px] font-semibold"
                           >
                             {tech}
                           </li>
@@ -154,7 +154,7 @@ export function PlayfulProjects() {
                           href={live}
                           target="_blank"
                           rel="noreferrer noopener"
-                          className="inline-flex items-center gap-1 rounded-full border border-ink bg-white px-3 py-1.5 transition-colors hover:bg-lemon"
+                          className="inline-flex items-center gap-1 rounded-full border border-ink bg-white dark:bg-zinc-900 px-3 py-1.5 transition-colors hover:bg-lemon"
                         >
                           <ExternalLink size={11} aria-hidden="true" />
                           {ui.projects.live}
@@ -165,7 +165,7 @@ export function PlayfulProjects() {
                           href={project.githubUrl}
                           target="_blank"
                           rel="noreferrer noopener"
-                          className="inline-flex items-center gap-1 rounded-full border border-ink bg-white px-3 py-1.5 transition-colors hover:bg-lemon"
+                          className="inline-flex items-center gap-1 rounded-full border border-ink bg-white dark:bg-zinc-900 px-3 py-1.5 transition-colors hover:bg-lemon"
                         >
                           <GithubIcon size={11} />
                           {ui.projects.source}
@@ -179,7 +179,7 @@ export function PlayfulProjects() {
           </div>
 
           {filtered.length === 0 ? (
-            <div className="mt-8 rounded-2xl border-2 border-dashed border-ink/50 bg-white p-10 text-center">
+            <div className="mt-8 rounded-2xl border-2 border-dashed border-ink/50 bg-white dark:bg-zinc-900 p-10 text-center">
               <Star size={26} className="mx-auto fill-lemon" aria-hidden="true" />
               <p className="mt-3 font-play text-base font-bold">
                 {lang === 'fr' ? 'Aucun projet dans cette catégorie.' : 'No project in this category.'}
@@ -207,7 +207,7 @@ export function PlayfulProjects() {
               </div>
               <Link
                 to="/#contact"
-                className="inline-flex shrink-0 items-center gap-2 rounded-full border-2 border-cream bg-lemon px-5 py-3 font-play text-[13px] font-bold text-ink transition-transform hover:-rotate-2 hover:bg-white"
+                className="inline-flex shrink-0 items-center gap-2 rounded-full border-2 border-cream bg-lemon px-5 py-3 font-play text-[13px] font-bold text-ink transition-transform hover:-rotate-2 hover:bg-white dark:bg-zinc-900"
               >
                 {ui.home.ctaBandBtn}
                 <ArrowUpRight size={14} aria-hidden="true" />

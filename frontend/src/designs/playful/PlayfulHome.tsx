@@ -62,7 +62,7 @@ function Smiley({ className = '' }: { className?: string }) {
 function Sticker({ children, className = '' }: { children: ReactNode; className?: string }) {
   return (
     <span
-      className={`inline-flex items-center gap-1.5 rounded-full border-2 border-ink bg-white dark:bg-zinc-900 px-3 py-1 font-play text-[11px] font-bold ${className}`}
+      className={`inline-flex items-center gap-1.5 rounded-full border-2 border-ink bg-white dark:bg-zinc-900 dark:bg-zinc-900 px-3 py-1 font-play text-[11px] font-bold ${className}`}
     >
       {children}
     </span>
@@ -181,7 +181,7 @@ function PlayfulHero() {
               </Link>
               <Link
                 to="/#contact"
-                className="inline-flex items-center gap-2 rounded-full border-2 border-ink bg-white dark:bg-zinc-900 px-5 py-3 font-play text-[13px] font-bold transition-transform hover:-translate-y-0.5 hover:bg-sky focus-visible:outline-2 focus-visible:outline-offset-2"
+                className="inline-flex items-center gap-2 rounded-full border-2 border-ink bg-white dark:bg-zinc-900 dark:bg-zinc-900 px-5 py-3 font-play text-[13px] font-bold transition-transform hover:-translate-y-0.5 hover:bg-sky focus-visible:outline-2 focus-visible:outline-offset-2"
               >
                 {ui.home.ctaContact}
                 <Star size={14} className="fill-lemon" aria-hidden="true" />
@@ -201,8 +201,8 @@ function PlayfulHero() {
                 <span className="h-1.5 w-1.5 rounded-full bg-ink" aria-hidden="true" />
                 {ui.bio.available}
               </Sticker>
-              <Sticker className="bg-white dark:bg-zinc-900">10000 CODEURS</Sticker>
-              <Sticker className="bg-white dark:bg-zinc-900">{ui.contact.timezone}</Sticker>
+              <Sticker className="bg-white dark:bg-zinc-900 dark:bg-zinc-900">10000 CODEURS</Sticker>
+              <Sticker className="bg-white dark:bg-zinc-900 dark:bg-zinc-900">{ui.contact.timezone}</Sticker>
             </div>
           </motion.div>
 
@@ -231,7 +231,7 @@ function PlayfulHero() {
 
               <div className="relative aspect-square rotate-2 rounded-[38px] border-2 border-ink bg-sky p-5 shadow-[7px_7px_0_0_#141414]">
                 <Smiley className="h-full w-full" />
-                <div className="absolute -left-4 bottom-6 w-36 -rotate-6 rounded-xl border-2 border-ink bg-white dark:bg-zinc-900 p-2 shadow-[3px_3px_0_0_#141414]">
+                <div className="absolute -left-4 bottom-6 w-36 -rotate-6 rounded-xl border-2 border-ink bg-white dark:bg-zinc-900 dark:bg-zinc-900 p-2 shadow-[3px_3px_0_0_#141414]">
                   <img
                     src={profile.avatarUrl}
                     alt={portraitAlt(ui, profile)}
@@ -259,7 +259,7 @@ function PlayfulHero() {
             <div
               key={stat.label}
               className={`rounded-2xl border-2 border-ink px-4 py-3 shadow-[3px_3px_0_0_#141414] ${
-                index % 2 === 0 ? 'bg-white dark:bg-zinc-900' : 'bg-lemon'
+                index % 2 === 0 ? 'bg-white dark:bg-zinc-900 dark:bg-zinc-900' : 'bg-lemon'
               }`}
             >
               <p className="font-play text-[clamp(1.7rem,3vw,2.6rem)] font-black leading-none tracking-[-0.05em]">
@@ -325,7 +325,7 @@ function PlayfulAbout() {
                 <li
                   key={`${item.period}-${item.title}`}
                   className={`relative rounded-2xl border-2 border-ink p-5 shadow-[3px_3px_0_0_#141414] ${
-                    index % 3 === 0 ? 'bg-white dark:bg-zinc-900' : index % 3 === 1 ? 'bg-sky/60' : 'bg-lemon/45'
+                    index % 3 === 0 ? 'bg-white dark:bg-zinc-900 dark:bg-zinc-900' : index % 3 === 1 ? 'bg-sky/60' : 'bg-lemon/45'
                   }`}
                   style={{ transform: `rotate(${index % 2 === 0 ? '-0.6deg' : '0.6deg'})` }}
                 >
@@ -343,7 +343,7 @@ function PlayfulAbout() {
                   <p className="mt-1.5 text-[12px] leading-relaxed text-ink/65">{item.desc}</p>
                   <ul className="mt-3 flex flex-wrap gap-1">
                     {item.tags.slice(0, 4).map((tag) => (
-                      <li key={tag} className="rounded-full bg-white dark:bg-zinc-900/70 px-2 py-0.5 text-[9px] font-medium">
+                      <li key={tag} className="rounded-full bg-white dark:bg-zinc-900 dark:bg-zinc-900/70 px-2 py-0.5 text-[9px] font-medium">
                         {tag}
                       </li>
                     ))}
@@ -374,7 +374,7 @@ function PlayfulAbout() {
               {softSkills.map((skill, index) => (
                 <li
                   key={skill.title}
-                  className="flex gap-3 rounded-2xl border-2 border-ink bg-white dark:bg-zinc-900 p-4 shadow-[2px_2px_0_0_#141414]"
+                  className="flex gap-3 rounded-2xl border-2 border-ink bg-white dark:bg-zinc-900 dark:bg-zinc-900 p-4 shadow-[2px_2px_0_0_#141414]"
                   style={{ transform: `rotate(${index % 2 === 0 ? '0.4deg' : '-0.4deg'})` }}
                 >
                   <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border-2 border-ink bg-lemon">
@@ -412,7 +412,7 @@ function PlayfulServices() {
   const services = content.services[lang]
   const featured = services.slice(0, 6)
   const rest = services.slice(6)
-  const colors = ['bg-white dark:bg-zinc-900', 'bg-sky', 'bg-lemon', 'bg-lilac', 'bg-white dark:bg-zinc-900', 'bg-mint']
+  const colors = ['bg-white dark:bg-zinc-900 dark:bg-zinc-900', 'bg-sky', 'bg-lemon', 'bg-lilac', 'bg-white dark:bg-zinc-900 dark:bg-zinc-900', 'bg-mint']
   const spans = [
     'md:col-span-4',
     'md:col-span-2',
@@ -433,7 +433,7 @@ function PlayfulServices() {
           action={
             <Link
               to="/#contact"
-              className="inline-flex items-center gap-2 rounded-full border-2 border-ink bg-white dark:bg-zinc-900 px-5 py-3 font-play text-[13px] font-bold transition-transform hover:-rotate-2 hover:bg-lemon"
+              className="inline-flex items-center gap-2 rounded-full border-2 border-ink bg-white dark:bg-zinc-900 dark:bg-zinc-900 px-5 py-3 font-play text-[13px] font-bold transition-transform hover:-rotate-2 hover:bg-lemon"
             >
               {ui.servicesPage.ctaBtn}
               <ArrowUpRight size={14} aria-hidden="true" />
@@ -477,7 +477,7 @@ function PlayfulServices() {
                     {service.desc}
                   </p>
                 </div>
-                <p className="mt-4 inline-flex w-fit rounded-full border border-ink/30 bg-white dark:bg-zinc-900/60 px-2.5 py-1 font-play text-[9px] font-bold uppercase tracking-[0.1em]">
+                <p className="mt-4 inline-flex w-fit rounded-full border border-ink/30 bg-white dark:bg-zinc-900 dark:bg-zinc-900/60 px-2.5 py-1 font-play text-[9px] font-bold uppercase tracking-[0.1em]">
                   {service.tech}
                 </p>
               </article>
@@ -524,7 +524,7 @@ function PlayfulServices() {
             {rest.map((service, index) => (
               <article
                 key={service.title}
-                className="flex items-start gap-3 rounded-2xl border-2 border-ink bg-white dark:bg-zinc-900/85 p-4 transition-transform hover:-translate-y-0.5"
+                className="flex items-start gap-3 rounded-2xl border-2 border-ink bg-white dark:bg-zinc-900 dark:bg-zinc-900/85 p-4 transition-transform hover:-translate-y-0.5"
               >
                 <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-ink/25 bg-cream">
                   <Icon name={service.icon} size={15} />
@@ -552,7 +552,7 @@ function PlayfulProjects() {
   const { content, lang } = useSite()
   const ui = content.ui[lang]
   const projects = getFeaturedProjects(content.projects[lang])
-  const colors = ['bg-white dark:bg-zinc-900', 'bg-sky/70', 'bg-lemon/60', 'bg-lilac/70']
+  const colors = ['bg-white dark:bg-zinc-900 dark:bg-zinc-900', 'bg-sky/70', 'bg-lemon/60', 'bg-lilac/70']
 
   return (
     <section id="projects" className="border-b-2 border-ink bg-cream">
@@ -598,7 +598,7 @@ function PlayfulProjects() {
                       {project.techStack.slice(0, 5).map((tech) => (
                         <li
                           key={tech}
-                          className="rounded-full border border-ink/20 bg-white dark:bg-zinc-900/65 px-2 py-0.5 text-[9px] font-semibold"
+                          className="rounded-full border border-ink/20 bg-white dark:bg-zinc-900 dark:bg-zinc-900/65 px-2 py-0.5 text-[9px] font-semibold"
                         >
                           {tech}
                         </li>
@@ -671,7 +671,7 @@ function SkillCard({
 }) {
   const reduce = useReducedMotion() ?? false
   return (
-    <li className="rounded-2xl border-2 border-ink bg-white dark:bg-zinc-900 p-4 shadow-[3px_3px_0_0_#141414]">
+    <li className="rounded-2xl border-2 border-ink bg-white dark:bg-zinc-900 dark:bg-zinc-900 p-4 shadow-[3px_3px_0_0_#141414]">
       <div className="flex items-center justify-between gap-2">
         <span
           className={`flex h-9 w-9 items-center justify-center rounded-full border-2 border-ink ${
@@ -725,7 +725,7 @@ function PlayfulSkills() {
   const filtered = filter === 'all' ? skills : skills.filter((skill) => skill.category === filter)
 
   return (
-    <section id="skills" className="border-b-2 border-ink bg-white dark:bg-zinc-900">
+    <section id="skills" className="border-b-2 border-ink bg-white dark:bg-zinc-900 dark:bg-zinc-900">
       <div className="mx-auto max-w-[1280px] px-4 py-16 sm:px-6 md:py-24">
         <SectionHead
           eyebrow={lang === 'fr' ? 'ma boîte à outils' : 'my toolbox'}
@@ -797,7 +797,7 @@ function PlayfulCertifications() {
           title={ui.nav.certifications}
           description={ui.certs.meta}
           action={
-            <Sticker className="bg-white dark:bg-zinc-900">
+            <Sticker className="bg-white dark:bg-zinc-900 dark:bg-zinc-900">
               <Star size={12} className="fill-lemon" aria-hidden="true" />
               {certs.length} {lang === 'fr' ? 'certificats' : 'certificates'}
             </Sticker>
@@ -815,7 +815,7 @@ function PlayfulCertifications() {
                   target="_blank"
                   rel="noreferrer noopener"
                   aria-label={ui.certs.openCertAria.replace('{title}', cert.title)}
-                  className="group block h-full rounded-sm border-2 border-ink bg-white dark:bg-zinc-900 p-2.5 pb-4 shadow-[4px_4px_0_0_#141414] transition-transform hover:!rotate-0 hover:-translate-y-1"
+                  className="group block h-full rounded-sm border-2 border-ink bg-white dark:bg-zinc-900 dark:bg-zinc-900 p-2.5 pb-4 shadow-[4px_4px_0_0_#141414] transition-transform hover:!rotate-0 hover:-translate-y-1"
                   style={{ transform: `rotate(${index % 2 === 0 ? '-1.4deg' : '1.4deg'})` }}
                 >
                   <CertThumb
@@ -855,7 +855,7 @@ function PlayfulMethod() {
   const { content, lang } = useSite()
   const ui = content.ui[lang]
   const method = content.method[lang]
-  const notes = ['bg-lemon', 'bg-white dark:bg-zinc-900', 'bg-sky', 'bg-mint', 'bg-lilac', 'bg-sand']
+  const notes = ['bg-lemon', 'bg-white dark:bg-zinc-900 dark:bg-zinc-900', 'bg-sky', 'bg-mint', 'bg-lilac', 'bg-sand']
 
   return (
     <section id="method" className="border-b-2 border-ink bg-cream">
@@ -909,7 +909,7 @@ function PlayfulTestimonials() {
         }
 
   return (
-    <section id="testimonials" className="border-b-2 border-ink bg-white dark:bg-zinc-900">
+    <section id="testimonials" className="border-b-2 border-ink bg-white dark:bg-zinc-900 dark:bg-zinc-900">
       <div className="mx-auto max-w-[1280px] px-4 py-16 sm:px-6 md:py-24">
         <SectionHead
           eyebrow={copy.eyebrow}
@@ -923,7 +923,7 @@ function PlayfulTestimonials() {
               <blockquote
                 key={item.id ?? `${item.name ?? 'quote'}-${index}`}
                 className={`rounded-2xl border-2 border-ink p-5 shadow-[3px_3px_0_0_#141414] ${
-                  index % 3 === 0 ? 'bg-lemon/50' : index % 3 === 1 ? 'bg-sky/60' : 'bg-white dark:bg-zinc-900'
+                  index % 3 === 0 ? 'bg-lemon/50' : index % 3 === 1 ? 'bg-sky/60' : 'bg-white dark:bg-zinc-900 dark:bg-zinc-900'
                 }`}
               >
                 <Quote size={20} className="text-coral-deep" aria-hidden="true" />
@@ -945,7 +945,7 @@ function PlayfulTestimonials() {
               <p className="mt-2 text-[12px] leading-relaxed text-ink/60">{copy.empty}</p>
               <Link
                 to="/#contact"
-                className="mt-4 inline-flex items-center gap-1.5 rounded-full border-2 border-ink bg-lemon px-4 py-2 font-play text-xs font-bold hover:bg-white dark:bg-zinc-900"
+                className="mt-4 inline-flex items-center gap-1.5 rounded-full border-2 border-ink bg-lemon px-4 py-2 font-play text-xs font-bold hover:bg-white dark:bg-zinc-900 dark:bg-zinc-900"
               >
                 {copy.cta}
                 <ArrowUpRight size={12} aria-hidden="true" />
@@ -1092,7 +1092,7 @@ function PlayfulContact() {
                           placeholder={t.yourName}
                           aria-invalid={Boolean(errors.name)}
                           aria-describedby={errors.name ? 'playful-name-error' : undefined}
-                          className="mt-1 w-full rounded-xl border-2 border-ink bg-white dark:bg-zinc-900 px-3 py-2.5 text-sm outline-none placeholder:text-ink/30 focus:border-coral-deep"
+                          className="mt-1 w-full rounded-xl border-2 border-ink bg-white dark:bg-zinc-900 dark:bg-zinc-900 px-3 py-2.5 text-sm outline-none placeholder:text-ink/30 focus:border-coral-deep"
                         />
                         {errors.name ? (
                           <p id="playful-name-error" role="alert" className="mt-1 text-[11px] font-semibold text-coral-deep">
@@ -1115,7 +1115,7 @@ function PlayfulContact() {
                           placeholder={t.yourEmail}
                           aria-invalid={Boolean(errors.email)}
                           aria-describedby={errors.email ? 'playful-email-error' : undefined}
-                          className="mt-1 w-full rounded-xl border-2 border-ink bg-white dark:bg-zinc-900 px-3 py-2.5 text-sm outline-none placeholder:text-ink/30 focus:border-coral-deep"
+                          className="mt-1 w-full rounded-xl border-2 border-ink bg-white dark:bg-zinc-900 dark:bg-zinc-900 px-3 py-2.5 text-sm outline-none placeholder:text-ink/30 focus:border-coral-deep"
                         />
                         {errors.email ? (
                           <p id="playful-email-error" role="alert" className="mt-1 text-[11px] font-semibold text-coral-deep">
@@ -1136,7 +1136,7 @@ function PlayfulContact() {
                           value={values.whatsapp}
                           onChange={(event) => setField('whatsapp', event.target.value)}
                           placeholder={t.yourWhatsapp}
-                          className="mt-1 w-full rounded-xl border-2 border-ink bg-white dark:bg-zinc-900 px-3 py-2.5 text-sm outline-none placeholder:text-ink/30 focus:border-coral-deep"
+                          className="mt-1 w-full rounded-xl border-2 border-ink bg-white dark:bg-zinc-900 dark:bg-zinc-900 px-3 py-2.5 text-sm outline-none placeholder:text-ink/30 focus:border-coral-deep"
                         />
                       </div>
 
@@ -1149,7 +1149,7 @@ function PlayfulContact() {
                           name="subject"
                           value={values.subject}
                           onChange={(event) => setField('subject', event.target.value)}
-                          className="mt-1 w-full rounded-xl border-2 border-ink bg-white dark:bg-zinc-900 px-3 py-2.5 text-sm outline-none focus:border-coral-deep"
+                          className="mt-1 w-full rounded-xl border-2 border-ink bg-white dark:bg-zinc-900 dark:bg-zinc-900 px-3 py-2.5 text-sm outline-none focus:border-coral-deep"
                         >
                           <option value="">{t.chooseSubject}</option>
                           {t.subjects.map((subject) => (
@@ -1178,7 +1178,7 @@ function PlayfulContact() {
                         placeholder={t.yourMessage}
                         aria-invalid={Boolean(errors.message)}
                         aria-describedby={errors.message ? 'playful-message-error' : undefined}
-                        className="mt-1 w-full resize-y rounded-xl border-2 border-ink bg-white dark:bg-zinc-900 px-3 py-2.5 text-sm outline-none placeholder:text-ink/30 focus:border-coral-deep"
+                        className="mt-1 w-full resize-y rounded-xl border-2 border-ink bg-white dark:bg-zinc-900 dark:bg-zinc-900 px-3 py-2.5 text-sm outline-none placeholder:text-ink/30 focus:border-coral-deep"
                       />
                       {errors.message ? (
                         <p id="playful-message-error" role="alert" className="mt-1 text-[11px] font-semibold text-coral-deep">

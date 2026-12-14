@@ -52,13 +52,13 @@ export function AccessibilityMenu() {
         aria-expanded={open}
         aria-label="Options d'accessibilité"
         title="Accessibilité"
-        className="fixed left-3 top-1/2 z-40 -translate-y-1/2 inline-flex h-10 w-10 items-center justify-center rounded-full border border-slate-300 bg-white text-slate-700 shadow-md transition-all hover:scale-105 hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-offset-2 dark:border-white/20 dark:bg-zinc-800 dark:text-white dark:hover:bg-zinc-700"
+        className="fixed left-3 top-1/2 z-40 -translate-y-1/2 inline-flex h-10 w-10 items-center justify-center rounded-full border border-slate-300 bg-white dark:bg-zinc-900 text-slate-700 shadow-md transition-all hover:scale-105 hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-offset-2 dark:border-white/20 dark:bg-zinc-800 dark:text-white dark:hover:bg-zinc-700"
       >
         <Accessibility size={18} aria-hidden="true" />
       </button>
 
       {open && (
-        <div className="fixed left-16 top-1/2 z-50 -translate-y-1/2 w-72 rounded-xl border border-slate-200 bg-white p-5 shadow-xl dark:border-white/10 dark:bg-zinc-900">
+        <div className="fixed left-16 top-1/2 z-50 -translate-y-1/2 w-72 rounded-xl border border-slate-200 bg-white dark:bg-zinc-900 p-5 shadow-xl dark:border-white/10 dark:bg-zinc-900">
           <h2 className="text-sm font-semibold text-slate-900 dark:text-white">Accessibilité</h2>
 
           <div className="mt-4">

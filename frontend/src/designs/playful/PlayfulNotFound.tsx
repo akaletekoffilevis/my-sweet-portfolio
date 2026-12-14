@@ -49,7 +49,7 @@ export function PlayfulNotFound() {
               </Link>
               <Link
                 to="/projets"
-                className="inline-flex items-center gap-2 rounded-full border-2 border-ink bg-white px-5 py-3 font-play text-[12px] font-bold transition-transform hover:rotate-2 hover:bg-sky"
+                className="inline-flex items-center gap-2 rounded-full border-2 border-ink bg-white dark:bg-zinc-900 px-5 py-3 font-play text-[12px] font-bold transition-transform hover:rotate-2 hover:bg-sky"
               >
                 {ui.nav.projects}
                 <ArrowUpRight size={14} aria-hidden="true" />
