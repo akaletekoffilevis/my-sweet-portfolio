@@ -14,3 +14,15 @@ public sealed record LoginRequest(
 public sealed record AuthUser(string Email, string DisplayName);
 
 public sealed record LoginResponse(string Token, DateTimeOffset ExpiresAt, AuthUser User);
+
+public sealed record ForgotPasswordRequest(
+    [property: Required(ErrorMessage = "L'email est requis.")]
+    [property: EmailAddress(ErrorMessage = "Le format de l'email est invalide.")]
+    string? Email);
+
+public sealed record ResetPasswordRequest(
+    [property: Required(ErrorMessage = "Le jeton est requis.")]
+    string? Token,
+    [property: Required(ErrorMessage = "Le nouveau mot de passe est requis.")]
+    [property: StringLength(200, MinimumLength = 6, ErrorMessage = "Le mot de passe doit contenir entre 6 et 200 caractères.")]
+    string? NewPassword);

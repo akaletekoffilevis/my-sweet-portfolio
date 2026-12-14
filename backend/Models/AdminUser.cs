@@ -18,4 +18,8 @@ public class AdminUser
     public string PasswordSalt { get; set; } = string.Empty;
 
     public DateTimeOffset CreatedAt { get; set; }
+
+    public string? ResetToken { get; set; }
+
+    public DateTimeOffset? ResetTokenExpiresAt { get; set; }
 }
