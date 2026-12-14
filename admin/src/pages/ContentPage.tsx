@@ -400,7 +400,7 @@ export function ContentPage({ section }: { section?: TabKey } = {}) {
       {loading ? (
         <ContentSkeleton />
       ) : content.fr && content.en ? (
-        <div className="grid gap-6 lg:grid-cols-[230px_minmax(0,1fr)]">
+        <div className={section ? "" : "grid gap-6 lg:grid-cols-[230px_minmax(0,1fr)]"}>
           {!section && (
           <nav role="tablist" aria-label="Sections du contenu" className="flex gap-1 overflow-x-auto rounded-xl border border-slate-200 bg-white p-2 shadow-sm lg:sticky lg:top-24 lg:flex-col lg:self-start lg:overflow-visible">
             {TABS.map((tab, index) => {
