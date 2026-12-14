@@ -1,5 +1,4 @@
 import type { ComponentType } from 'react'
-import { editorialDesign } from './editorial'
 import { playfulDesign } from './playful'
 import { minimalDesign } from './minimal'
 import { brutalistDesign } from './brutalist'
@@ -21,7 +20,6 @@ export interface DesignComponents {
 }
 
 export const designs: Record<DesignName, DesignComponents> = {
-  editorial: editorialDesign,
   playful: playfulDesign,
   minimal: minimalDesign,
   brutalist: brutalistDesign,
@@ -36,5 +34,5 @@ export const designs: Record<DesignName, DesignComponents> = {
 }
 
 export function getDesign(name: DesignName): DesignComponents {
-  return designs[name] ?? designs.editorial
+  return designs[name] ?? designs.playful
 }

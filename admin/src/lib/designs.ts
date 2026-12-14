@@ -11,17 +11,8 @@ export interface DesignDefinition {
 
 export const DESIGNS: DesignDefinition[] = [
   {
-    id: "editorial",
-    letter: "A",
-    name: "Éditorial",
-    tagline: "Sobre, typographique, intemporel.",
-    description:
-      "Une mise en page proche de la presse : grande typographie, beaucoup de blanc, palette neutre et hiérarchie très lisible.",
-    traits: ["Typographie serif", "Palette neutre", "Mise en page aérée"],
-  },
-  {
     id: "playful",
-    letter: "B",
+    letter: "A",
     name: "Playful",
     tagline: "Coloré, arrondi, expressif.",
     description:

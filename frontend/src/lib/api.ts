@@ -25,7 +25,7 @@ const envApiUrl = import.meta.env.VITE_API_URL as string | undefined
 export const API_BASE = (envApiUrl ?? 'http://localhost:5080').replace(/\/+$/, '')
 
 export const fallbackSettings: Settings = {
-  activeDesign: 'editorial',
+  activeDesign: 'playful',
   defaultLang: 'fr',
   siteTitle: 'Koffi Lévis AKALETE — Développeur Full Stack Junior',
 }

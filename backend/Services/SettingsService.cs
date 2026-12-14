@@ -18,7 +18,7 @@ public sealed class SettingsService(PortfolioDbContext db) : ISettingsService
     public const string DefaultLangKey = "defaultLang";
     public const string SiteTitleKey = "siteTitle";
 
-    public const string DefaultActiveDesign = DesignKeys.Editorial;
+    public const string DefaultActiveDesign = DesignKeys.Playful;
     public const string DefaultLang = Languages.French;
     public const string DefaultSiteTitle = "Koffi Lévis AKALETE — Développeur Full Stack Junior";
 

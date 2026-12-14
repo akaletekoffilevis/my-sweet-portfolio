@@ -13,7 +13,7 @@ interface DesignContextValue {
 const DesignContext = createContext<DesignContextValue | null>(null)
 
 function isDesignName(value: string | null): value is DesignName {
-  return value === 'editorial' || value === 'playful' || value === 'minimal' || value === 'brutalist' || value === 'corporate' || value === 'swiss' || value === 'magazine' || value === 'terminal' || value === 'soft' || value === 'glass' || value === 'retro' || value === 'earthy'
+  return value === 'playful' || value === 'minimal' || value === 'brutalist' || value === 'corporate' || value === 'swiss' || value === 'magazine' || value === 'terminal' || value === 'soft' || value === 'glass' || value === 'retro' || value === 'earthy'
 }
 
 function readUrlOverride(search: string): DesignName | null {
