@@ -1,4 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <rect width="32" height="32" rx="4" fill="#0b1121"/>
-  <text x="16" y="23" text-anchor="middle" font-family="monospace" font-weight="bold" font-size="20" fill="#f59e0b">K</text>
+  <rect width="32" height="32" rx="8" fill="#fffdf0"/>
+  <rect x="2" y="2" width="28" height="28" rx="6" fill="none" stroke="#141414" stroke-width="2"/>
+  <text x="16" y="23" text-anchor="middle" font-family="Outfit, system-ui, sans-serif" font-weight="900" font-size="20" fill="#141414">K</text>
+  <circle cx="24" cy="8" r="3" fill="#ffe66d" stroke="#141414" stroke-width="1"/>
 </svg>
