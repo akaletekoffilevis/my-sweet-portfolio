@@ -116,4 +116,34 @@
     font-weight: 600;
     letter-spacing: 0.04em;
   }
+
+  .play-marquee {
+    overflow: hidden;
+    width: 100%;
+  }
+
+  .play-marquee-track {
+    display: flex;
+    width: max-content;
+    animation: play-marquee-scroll 24s linear infinite;
+  }
+
+  .play-marquee:hover .play-marquee-track {
+    animation-play-state: paused;
+  }
+
+  @keyframes play-marquee-scroll {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .play-marquee-track {
+      animation: none;
+    }
+  }
 }
