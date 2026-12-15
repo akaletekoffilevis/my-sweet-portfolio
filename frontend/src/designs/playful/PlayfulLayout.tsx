@@ -138,7 +138,7 @@ function PlayfulHeader() {
               aria-expanded={open}
               aria-controls="playful-mobile-nav"
               aria-label={open ? ui.nav.close : ui.nav.menu}
-              className="inline-flex h-10 w-10 items-center justify-center rounded-full border-2 border-ink bg-white dark:bg-zinc-900 dark:bg-zinc-900 transition-colors hover:bg-lemon focus-visible:outline-2 focus-visible:outline-offset-2 md:hidden"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-full border-2 border-ink bg-white dark:bg-zinc-900 transition-colors hover:bg-lemon focus-visible:outline-2 focus-visible:outline-offset-2 md:hidden"
             >
               {open ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
             </button>
@@ -174,7 +174,7 @@ function PlayfulHeader() {
                 type="button"
                 onClick={() => setOpen(false)}
                 aria-label={ui.nav.close}
-                className="inline-flex h-9 w-9 items-center justify-center rounded-full border-2 border-ink bg-white dark:bg-zinc-900 dark:bg-zinc-900 transition-colors hover:bg-lemon focus-visible:outline-2 focus-visible:outline-offset-2"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-full border-2 border-ink bg-white dark:bg-zinc-900 transition-colors hover:bg-lemon focus-visible:outline-2 focus-visible:outline-offset-2"
               >
                 <X size={18} aria-hidden="true" />
               </button>
@@ -185,7 +185,8 @@ function PlayfulHeader() {
                   <li key={item.to}>
                     <Link
                       to={item.to}
-                      className="flex items-center justify-between rounded-xl border-2 border-ink bg-white dark:bg-zinc-900 dark:bg-zinc-900 px-4 py-3 font-play text-sm font-bold transition-transform hover:-translate-y-0.5 hover:bg-lemon focus-visible:outline-2 focus-visible:outline-offset-2"
+                      onClick={() => setOpen(false)}
+                      className="flex items-center justify-between rounded-xl border-2 border-ink bg-white dark:bg-zinc-900 px-4 py-3 font-play text-sm font-bold transition-transform hover:-translate-y-0.5 hover:bg-lemon focus-visible:outline-2 focus-visible:outline-offset-2"
                     >
                       {item.label}
                       <span className="font-hand text-base text-ink/40">
