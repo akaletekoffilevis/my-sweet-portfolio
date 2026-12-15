@@ -37,8 +37,8 @@ builder.Services.AddRateLimiter(options =>
 });
 
 builder.Services.AddDbContext<PortfolioDbContext>(options =>
-    options.UseSqlite(
-        builder.Configuration.GetConnectionString("Portfolio") ?? "Data Source=portfolio.db"));
+    options.UseSqlServer(
+        builder.Configuration.GetConnectionString("Portfolio") ?? "Server=db87859.public.databaseasp.net;Database=db87859;User Id=db87859;Password=7Fx+@5Nt6b?J;Encrypt=True;TrustServerCertificate=True;MultipleActiveResultSets=True;"));
 
 builder.Services.AddScoped<IContentService, ContentService>();
 builder.Services.AddScoped<ISettingsService, SettingsService>();
@@ -88,7 +88,10 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
 builder.Services.AddAuthorization();
 
 var allowedOrigins = builder.Configuration.GetSection("Cors:AllowedOrigins").Get<string[]>()
-    ?? ["http://localhost:5173", "http://localhost:5174", "http://127.0.0.1:5173", "http://127.0.0.1:5174"];
+    ?? [
+        "http://localhost:5173", "http://localhost:5174", "http://127.0.0.1:5173", "http://127.0.0.1:5174",
+        "https://akaletekoffilevis.vercel.app", "https://akalete-admin.vercel.app",
+    ];
 
 builder.Services.AddCors(options => options.AddPolicy("Frontends", policy =>
     policy.WithOrigins(allowedOrigins)
