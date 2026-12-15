@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, Outlet, useLocation } from 'react-router-dom'
-import { Clock, Mail, MapPin, Menu, Phone, Sparkles, Star, X } from 'lucide-react'
+import { ArrowUp, Clock, Mail, MapPin, Menu, Phone, Sparkles, Star, X } from 'lucide-react'
 import { AccessibilityMenu } from '../../components/AccessibilityMenu'
 import { LanguageSwitcher } from '../../components/LanguageSwitcher'
 import { ThemeSwitcher } from '../../components/ThemeSwitcher'
@@ -138,79 +138,86 @@ function PlayfulHeader() {
               aria-expanded={open}
               aria-controls="playful-mobile-nav"
               aria-label={open ? ui.nav.close : ui.nav.menu}
-              className="inline-flex h-10 w-10 items-center justify-center rounded-full border-2 border-ink bg-white dark:bg-zinc-900 transition-colors hover:bg-lemon focus-visible:outline-2 focus-visible:outline-offset-2 md:hidden"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-full border-2 border-ink bg-lemon text-ink shadow-md transition-all hover:scale-105 hover:bg-ink hover:text-cream focus-visible:outline-2 focus-visible:outline-offset-2 md:hidden"
             >
               {open ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
             </button>
           </div>
         </div>
 
-        <div
-          id="playful-mobile-nav"
-          className={`fixed inset-0 z-50 md:hidden transition-opacity duration-200 ${
-            open ? 'opacity-100' : 'pointer-events-none opacity-0'
-          }`}
-          aria-hidden={!open}
-        >
-          <button
-            type="button"
-            aria-label={ui.nav.close}
-            onClick={() => setOpen(false)}
-            className="absolute inset-0 bg-ink/45 backdrop-blur-[2px]"
-          />
-          <aside
-            role="dialog"
+        {open && (
+          <div
+            id="playful-mobile-nav"
+            className="fixed inset-0 z-[100] md:hidden"
             aria-modal="true"
+            role="dialog"
             aria-label={ui.nav.mobileAria}
-            className={`absolute right-0 top-0 flex h-full w-[86vw] max-w-sm flex-col border-l-2 border-ink bg-cream shadow-[-8px_0_0_0_#141414] transition-transform duration-300 ease-out ${
-              open ? 'translate-x-0' : 'translate-x-full'
-            }`}
           >
-            <div className="flex items-center justify-between border-b-2 border-ink px-5 py-4">
-              <span className="font-play text-sm font-extrabold tracking-[-0.02em]">
-                {profile.name}
-              </span>
-              <button
-                type="button"
-                onClick={() => setOpen(false)}
-                aria-label={ui.nav.close}
-                className="inline-flex h-9 w-9 items-center justify-center rounded-full border-2 border-ink bg-white dark:bg-zinc-900 transition-colors hover:bg-lemon focus-visible:outline-2 focus-visible:outline-offset-2"
-              >
-                <X size={18} aria-hidden="true" />
-              </button>
-            </div>
-            <nav aria-label={ui.nav.mobileAria} className="flex-1 overflow-y-auto px-5 py-5">
-              <ul className="grid gap-2">
-                {allLinks.map((item, index) => (
-                  <li key={item.to}>
-                    <Link
-                      to={item.to}
-                      onClick={() => setOpen(false)}
-                      className="flex items-center justify-between rounded-xl border-2 border-ink bg-white dark:bg-zinc-900 px-4 py-3 font-play text-sm font-bold transition-transform hover:-translate-y-0.5 hover:bg-lemon focus-visible:outline-2 focus-visible:outline-offset-2"
-                    >
-                      {item.label}
-                      <span className="font-hand text-base text-ink/40">
-                        {String(index + 1).padStart(2, '0')}
-                      </span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </nav>
-            <div className="border-t-2 border-ink px-5 py-4">
-              <div className="flex items-center justify-between gap-3">
-                <SocialLinks variant="playful" iconSize={18} />
-                <Link
-                  to="/#contact"
-                  className="inline-flex items-center gap-2 rounded-full border-2 border-ink bg-lemon px-4 py-2 font-play text-sm font-bold"
+            {/* Backdrop */}
+            <div
+              className="absolute inset-0 bg-black/60 backdrop-blur-sm"
+              onClick={() => setOpen(false)}
+              aria-hidden="true"
+            />
+            {/* Panel — slides from right */}
+            <aside className="absolute right-0 top-0 flex h-full w-[88vw] max-w-sm flex-col bg-cream shadow-2xl dark:bg-zinc-950">
+              {/* Header */}
+              <div className="flex items-center justify-between border-b-2 border-ink px-5 py-4 dark:border-white/20">
+                <div className="flex items-center gap-3">
+                  <span className="flex h-9 w-9 items-center justify-center rounded-lg border-2 border-ink bg-lemon font-play text-xs font-black">
+                    KLA
+                  </span>
+                  <div>
+                    <p className="font-play text-sm font-extrabold">{profile.name}</p>
+                    <p className="font-play text-[10px] text-ink/50 dark:text-white/50">{ui.nav.role}</p>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setOpen(false)}
+                  aria-label={ui.nav.close}
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border-2 border-ink bg-white transition-colors hover:bg-lemon focus-visible:outline-2 focus-visible:outline-offset-2 dark:border-white/30 dark:bg-zinc-800 dark:text-white"
                 >
-                  {ui.bio.contact}
-                </Link>
+                  <X size={20} aria-hidden="true" />
+                </button>
               </div>
-            </div>
-          </aside>
-        </div>
-      </header>
+              {/* Nav links */}
+              <nav aria-label={ui.nav.mobileAria} className="flex-1 overflow-y-auto px-4 py-4">
+                <ul className="space-y-2">
+                  {allLinks.map((item, index) => (
+                    <li key={item.to}>
+                      <Link
+                        to={item.to}
+                        onClick={() => setOpen(false)}
+                        className="flex items-center gap-3 rounded-xl border-2 border-ink bg-white px-4 py-3 font-play text-sm font-bold transition-all hover:-translate-y-0.5 hover:bg-lemon focus-visible:outline-2 focus-visible:outline-offset-2 dark:border-white/30 dark:bg-zinc-800 dark:text-white dark:hover:bg-zinc-700"
+                      >
+                        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-ink/5 font-mono text-xs font-bold text-ink/40 dark:bg-white/10 dark:text-white/40">
+                          {String(index + 1).padStart(2, '0')}
+                        </span>
+                        <span className="flex-1">{item.label}</span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+              {/* Footer actions */}
+              <div className="border-t-2 border-ink px-4 py-4 dark:border-white/20">
+                <div className="flex items-center justify-between gap-3">
+                  <SocialLinks variant="playful" iconSize={18} />
+                  <Link
+                    to="/#contact"
+                    onClick={() => setOpen(false)}
+                    className="inline-flex items-center gap-2 rounded-full border-2 border-ink bg-lemon px-4 py-2 font-play text-sm font-bold text-ink"
+                  >
+                    {ui.bio.contact}
+                  </Link>
+                </div>
+              </div>
+            </aside>
+          </div>
+        )}
+
+</header>
     </>
   )
 }
@@ -302,6 +309,36 @@ function PlayfulFooter() {
   )
 }
 
+function PlayfulBackToTop() {
+  const { content, lang } = useSite()
+  const ui = content.ui[lang]
+  const [visible, setVisible] = useState(false)
+
+  useEffect(() => {
+    const onScroll = () => setVisible(window.scrollY > 700)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+
+  if (!visible) return null
+
+  return (
+    <button
+      type="button"
+      onClick={() => {
+        const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' })
+      }}
+      aria-label={ui.scrollToTop}
+      title={ui.scrollToTop}
+      className="fixed bottom-6 right-6 z-30 inline-flex h-11 w-11 items-center justify-center rounded-full border-2 border-ink bg-white text-ink shadow-md transition-all hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 dark:border-white/30 dark:bg-zinc-800 dark:text-white"
+    >
+      <ArrowUp size={18} aria-hidden="true" />
+    </button>
+  )
+}
+
 export function PlayfulLayout() {
   const { content, lang } = useSite()
   const ui = content.ui[lang]
@@ -321,6 +358,7 @@ export function PlayfulLayout() {
         <Outlet />
       </main>
       <PlayfulFooter />
+      <PlayfulBackToTop />
       <AccessibilityMenu />
     </div>
   )
