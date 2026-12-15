@@ -253,7 +253,7 @@ function PlayfulHero() {
               }`}
             >
               <p className="font-play text-[clamp(1.7rem,3vw,2.6rem)] font-black leading-none tracking-[-0.05em]">
-                {stat.value}
+                {stat.value}+
               </p>
               <p className="mt-1 font-play text-[10px] font-bold uppercase tracking-[0.14em] text-ink/55">
                 {stat.label}
