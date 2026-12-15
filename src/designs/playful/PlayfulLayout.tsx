@@ -138,7 +138,7 @@ function PlayfulHeader() {
               aria-expanded={open}
               aria-controls="playful-mobile-nav"
               aria-label={open ? ui.nav.close : ui.nav.menu}
-              className="inline-flex h-10 w-10 items-center justify-center rounded-full border-2 border-ink bg-white dark:bg-zinc-900 transition-colors hover:bg-lemon focus-visible:outline-2 focus-visible:outline-offset-2 md:hidden"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-full border-2 border-ink bg-lemon text-ink shadow-md transition-all hover:scale-105 hover:bg-ink hover:text-cream focus-visible:outline-2 focus-visible:outline-offset-2 md:hidden"
             >
               {open ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
             </button>
@@ -151,54 +151,63 @@ function PlayfulHeader() {
             className="fixed inset-0 z-[100] md:hidden"
             aria-modal="true"
             role="dialog"
+            aria-label={ui.nav.mobileAria}
           >
-            <button
-              type="button"
-              aria-label={ui.nav.close}
+            {/* Backdrop */}
+            <div
+              className="absolute inset-0 bg-black/60 backdrop-blur-sm"
               onClick={() => setOpen(false)}
-              className="absolute inset-0 bg-ink/50 backdrop-blur-sm"
+              aria-hidden="true"
             />
-            <aside
-              className="absolute right-0 top-0 flex h-full w-[85vw] max-w-sm flex-col border-l-2 border-ink bg-cream shadow-2xl"
-            >
-              <div className="flex items-center justify-between border-b-2 border-ink px-5 py-4">
-                <span className="font-play text-sm font-extrabold tracking-[-0.02em]">
-                  {profile.name}
-                </span>
+            {/* Panel — slides from right */}
+            <aside className="absolute right-0 top-0 flex h-full w-[88vw] max-w-sm flex-col bg-cream shadow-2xl dark:bg-zinc-950">
+              {/* Header */}
+              <div className="flex items-center justify-between border-b-2 border-ink px-5 py-4 dark:border-white/20">
+                <div className="flex items-center gap-3">
+                  <span className="flex h-9 w-9 items-center justify-center rounded-lg border-2 border-ink bg-lemon font-play text-xs font-black">
+                    KLA
+                  </span>
+                  <div>
+                    <p className="font-play text-sm font-extrabold">{profile.name}</p>
+                    <p className="font-play text-[10px] text-ink/50 dark:text-white/50">{ui.nav.role}</p>
+                  </div>
+                </div>
                 <button
                   type="button"
                   onClick={() => setOpen(false)}
                   aria-label={ui.nav.close}
-                  className="inline-flex h-9 w-9 items-center justify-center rounded-full border-2 border-ink bg-white transition-colors hover:bg-lemon focus-visible:outline-2 focus-visible:outline-offset-2 dark:bg-zinc-900"
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border-2 border-ink bg-white transition-colors hover:bg-lemon focus-visible:outline-2 focus-visible:outline-offset-2 dark:border-white/30 dark:bg-zinc-800 dark:text-white"
                 >
-                  <X size={18} aria-hidden="true" />
+                  <X size={20} aria-hidden="true" />
                 </button>
               </div>
-              <nav aria-label={ui.nav.mobileAria} className="flex-1 overflow-y-auto px-5 py-5">
-                <ul className="grid gap-2">
+              {/* Nav links */}
+              <nav aria-label={ui.nav.mobileAria} className="flex-1 overflow-y-auto px-4 py-4">
+                <ul className="space-y-2">
                   {allLinks.map((item, index) => (
                     <li key={item.to}>
                       <Link
                         to={item.to}
                         onClick={() => setOpen(false)}
-                        className="flex items-center justify-between rounded-xl border-2 border-ink bg-white px-4 py-3 font-play text-sm font-bold transition-transform hover:-translate-y-0.5 hover:bg-lemon focus-visible:outline-2 focus-visible:outline-offset-2 dark:bg-zinc-900"
+                        className="flex items-center gap-3 rounded-xl border-2 border-ink bg-white px-4 py-3 font-play text-sm font-bold transition-all hover:-translate-y-0.5 hover:bg-lemon focus-visible:outline-2 focus-visible:outline-offset-2 dark:border-white/30 dark:bg-zinc-800 dark:text-white dark:hover:bg-zinc-700"
                       >
-                        {item.label}
-                        <span className="font-hand text-base text-ink/40">
+                        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-ink/5 font-mono text-xs font-bold text-ink/40 dark:bg-white/10 dark:text-white/40">
                           {String(index + 1).padStart(2, '0')}
                         </span>
+                        <span className="flex-1">{item.label}</span>
                       </Link>
                     </li>
                   ))}
                 </ul>
               </nav>
-              <div className="border-t-2 border-ink px-5 py-4">
+              {/* Footer actions */}
+              <div className="border-t-2 border-ink px-4 py-4 dark:border-white/20">
                 <div className="flex items-center justify-between gap-3">
                   <SocialLinks variant="playful" iconSize={18} />
                   <Link
                     to="/#contact"
                     onClick={() => setOpen(false)}
-                    className="inline-flex items-center gap-2 rounded-full border-2 border-ink bg-lemon px-4 py-2 font-play text-sm font-bold"
+                    className="inline-flex items-center gap-2 rounded-full border-2 border-ink bg-lemon px-4 py-2 font-play text-sm font-bold text-ink"
                   >
                     {ui.bio.contact}
                   </Link>
