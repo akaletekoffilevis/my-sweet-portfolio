@@ -312,7 +312,7 @@ export function PlayfulLayout() {
   }, [])
 
   return (
-    <div className="min-h-screen overflow-x-hidden bg-cream font-sans text-ink">
+    <div className="min-h-screen bg-cream font-sans text-ink" style={{ overflowX: 'clip' }}>
       <a href="#main" className="skip-link">
         {ui.skipLink}
       </a>
