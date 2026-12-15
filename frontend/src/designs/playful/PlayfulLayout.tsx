@@ -148,7 +148,7 @@ function PlayfulHeader() {
         {open && (
           <div
             id="playful-mobile-nav"
-            className="fixed inset-0 z-[100] md:hidden"
+            className="fixed inset-0 z-[9999] md:hidden"
             aria-modal="true"
             role="dialog"
             aria-label={ui.nav.mobileAria}
@@ -160,7 +160,7 @@ function PlayfulHeader() {
               aria-hidden="true"
             />
             {/* Panel — slides from right */}
-            <aside className="absolute right-0 top-0 flex h-full w-[88vw] max-w-sm flex-col bg-cream shadow-2xl dark:bg-zinc-950">
+            <aside className="absolute right-0 top-0 flex h-screen w-[88vw] max-w-sm flex-col bg-cream shadow-2xl dark:bg-zinc-950" style={{ height: '100dvh', bottom: 0 }}>
               {/* Header */}
               <div className="flex items-center justify-between border-b-2 border-ink px-5 py-4 dark:border-white/20">
                 <div className="flex items-center gap-3">
