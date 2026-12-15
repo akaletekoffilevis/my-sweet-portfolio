@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, Outlet, useLocation } from 'react-router-dom'
-import { Clock, Mail, MapPin, Menu, Phone, Sparkles, Star, X } from 'lucide-react'
+import { ArrowUp, Clock, Mail, MapPin, Menu, Phone, Sparkles, Star, X } from 'lucide-react'
 import { AccessibilityMenu } from '../../components/AccessibilityMenu'
 import { LanguageSwitcher } from '../../components/LanguageSwitcher'
 import { ThemeSwitcher } from '../../components/ThemeSwitcher'
@@ -302,6 +302,36 @@ function PlayfulFooter() {
   )
 }
 
+function PlayfulBackToTop() {
+  const { content, lang } = useSite()
+  const ui = content.ui[lang]
+  const [visible, setVisible] = useState(false)
+
+  useEffect(() => {
+    const onScroll = () => setVisible(window.scrollY > 700)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+
+  if (!visible) return null
+
+  return (
+    <button
+      type="button"
+      onClick={() => {
+        const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' })
+      }}
+      aria-label={ui.scrollToTop}
+      title={ui.scrollToTop}
+      className="fixed bottom-6 right-6 z-30 inline-flex h-11 w-11 items-center justify-center rounded-full border-2 border-ink bg-white text-ink shadow-md transition-all hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 dark:border-white/30 dark:bg-zinc-800 dark:text-white"
+    >
+      <ArrowUp size={18} aria-hidden="true" />
+    </button>
+  )
+}
+
 export function PlayfulLayout() {
   const { content, lang } = useSite()
   const ui = content.ui[lang]
@@ -321,6 +351,7 @@ export function PlayfulLayout() {
         <Outlet />
       </main>
       <PlayfulFooter />
+      <PlayfulBackToTop />
       <AccessibilityMenu />
     </div>
   )
