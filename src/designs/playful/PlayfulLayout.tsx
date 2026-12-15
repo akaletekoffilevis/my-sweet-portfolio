@@ -145,72 +145,70 @@ function PlayfulHeader() {
           </div>
         </div>
 
-        <div
-          id="playful-mobile-nav"
-          className={`fixed inset-0 z-50 md:hidden transition-opacity duration-200 ${
-            open ? 'opacity-100' : 'pointer-events-none opacity-0'
-          }`}
-          aria-hidden={!open}
-        >
-          <button
-            type="button"
-            aria-label={ui.nav.close}
-            onClick={() => setOpen(false)}
-            className="absolute inset-0 bg-ink/45 backdrop-blur-[2px]"
-          />
-          <aside
-            role="dialog"
+        {open && (
+          <div
+            id="playful-mobile-nav"
+            className="fixed inset-0 z-[100] md:hidden"
             aria-modal="true"
-            aria-label={ui.nav.mobileAria}
-            className={`absolute right-0 top-0 flex h-full w-[86vw] max-w-sm flex-col border-l-2 border-ink bg-cream shadow-[-8px_0_0_0_#141414] transition-transform duration-300 ease-out ${
-              open ? 'translate-x-0' : 'translate-x-full'
-            }`}
+            role="dialog"
           >
-            <div className="flex items-center justify-between border-b-2 border-ink px-5 py-4">
-              <span className="font-play text-sm font-extrabold tracking-[-0.02em]">
-                {profile.name}
-              </span>
-              <button
-                type="button"
-                onClick={() => setOpen(false)}
-                aria-label={ui.nav.close}
-                className="inline-flex h-9 w-9 items-center justify-center rounded-full border-2 border-ink bg-white dark:bg-zinc-900 transition-colors hover:bg-lemon focus-visible:outline-2 focus-visible:outline-offset-2"
-              >
-                <X size={18} aria-hidden="true" />
-              </button>
-            </div>
-            <nav aria-label={ui.nav.mobileAria} className="flex-1 overflow-y-auto px-5 py-5">
-              <ul className="grid gap-2">
-                {allLinks.map((item, index) => (
-                  <li key={item.to}>
-                    <Link
-                      to={item.to}
-                      onClick={() => setOpen(false)}
-                      className="flex items-center justify-between rounded-xl border-2 border-ink bg-white dark:bg-zinc-900 px-4 py-3 font-play text-sm font-bold transition-transform hover:-translate-y-0.5 hover:bg-lemon focus-visible:outline-2 focus-visible:outline-offset-2"
-                    >
-                      {item.label}
-                      <span className="font-hand text-base text-ink/40">
-                        {String(index + 1).padStart(2, '0')}
-                      </span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </nav>
-            <div className="border-t-2 border-ink px-5 py-4">
-              <div className="flex items-center justify-between gap-3">
-                <SocialLinks variant="playful" iconSize={18} />
-                <Link
-                  to="/#contact"
-                  className="inline-flex items-center gap-2 rounded-full border-2 border-ink bg-lemon px-4 py-2 font-play text-sm font-bold"
+            <button
+              type="button"
+              aria-label={ui.nav.close}
+              onClick={() => setOpen(false)}
+              className="absolute inset-0 bg-ink/50 backdrop-blur-sm"
+            />
+            <aside
+              className="absolute right-0 top-0 flex h-full w-[85vw] max-w-sm flex-col border-l-2 border-ink bg-cream shadow-2xl"
+            >
+              <div className="flex items-center justify-between border-b-2 border-ink px-5 py-4">
+                <span className="font-play text-sm font-extrabold tracking-[-0.02em]">
+                  {profile.name}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setOpen(false)}
+                  aria-label={ui.nav.close}
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-full border-2 border-ink bg-white transition-colors hover:bg-lemon focus-visible:outline-2 focus-visible:outline-offset-2 dark:bg-zinc-900"
                 >
-                  {ui.bio.contact}
-                </Link>
+                  <X size={18} aria-hidden="true" />
+                </button>
               </div>
-            </div>
-          </aside>
-        </div>
-      </header>
+              <nav aria-label={ui.nav.mobileAria} className="flex-1 overflow-y-auto px-5 py-5">
+                <ul className="grid gap-2">
+                  {allLinks.map((item, index) => (
+                    <li key={item.to}>
+                      <Link
+                        to={item.to}
+                        onClick={() => setOpen(false)}
+                        className="flex items-center justify-between rounded-xl border-2 border-ink bg-white px-4 py-3 font-play text-sm font-bold transition-transform hover:-translate-y-0.5 hover:bg-lemon focus-visible:outline-2 focus-visible:outline-offset-2 dark:bg-zinc-900"
+                      >
+                        {item.label}
+                        <span className="font-hand text-base text-ink/40">
+                          {String(index + 1).padStart(2, '0')}
+                        </span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+              <div className="border-t-2 border-ink px-5 py-4">
+                <div className="flex items-center justify-between gap-3">
+                  <SocialLinks variant="playful" iconSize={18} />
+                  <Link
+                    to="/#contact"
+                    onClick={() => setOpen(false)}
+                    className="inline-flex items-center gap-2 rounded-full border-2 border-ink bg-lemon px-4 py-2 font-play text-sm font-bold"
+                  >
+                    {ui.bio.contact}
+                  </Link>
+                </div>
+              </div>
+            </aside>
+          </div>
+        )}
+
+</header>
     </>
   )
 }
