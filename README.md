@@ -1,32 +1,50 @@
-# React + TypeScript + Vite
+# Portfolio — Koffi Lévis AKALETE
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Portfolio professionnel de Koffi Lévis AKALETE, développeur Full Stack Junior.
 
-Currently, two official plugins are available:
+## Structure
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```
+/
+├── frontend/          # Site public (React + Vite + Tailwind) — déployé sur Vercel
+│   ├── src/           # Code source React
+│   ├── public/        # Assets statiques (images, CV, favicon, robots.txt, sitemap.xml)
+│   └── package.json   # Scripts: dev, build, lint, preview
+├── content/           # Contenu centralisé (FR/EN) — source de vérité
+├── docs/              # Documentation (API, design)
+├── .gitignore
+├── vercel.json        # Config SPA pour Vercel
+└── README.md
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## Liens
+
+- **Front** : https://akaletekoffilevis.vercel.app
+- **Admin** : https://akalete-admin.vercel.app (dépôt séparé)
+- **API** : https://akaletekoffilevis.doasp.net (dépôt séparé)
+
+## Développement local
+
+```bash
+cd frontend
+npm install
+npm run dev          # http://localhost:5173
+```
+
+## Build & déploiement
+
+```bash
+cd frontend
+npm run build        # tsc + vite build → dist/
+```
+
+Déployé sur Vercel (root: `.`, build: `npm run build`, output: `dist`).
+
+## Contenu
+
+Le contenu est centralisé dans `content/portfolio.json` (FR/EN). Le front charge les données depuis l'API (`VITE_API_URL`).
+
+## Licence
+
+© 2026 Koffi Lévis AKALETE. Tous droits réservés.
+EOF
