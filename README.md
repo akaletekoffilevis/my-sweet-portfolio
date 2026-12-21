@@ -11,9 +11,7 @@ Portfolio professionnel de Koffi Lévis AKALETE, développeur Full Stack Junior.
 │   ├── public/        # Assets statiques (images, CV, favicon, robots.txt, sitemap.xml)
 │   └── package.json   # Scripts: dev, build, lint, preview
 ├── content/           # Contenu centralisé (FR/EN) — source de vérité
-├── backend/           # API ASP.NET Core 10 (dépôt séparé)
-├── admin/             # Dashboard React (dépôt séparé)
-├── docs/              # Documentation (API, design)
+├── docs/              # Documentation
 └── README.md
 ```
 
@@ -24,15 +22,17 @@ Portfolio professionnel de Koffi Lévis AKALETE, développeur Full Stack Junior.
 ## Développement local
 
 ```bash
-# Front
 cd frontend && npm install && npm run dev
-
-# Admin
-cd admin && npm install && npm run dev
-
-# API
-cd backend && dotnet run --urls http://localhost:5080
 ```
+
+## Build & déploiement
+
+```bash
+cd frontend
+npm run build        # tsc + vite build → dist/
+```
+
+Déployé sur Vercel (root: `.`, build: `npm run build`, output: `dist`).
 
 ## Licence
 
