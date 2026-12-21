@@ -1734,10 +1734,10 @@
         "certsLink": "Voir mes certifications",
         "seoTitle": "Koffi Lévis AKALETE — Développeur Full Stack Junior | C#, .NET, Blazor | Portfolio",
         "seoDesc": "Portfolio de Koffi Lévis AKALETE, développeur full stack junior à Niamey : 20+ projets, 10+ certifications. C#, .NET, Blazor, Flutter — APIs REST sécurisées, web et mobile. Ambassadeur 10000 CODEURS.",
-        "heroLine1": "Je conçois des",
-        "heroLine2": "sites qui",
-        "heroLine3": "travaillent.",
-        "heroNote": "et qui donnent le sourire"
+        "heroLine1": "Du concept au code,",
+        "heroLine2": "je donne vie",
+        "heroLine3": "à vos idées.",
+        "heroNote": ""
       },
       "projetsPage": {
         "lead": "Projets web, mobiles, APIs, outils et infrastructure — open source, la plupart en ligne.",
@@ -1945,10 +1945,10 @@
         "certsLink": "View my certifications",
         "seoTitle": "Koffi Lévis AKALETE — Junior Full Stack Developer | C#, .NET, Blazor | Portfolio",
         "seoDesc": "Portfolio of Koffi Lévis AKALETE, junior full stack developer in Niamey: 20+ projects, 10+ certifications. C#, .NET, Blazor, Flutter — secure REST APIs, web and mobile. 10000 CODEURS Ambassador.",
-        "heroLine1": "I design",
-        "heroLine2": "websites that",
-        "heroLine3": "get to work.",
-        "heroNote": "and make people smile"
+        "heroLine1": "From concept to code,",
+        "heroLine2": "I bring your ideas",
+        "heroLine3": "to life.",
+        "heroNote": ""
       },
       "projetsPage": {
         "lead": "Web, mobile, API, tooling and infrastructure projects — mostly open source, most of them live.",
