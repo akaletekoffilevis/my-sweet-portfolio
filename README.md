@@ -11,38 +11,28 @@ Portfolio professionnel de Koffi Lévis AKALETE, développeur Full Stack Junior.
 │   ├── public/        # Assets statiques (images, CV, favicon, robots.txt, sitemap.xml)
 │   └── package.json   # Scripts: dev, build, lint, preview
 ├── content/           # Contenu centralisé (FR/EN) — source de vérité
+├── backend/           # API ASP.NET Core 10 (dépôt séparé)
+├── admin/             # Dashboard React (dépôt séparé)
 ├── docs/              # Documentation (API, design)
-├── .gitignore
-├── vercel.json        # Config SPA pour Vercel
 └── README.md
 ```
 
 ## Liens
 
-- **Front** : https://akaletekoffilevis.vercel.app
-- **Admin** : https://akalete-admin.vercel.app (dépôt séparé)
-- **API** : https://akaletekoffilevis.doasp.net (dépôt séparé)
+- **Site public** : https://akaletekoffilevis.vercel.app
 
 ## Développement local
 
 ```bash
-cd frontend
-npm install
-npm run dev          # http://localhost:5173
+# Front
+cd frontend && npm install && npm run dev
+
+# Admin
+cd admin && npm install && npm run dev
+
+# API
+cd backend && dotnet run --urls http://localhost:5080
 ```
-
-## Build & déploiement
-
-```bash
-cd frontend
-npm run build        # tsc + vite build → dist/
-```
-
-Déployé sur Vercel (root: `.`, build: `npm run build`, output: `dist`).
-
-## Contenu
-
-Le contenu est centralisé dans `content/portfolio.json` (FR/EN). Le front charge les données depuis l'API (`VITE_API_URL`).
 
 ## Licence
 
