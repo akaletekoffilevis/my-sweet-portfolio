@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom'
+import { Analytics } from '@vercel/analytics/react'
 import { getDesign } from './designs/registry'
 import { DesignProvider, useActiveDesign } from './lib/design'
 import { SiteProvider } from './lib/site'
@@ -62,6 +63,7 @@ export default function App() {
         <DesignProvider>
           <SiteProvider>
             <AppShell />
+            <Analytics />
           </SiteProvider>
         </DesignProvider>
       </ThemeProvider>
