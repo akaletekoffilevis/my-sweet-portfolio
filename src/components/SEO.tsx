@@ -1,5 +1,4 @@
 import { useEffect } from 'react'
-import { useActiveDesign } from '../lib/design'
 import { useSite } from '../lib/site'
 
 interface SEOProps {
@@ -28,8 +27,7 @@ function absoluteUrl(value: string): string {
 }
 
 export function SEO({ title, description, image = '/og-image.png', person = false }: SEOProps) {
-  const { content, lang } = useSite()
-  const { settings } = useActiveDesign()
+  const { content, lang, siteTitle } = useSite()
 
   useEffect(() => {
     const origin = window.location.origin
@@ -51,7 +49,7 @@ export function SEO({ title, description, image = '/og-image.png', person = fals
     upsertMeta('property', 'og:type', 'website')
     upsertMeta('property', 'og:url', canonical)
     upsertMeta('property', 'og:image', imageUrl)
-    upsertMeta('property', 'og:site_name', settings.siteTitle)
+    upsertMeta('property', 'og:site_name', siteTitle)
     upsertMeta('property', 'og:locale', lang === 'fr' ? 'fr_FR' : 'en_US')
     upsertMeta('name', 'twitter:card', 'summary_large_image')
     upsertMeta('name', 'twitter:title', title)
@@ -65,7 +63,7 @@ export function SEO({ title, description, image = '/og-image.png', person = fals
       document.head.appendChild(link)
     }
     link.href = canonical
-  }, [title, description, image, lang, settings.siteTitle])
+  }, [title, description, image, lang, siteTitle])
 
   useEffect(() => {
     const profile = content.profile[lang]

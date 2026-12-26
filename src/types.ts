@@ -1,7 +1,5 @@
 export type Lang = 'fr' | 'en'
 
-export type DesignName = 'playful'
-
 export type ProjectCategory = 'web' | 'mobile' | 'api' | 'outils' | 'desktop'
 
 export interface Socials {
@@ -345,7 +343,6 @@ export interface Content {
 }
 
 export interface Settings {
-  activeDesign: DesignName
   defaultLang: Lang
   siteTitle: string
 }
