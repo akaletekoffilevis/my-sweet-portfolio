@@ -160,7 +160,7 @@ function PlayfulHeader() {
               aria-hidden="true"
             />
             {/* Panel — slides from right */}
-            <aside className="absolute right-0 top-0 flex h-screen w-[88vw] max-w-sm flex-col bg-cream shadow-2xl dark:bg-zinc-950" style={{ height: '100dvh', bottom: 0 }}>
+            <aside className="absolute right-0 top-0 flex h-dvh w-[88vw] max-w-sm flex-col bg-cream shadow-2xl dark:bg-zinc-950" style={{ height: '100dvh', bottom: 0 }}>
               {/* Header */}
               <div className="flex items-center justify-between border-b-2 border-ink px-5 py-4 dark:border-white/20">
                 <div className="flex items-center gap-3">
@@ -349,7 +349,7 @@ export function PlayfulLayout() {
   }, [])
 
   return (
-    <div className="min-h-screen bg-cream font-sans text-ink" style={{ overflowX: 'clip' }}>
+    <div className="min-h-dvh bg-cream font-sans text-ink" style={{ overflowX: 'clip' }}>
       <a href="#main" className="skip-link">
         {ui.skipLink}
       </a>
