@@ -8,8 +8,7 @@ import {
   type ReactNode,
 } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
-import { getContent, localContent } from './api'
-import { useActiveDesign } from './design'
+import { getContent, getSettings, localContent, fallbackSettings } from './api'
 import type { Content, Lang } from '../types'
 
 interface SiteContextValue {
@@ -17,6 +16,7 @@ interface SiteContextValue {
   lang: Lang
   setLang: (lang: Lang) => void
   ready: boolean
+  siteTitle: string
 }
 
 const SiteContext = createContext<SiteContextValue | null>(null)
@@ -46,7 +46,6 @@ function storeLang(lang: Lang): void {
 }
 
 export function SiteProvider({ children }: { children: ReactNode }) {
-  const { settings, ready: designReady } = useActiveDesign()
   const location = useLocation()
   const navigate = useNavigate()
   const [lang, setLangState] = useState<Lang>(
@@ -54,12 +53,21 @@ export function SiteProvider({ children }: { children: ReactNode }) {
   )
   const [content, setContent] = useState<Content>(localContent)
   const [hasLoaded, setHasLoaded] = useState(false)
+  const [siteTitle, setSiteTitle] = useState<string>(fallbackSettings.siteTitle)
 
   useEffect(() => {
-    if (!designReady) return
-    if (readStoredLang()) return
-    setLangState((current) => (current === 'fr' ? settings.defaultLang : current))
-  }, [designReady, settings.defaultLang])
+    let active = true
+    getSettings().then((settings) => {
+      if (!active) return
+      if (!readStoredLang()) {
+        setLangState((current) => (current === 'fr' ? settings.defaultLang : current))
+      }
+      setSiteTitle(settings.siteTitle)
+    })
+    return () => {
+      active = false
+    }
+  }, [])
 
   useEffect(() => {
     const fromUrl = readUrlLang(location.search)
@@ -69,7 +77,6 @@ export function SiteProvider({ children }: { children: ReactNode }) {
   }, [location.search])
 
   useEffect(() => {
-    if (!designReady) return
     let active = true
     getContent(lang).then((next) => {
       if (!active) return
@@ -79,7 +86,7 @@ export function SiteProvider({ children }: { children: ReactNode }) {
     return () => {
       active = false
     }
-  }, [designReady, lang])
+  }, [lang])
 
   useEffect(() => {
     document.documentElement.lang = lang
@@ -100,8 +107,8 @@ export function SiteProvider({ children }: { children: ReactNode }) {
   )
 
   const value = useMemo<SiteContextValue>(
-    () => ({ content, lang, setLang, ready: designReady && hasLoaded }),
-    [content, lang, setLang, designReady, hasLoaded],
+    () => ({ content, lang, setLang, ready: hasLoaded, siteTitle }),
+    [content, lang, setLang, hasLoaded, siteTitle],
   )
 
   return <SiteContext.Provider value={value}>{children}</SiteContext.Provider>

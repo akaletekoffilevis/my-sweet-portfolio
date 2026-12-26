@@ -15,7 +15,7 @@ Portfolio personnel de **Koffi Lévis AKALETE**, développeur full stack junior 
 ## Fonctionnalités
 
 - **Bilingue FR/EN** avec bascule de langue mémorisée.
-- **Design dynamique** : plusieurs layouts (playful par défaut), sélectionnables depuis l'admin.
+- **Design unique** et cohérent (layout playful), avec thème clair/sombre.
 - **Sections** : accueil, à propos, compétences, projets, certifications, services, parcours, méthode, soft skills, contact.
 - **Accessibilité** : menu d'accessibilité, navigation clavier, focus visible.
 - **SEO** : métadonnées, sitemap, robots.txt, Open Graph, JSON-LD.

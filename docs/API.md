@@ -19,7 +19,6 @@ Récupère les réglages publics du site.
 **Réponse** :
 ```json
 {
-  "activeDesign": "playful",
   "defaultLang": "fr",
   "siteTitle": "Koffi Lévis AKALETE — Développeur Full Stack Junior",
   "updatedAt": "2026-12-14T..."
@@ -54,10 +53,9 @@ Envoie un message depuis le formulaire de contact.
 ## Flux de données
 
 1. Au chargement, le front appelle `GET /api/settings` puis `GET /api/content/{lang}`.
-2. Le design actif (`activeDesign`) détermine le layout affiché.
-3. Le contenu est rechargé quand la langue change.
-4. Les messages sont envoyés via `POST /api/messages`.
-5. Le front interroge `GET /api/settings` toutes les 6 s pour détecter un changement de design (live sync).
+2. Le contenu est rechargé quand la langue change.
+3. Les messages sont envoyés via `POST /api/messages`.
+4. Le front interroge `GET /api/settings` pour récupérer la langue par défaut et le titre du site.
 
 ## Fichiers uploadés
 

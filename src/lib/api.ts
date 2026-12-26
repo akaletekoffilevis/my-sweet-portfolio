@@ -2,7 +2,6 @@ import localPortfolio from '../content/portfolio.json'
 import type {
   Certification,
   Content,
-  DesignName,
   Lang,
   MessagePayload,
   MethodStep,
@@ -25,7 +24,6 @@ const envApiUrl = import.meta.env.VITE_API_URL as string | undefined
 export const API_BASE = (envApiUrl ?? 'http://localhost:5080').replace(/\/+$/, '')
 
 export const fallbackSettings: Settings = {
-  activeDesign: 'playful',
   defaultLang: 'fr',
   siteTitle: 'Koffi Lévis AKALETE — Développeur Full Stack Junior',
 }
@@ -44,10 +42,6 @@ export class ApiError extends Error {
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value)
-}
-
-function isDesignName(value: unknown): value is DesignName {
-  return value === 'playful'
 }
 
 function isLang(value: unknown): value is Lang {
@@ -186,16 +180,13 @@ export async function getSettings(): Promise<Settings> {
   try {
     const payload = await fetchJson('/api/settings', {}, 2500)
     const record = unwrapRecord(payload, 'settings') ?? {}
-    const activeDesign = isDesignName(record.activeDesign)
-      ? record.activeDesign
-      : fallbackSettings.activeDesign
     const defaultLang = isLang(record.defaultLang) ? record.defaultLang : fallbackSettings.defaultLang
     const siteTitle =
       typeof record.siteTitle === 'string' && record.siteTitle.trim().length > 0
         ? record.siteTitle.trim()
         : fallbackSettings.siteTitle
 
-    return { activeDesign, defaultLang, siteTitle }
+    return { defaultLang, siteTitle }
   } catch {
     return { ...fallbackSettings }
   }

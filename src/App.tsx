@@ -1,15 +1,14 @@
 import { useEffect } from 'react'
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom'
 import { Analytics } from '@vercel/analytics/react'
-import { getDesign } from './designs/registry'
-import { DesignProvider, useActiveDesign } from './lib/design'
-import { SiteProvider } from './lib/site'
+import { playfulDesign } from './designs/playful'
+const { Layout: PlayfulLayout, Home: PlayfulHome, Projects: PlayfulProjects, NotFound: PlayfulNotFound } = playfulDesign
+import { SiteProvider, useSite } from './lib/site'
 import { ThemeProvider } from './lib/theme'
 import { LoadingScreen } from './components/LoadingScreen'
 
 function ScrollManager() {
   const location = useLocation()
-  const { activeDesign } = useActiveDesign()
 
   useEffect(() => {
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -21,7 +20,7 @@ function ScrollManager() {
     }
 
     const id = decodeURIComponent(location.hash.slice(1))
-    let frame = window.requestAnimationFrame(() => {
+    const frame = window.requestAnimationFrame(() => {
       const target = document.getElementById(id)
       if (target) {
         target.scrollIntoView({ behavior, block: 'start' })
@@ -29,14 +28,13 @@ function ScrollManager() {
     })
 
     return () => window.cancelAnimationFrame(frame)
-  }, [location.pathname, location.hash, location.search, activeDesign])
+  }, [location.pathname, location.hash, location.search])
 
   return null
 }
 
 function AppShell() {
-  const { activeDesign, ready } = useActiveDesign()
-  const { Layout, Home, Projects, NotFound } = getDesign(activeDesign)
+  const { ready } = useSite()
 
   if (!ready) {
     return <LoadingScreen />
@@ -45,11 +43,11 @@ function AppShell() {
   return (
     <>
       <ScrollManager />
-      <Routes key={activeDesign}>
-        <Route element={<Layout />}>
-          <Route path="/" element={<Home />} />
-          <Route path="/projets" element={<Projects />} />
-          <Route path="*" element={<NotFound />} />
+      <Routes>
+        <Route element={<PlayfulLayout />}>
+          <Route path="/" element={<PlayfulHome />} />
+          <Route path="/projets" element={<PlayfulProjects />} />
+          <Route path="*" element={<PlayfulNotFound />} />
         </Route>
       </Routes>
     </>
@@ -60,12 +58,10 @@ export default function App() {
   return (
     <BrowserRouter>
       <ThemeProvider>
-        <DesignProvider>
-          <SiteProvider>
-            <AppShell />
-            <Analytics />
-          </SiteProvider>
-        </DesignProvider>
+        <SiteProvider>
+          <AppShell />
+          <Analytics />
+        </SiteProvider>
       </ThemeProvider>
     </BrowserRouter>
   )
